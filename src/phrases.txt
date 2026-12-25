@@ -1,0 +1,383 @@
+Papa porte un panier.|jardin 👨*130:tenir:🧺 🌳@260,110
+La poule picore le pain.|ferme 🐔@210,84 🍞@110,50
+Le lapin porte un chapeau.|jardin 🐰*160:joie:🎩 🥕@60,40
+Papi pêche un poisson.|plage 👴*90:tenir:#canne 🐟@215,50,150
+Maman coupe une poire.|cuisine 👩*110:tenir:🔪 🍐@170,40,128
+Le poulpe porte une jupe.|mer 🐙@160,110,140 #jupe@160,64,172
+La loupe est près de la lampe.|chambre #lampe@110,90 🔍@205,60
+Papa coupe la crêpe.|cuisine 👨*110:tenir:🔪 #crêpe@178,56,130
+La taupe mange la soupe.|jardin #taupe@120,100 🍲@215,64
+Papi attrape une tulipe.|jardin 👴*110:tenir:🌷 🌷@230,50 🌷@270,50
+Le loup prend une écharpe rouge.|neige 🐺*130:tenir:🧣 🌲@265,110
+Le bébé boit son biberon.|chambre 👶*150:manger:🍼 🧸@250,60
+Le bateau est dans la baignoire.|bain 🛁@160,150 🚢@150,54,118
+Le robot a un gros ballon.|salon 🤖*130:tenir:🎈
+La baleine lance un ballon.|mer 🐋@120,120,165 ⚽@235,44,90
+Le bébé lance un cube.|chambre 👶*110:lancer:#cube 🧸@260,60
+Le crabe porte une robe.|plage 🦀@160,100,150 👗@160,64,176
+Le robot a une barbe.|salon #barbu@160,150
+La colombe mange de l'herbe.|jardin 🕊️~@120,74 🌿@200,56
+Le crabe tombe dans la soupe.|cuisine 🍲@170,90,130 🦀@170,44,62 #bouge@170,60,80
+Le zèbre saute sur une jambe.|ferme 🦓*160:pied 🌳@270,100
+Le bébé tombe du toboggan.|jardin 🛝@210,120 👶*80:tomber
+La tortue mange une tomate.|jardin 🐢~@110,90 🍅@200,50
+Le tigre tape sur le tambour.|cirque 🐯*110:tenir:#baguette 🥁@195,74
+La trottinette est dans la tente.|foret ⛺@165,150 🛴@165,56
+Le train traverse la montagne.|montagne 🚆@110,74 🏔️@240,110
+Maman gratte la carotte.|cuisine 👩*110:tenir:🔪 🥕@175,46,128
+La chouette porte des lunettes.|nuit 🦉@160,120 👓@160,56,118
+Le pirate monte dans le bateau.|mer 🚢@180,150,176 #pirate@110,60,96
+La sorcière saute sur sa botte.|foret #sorciere*160:pied 👢@230,56
+Le dauphin danse avec le dragon.|plage 🐬@95,90,150 🐉@225,100 🎵@160,36,60
+Le dinosaure a mal aux dents.|foret 🦕@120,130 🦷@225,54,100 #aie@225,50,56
+La dame donne un cadeau.|salon 👩*100:tenir:🎁 👧*230~:joie
+Le panda doit dormir.|chambre 🐼*160:dormir
+Le garçon malade demande de l'eau.|chambre 🤒*110:montrer #eau@210,60,130 #table@210,90
+Le dindon regarde la dinde.|ferme 🦃@230,80 🦃~@90,80 ❤️@160,30,80
+Le malade mange de la salade.|cuisine 🤒*120:manger:🥬 🥗@200,54,130
+La limonade tombe sur la viande.|cuisine #limonade@130,64,120 🥩@195,56,134 💧@160,24,112
+Le malade regarde le stade.|route 🤒*80:montrer 🏟️@220,130
+Le canard a un collier.|jardin 🦆@160,110 📿@138,40,140
+Le koala mange du chocolat.|foret 🐨*140:manger:🍫 🌳@265,120
+Le clown a cassé un carton.|cirque 🤡*100:joie 📦@210,74 💥@210,44,110
+Le cochon conduit un camion.|route 🚚~@170,130 🐷@221,34,120
+L'escargot écoute un disque.|salon 🐌@100,84 💿@215,70 🎵@165,34,80
+Le phoque porte un sac.|plage 🦭@180,110 👜@110,60
+Le coq attaque le moustique.|ferme 🐓@210,100 🦟@100,46,120 💥@140,26,130
+Le coq claque son bec.|ferme 🐓@160,120 💥@92,40,110
+Le masque est dans le sac.|chambre 👜@160,120 #masque@160,60,80
+Le garçon mange un gâteau.|cuisine 👦*130:manger:🍰 🎂@215,70,130 
+Le gorille joue de la guitare.|foret 🦍@110,110 🎸@190,80 🎵@250,36,90
+La grenouille goûte la glace.|jardin 🐸*140:manger:🍦
+Le kangourou glisse sur le toboggan.|jardin 🛝@170,140 🦘@120,60,90
+Le dragon regarde un légume.|foret 🐉@210,120 🥕@90,60
+L'escargot a gagné la médaille.|jardin 🐌@150,100 🏅@235,60,150
+La mangue est sur la bague.|cuisine 💍@160,70,130 🥭@160,60,74
+Le garçon tire la langue.|ecole #langue@160,140
+Le gorille regarde la seringue.|salon 🦍@100,110 💉@220,64,130
+Mon collègue donne une mangue.|salon 👨*100:tenir:🥭 🧑*230~:joie
+La fée fait un gâteau.|cuisine 🧚@95,100 🎂@210,80,130 ✨@160,40,90
+L'éléphant mange des frites.|plage 🐘@205,120 🍟@95,60
+La femme cueille une fleur.|jardin 👩*120:tenir:🌼 🌼@230,50 🌼@275,44
+Le dauphin fait du café.|cuisine 🐬@95,96,150 ☕@205,60,130
+L'éléphant fait du vélo.|route 🚲@160,120 🐘@160,86,104
+Le dauphin a un téléphone.|mer 🐬@110,110,140 📞@215,56,110
+L'enfant souffle fort.|salon 👦*110:montrer 🎂@205,70,130 💨~@158,30,100
+La girafe mange un œuf.|cuisine 🦒@110,140 🥚@205,56,130
+La girafe a un parfum neuf.|chambre 🦒@110,140 #parfum@215,74 ✨@250,34,90
+Le chef coupe un œuf.|cuisine 👨‍🍳*110:tenir:🔪 🥚@175,46,130
+L'éléphant joue au golf.|jardin 🐘@110,110 ⛳@250,90 #balle@195,16
+Le veau suit la vache.|ferme 🐄@95,100 🐄@240,64
+Le vampire va vite à vélo.|nuit 🚲@160,120 🧛@170,60,92
+La voiture va vers le village.|route 🚗~@80,80 🏠@210,76 ⛪@270,90
+Le cheval a volé la valise.|route 🐎@120,120 🧳@230,76
+Le vampire trouve un livre.|chateau 🧛@100,100 📕@220,64
+L'avion évite un nuage.|ciel ✈️@110,90,150 ☁️@240,90,90
+La locomotive arrive à la gare.|route 🚂@120,90 #gare@245,120
+Le chauve se lave le visage.|bain 👨‍🦲*140:manger:🧼 💧@200,30,100 #robinet@245,80,130
+La vieille louve se sauve.|nuit 🐺*150:courir 💨~@80,40,130
+Le cheval trouve une olive.|jardin 🐎@200,120 🫒@90,46
+Le détective arrive en ville.|route 🕵️*100:marcher 🏢@210,120 🏢@270,100
+Le serpent siffle dans le sable.|desert 🐍@150,100 🎵@235,34,80
+La souris sent le saucisson.|cuisine 🐁@200,70,130 #saucisson@115,56,130
+Le singe saute sur le sofa.|salon 🛋️@170,130 🐒@170,64,106
+Papa sort son sac.|route 👨*140:tenir:👜 🚗@250,76
+Le poisson danse avec un ours.|plage 🐻*110:joie 🐟@215,70,150 🎵@165,34,50
+Le garçon a perdu sa chaussure.|jardin 👦*110:pied 👟@220,50
+La princesse a une brosse.|chambre 👸*140:tenir:#brosse 🪞@245,96
+L'ours mange une glace.|neige 🐻*150:manger:🍦
+La princesse perd son pouce.|chambre 👸*130:manger:👍
+Le bus passe devant la place.|route 🚌@110,100 ⛲@250,90
+La princesse porte une tasse.|salon 👸*130:tenir:#tasse
+Le zèbre visite le zoo.|jardin #zoo@210,130 🦓~@80,90
+Le zombie mange zéro cerise.|nuit 🧟*110:joie #assiette@225,80
+Le zèbre fait des zigzags.|route #zigzag@210,90,165 🦓@90,96
+Le zombie fait des bisous.|nuit 🧟*100:montrer ❤️@180,30,110 ❤️@220,40,90
+L'oiseau visite la maison.|jardin 🏠@200,120 🐦@90,60,90
+Le lézard mange du raisin.|desert 🦎@110,90 🍇@215,64
+Le cuisinier rase le lézard.|cuisine 👨‍🍳*110:tenir:🪒 🦎@205,74,132
+La fusée vise la maison.|ciel 🚀@230,80,90 🏠@85,100,190
+La chaise est dans la maison.|salon 🪑@160,110 🖼️@245,56,90
+La framboise tombe dans la valise.|chambre 🧳@160,110 #framboise@160,40,52
+Rose pose la fraise.|cuisine 👧*110:tenir:🍓 #assiette@205,64,130
+Le lézard mange une cerise.|jardin 🦎@210,90 🍒@110,54
+Le chat cherche une chaussure.|chambre 🐈@210,90 👟@90,54
+Le chien mâche un champignon.|foret 🐕@200,100 🍄@115,60
+Le cheval cache un chapeau.|ferme 🐎@200,120 🎩@90,60
+Le cochon se cache.|ferme 🐖@170,90 🌳@205,140
+Le chat achète une échelle.|route 🐱*110:tenir:💶 🪜@225,110
+La chèvre mange la fourchette.|ferme 🐐@200,100 #fourchette@100,70
+La vache se couche.|ferme 🐄@150,110 💤@235,50,90
+La mouche touche la pêche.|cuisine 🍑@160,80,130 🪰@160,36,66
+Le chat prend une douche.|bain 🐱*150:joie 🚿@185,64,64 💧@130,20,70 💧@205,20,110
+La vache mange une pêche.|ferme 🐄@200,110 🍑@95,56
+Une mouche est sur la bûche.|foret 🪵@160,110 🪰@160,44,110
+La girafe joue au judo.|salon 🦒@100,140 🥋@215,90
+Jules a mal au genou.|jardin 👦*120:assis #genou@240,80 #aie@240,40,86
+Le jongleur jette des oranges.|cirque 🤹*160:joie 🍊@110,30,60 🍊@160,30,40 🍊@210,30,60
+La jupe jaune sèche au soleil.|jardin #fil@160,280,70 #jupe@150,80,130 ☀️@270,60,70
+Le pigeon mange une bougie.|cuisine #pigeon@120,90 🕯️@215,64
+La fille range sa jolie jupe.|chambre 👧*110:tenir:#jupe 🧳@230,90
+Le singe mange une orange.|foret 🐒@120,100 🍊@210,54
+Il neige sur la plage.|plage ❄️@80,30,60 ❄️@160,34,90 ❄️@240,30,60 🏖️@200,80
+Le singe fait de la luge.|neige 🛷@160,110 🐒@150,70,130
+Le singe nage et plonge.|mer 🐒@150,90,120 💦@230,50,80
+Maman met son manteau.|chambre 👩*110:tenir:🧥 🪞@240,100
+Mamie mange une mangue.|cuisine 👵*150:manger:🥭
+Le mouton mord la moto.|ferme 🐑@230,90 🏍️@110,90
+Le chameau aime la tomate.|desert 🐫@200,120 🍅@80,54 ❤️@115,30,90
+Maman allume la lampe.|chambre 👩*110:montrer #lampe@215,100
+La femme aime les pommes.|jardin 👩*130:manger:🍎 🍎@230,50 ❤️@185,30,50
+Le fantôme mange une pomme.|nuit 👻@120,110 🍎@215,56
+L'homme a mal au pouce.|salon 👨*120:joie 👍@220,80 #aie@220,40,80
+L'hippopotame a une plume.|plage 🦛@120,120 🪶@225,60,120
+Nina nage la nuit.|nuitmer 👧@130,64,140 🌊@225,76,156 💦@80,34,140
+Le nounours a un nez noir.|chambre 🧸@160,140
+La nageuse met des lunettes.|bain 👧*120:joie 🥽@120,46,87
+Le ninja dort dans la niche.|jardin #niche@170,130 🥷@170,54,166
+Neuf nuages cachent le soleil.|ciel ☀️@160,90,120 ☁️@50,50,60 ☁️@130,50,50 ☁️@220,50,60 ☁️@280,50,95 ☁️@60,50,115 ☁️@130,50,110 ☁️@200,50,125 ☁️@110,50,165 ☁️@240,50,170
+Le canard a un bonnet.|neige 🦆@160,120 #bonnet@118,50,96
+Le renard mange un panier.|foret 🦊*120:manger:🧺
+La cane a mis des lunettes.|jardin 🦆@160,130 👓@115,40,106
+L'âne mange une banane.|ferme 🫏@210,120 🍌@90,56
+La sirène a une couronne.|mer 🧜‍♀️@130,130,160 👑@230,56,120
+L'âne dort sous la lune.|nuit 🫏@160,120 💤@80,44,80
+Le chien a une antenne.|jardin 🐕@170,110 #antennes@133,40,82
+L'araignée monte la montagne.|montagne 🏔️@180,150 🕷️@130,44,110
+Le champignon parle à l'araignée.|foret 🍄@110,90 🕷️@220,60 💬@160,40,70
+L'araignée est dans la baignoire.|bain 🛁@160,150 🕷️@150,56,118
+Le cygne mange un beignet.|plage 🦢@200,100 🍩@95,50
+L'araignée mange un oignon.|cuisine 🕷️@110,74,130 🧅@210,60,130
+Le cygne a un peigne.|jardin 🦢@130,110 🪮@235,64,140
+La cigogne vole vers la montagne.|montagne #cigogne@100,90,130 🏔️@240,110
+La cigogne regarde le cygne.|plage #cigogne@90,110 🦢@230,90
+L'araignée grimpe sur la cigogne.|jardin #cigogne@170,140 🕷️@180,34,96
+La grand-mère peigne la cigogne.|salon 👵*100:tenir:🪮 #cigogne@220,130
+Le lion lèche la glace.|jardin 🦁*140:manger:🍦
+Le lapin lit un livre.|chambre 🐰*150:tenir:📕
+La lune éclaire le lac.|nuitmer 🌲@40,80,124 🌲@90,60,122
+Le loup lave son linge.|jardin 🐺*100:tenir:👕 #fil@170,300,70 🧦@230,50,120
+Le hibou lit un livre à l'école.|ecole 🦉@110,100 📕@200,60
+L'éléphant vole avec un ballon.|ciel 🐘@160,100,180 🎈@175,60,80
+Le cheval mange la salade.|ferme 🐎@200,120 🥬@90,60
+La poule vole sur l'école.|route 🏫@180,130 🐔@100,60,70
+La coccinelle est sur le journal.|salon 📰@160,120 🐞@160,46,120
+L'abeille cherche du miel.|jardin 🐝@110,64,110 🍯@215,84
+L'écureuil monte sur l'échelle.|foret 🪜@170,140 🐿️@170,56,90
+Le renard regarde la roue.|route 🦊*110:montrer 🛞@220,90
+Le robot range sa robe rouge.|chambre 🤖*110:tenir:👗 🧳@235,90
+Le requin rate le radeau.|mer 🦈@100,100,160 #radeau@230,90,90
+Le renard rit sous la pluie.|jardin 🦊*160:joie 🌧️@160,80,66
+Le renard respire une rose.|jardin 🦊*140:manger:🌹
+La souris mange une carotte.|cuisine 🐁@210,80,130 🥕@115,64,130
+Le perroquet parle au crocodile.|foret 🦜@95,80 🐊@220,120 💬@140,34,80
+La girafe traverse la forêt.|foret 🦒~@160,130 🌲@60,90 🌲@270,90
+L'ours dort par terre.|foret 🐻*160:dormirsol 
+Le castor joue dans l'herbe.|jardin 🦫@130,90 ⚽@215,44 🌿@265,56
+Le canard mord la voiture.|route 🦆@230,90 🚗@120,100
+Le dinosaure ouvre la porte.|salon 🚪@235,120 🦕~@110,130
+La sorcière prépare du beurre.|cuisine #sorciere*110:tenir:🥄 🧈@195,60,130
+Le tracteur sort de l'usine.|route 🏭@230,130 🚜@100,90
+La fille prend un yaourt.|cuisine 👧*130:tenir:#yaourt 🥄@215,44,130
+Le yéti aime le yoga.|neige #yeti@160,140
+Le lion joue au yoyo.|jardin 🦁*130:tenir:🪀
+Yann a les yeux fermés.|chambre 👦*160:dormir
+Le yéti mange un yaourt.|neige #yeti@120,130 #yaourt@225,60
+Youssef a un yoyo.|jardin 👦*140:tenir:🪀
+Les yeux du yéti sont ouverts.|nuit #yeti@160,140
+Le papillon vole vers l'avion.|ciel 🦋@90,60,150 ✈️@220,90,110
+Le lion a mal au pied.|ferme 🦁*120:pied 🦶@230,60 #aie@230,36,86
+Le chien a un crayon.|ecole 🐶*140:tenir:✏️
+Le pompier monte dans le camion.|route 🚒@210,130 👨‍🚒*80:montrer
+Le papillon se pose sur le papier.|ecole 📄@160,100 🦋@160,56,120
+La fille a une grenouille.|jardin 👧*120:tenir:🐸
+L'abeille dort sur la feuille.|foret 🍁@160,110 🐝@160,50,120 💤@215,40,70
+La grenouille porte une béquille.|jardin 🐸*140:tenir:🩼
+Le soleil réveille la fille.|chambre 👧*130:joie ☀️@245,76,90
+La chenille mange une feuille.|jardin 🐛@210,84 🍁@110,64
+L'oiseau regarde une oie.|ferme 🐦~@90,60 🪿@220,100
+L'oiseau boit de l'eau.|jardin 🐦@190,74 #eau@110,70
+L'oie avale trois noix.|ferme 🪿@210,100 #noix@60,34 #noix@95,34 #noix@130,34
+L'oiseau voit une poire.|jardin 🐦@210,70 🍐@100,60
+L'oie joue avec une boîte.|ferme 🪿@210,100 📦@100,70
+La voiture noire va au garage.|route #voiturenoire@100,90 #garage@240,120
+Le roi boit du lait.|salon #roi*150:manger:🥛
+Le poisson voit une étoile.|mer 🐟@210,80,120 #etoilemer@95,64,170
+Il pleut sur huit parapluies.|pluie ☂️@50,50,110 ☂️@125,50,110 ☂️@200,50,110 ☂️@275,50,110 ☂️@50,50,172 ☂️@125,50,172 ☂️@200,50,172 ☂️@275,50,172
+Le cuisinier verse de l'huile.|cuisine 👨‍🍳*110:tenir:#huile 🥗@200,60,130
+Huit huîtres sont dans la cuisine.|cuisine 🦪@120,34,130 🦪@155,34,130 🦪@190,34,130 🦪@225,34,130 🦪@120,34,100 🦪@155,34,100 🦪@190,34,100 🦪@225,34,100
+Le cuisinier prépare des huîtres.|cuisine 👨‍🍳*110:montrer 🦪@200,54,130
+Le cuisinier prend une cuillère.|cuisine 👨‍🍳*140:tenir:🥄
+La pluie tombe la nuit.|nuit 🌧️@110,90,100 🌧️@220,90,100
+Le cuisinier mange un biscuit.|cuisine 👨‍🍳*150:manger:🍪
+Je suis sous le parapluie.|pluie 👧*160:joie ☂️@160,84,82
+Le cuisinier épluche des fruits.|cuisine 👨‍🍳*110:tenir:🔪 🍎@190,40,130 🍐@225,40,130
+L'âne a avalé un ananas.|ferme 🫏@210,120 🍍@95,70
+L'abeille attrape une araignée.|jardin 🐝@110,80,130 🕷️@220,64
+L'avion atterrit dans l'arbre.|jardin 🌳@200,150 ✈️@110,80,90
+L'astronaute a un accordéon.|lune 👩‍🚀*130:tenir:🪗
+L'âne arrache un arbre.|ferme 🫏@230,110 🌳@100,120
+Le chat attrape le rat.|chambre 🐈@220,100 🐀@100,60
+Le lama mange une pizza.|cuisine 🦙@110,130 🍕@215,60,130
+Le panda a un chocolat.|foret 🐼*140:tenir:🍫
+Il y a un igloo sur l'île.|mer 🏝️@160,150,170 #igloo@150,60,150
+Le hibou habite un immeuble.|nuit 🏢@200,140 🦉@90,70
+L'hippopotame habite sur une île.|mer 🏝️@180,150,170 🦛@110,64,160
+Le hibou imite l'hippopotame.|foret 🦉@90,80 🦛@220,110
+Le hibou visite un igloo.|neige #igloo@210,110 🦉@80,74
+L'hippopotame imite un pirate.|plage 🦛@110,120 #pirate@235,100
+La fourmi mange du riz.|cuisine 🐜@110,64,130 🍚@210,70,130
+La souris est dans mon lit.|chambre 🛏️@160,150 🐁@170,50,104
+La souris mange un kiwi.|cuisine 🐁@210,80,130 🥝@115,60,130
+La fourmi fait du ski.|neige 🎿@160,100 🐜@150,60,130
+Hugo construit une usine.|route 👦*90:tenir:🔨 🏭@215,120
+Il jette son bulletin dans l'urne.|ecole 👨*100:tenir:📄 🗳️@215,90
+La tortue a une plume.|plage 🐢@120,90 🪶@220,64
+La lune est sur la statue.|chateau 🗽@140,130 🌙@140,44,46
+La tortue boit un jus.|plage 🐢~@110,90 🧃@210,64
+La tortue met un tutu.|cirque 🐢@160,120 #tutu@170,70,176
+La tortue est dans la rue.|route 🐢@160,90 🏠@60,70 🏠@260,70
+La tortue a vu une statue.|jardin 🐢~@90,80 🗽@225,130
+L'ours trouve un outil.|foret 🐻*120:tenir:🔨
+L'ours ouvre la porte.|salon 🐻*120:montrer 🚪@225,120
+Un oursin est sous la roue.|plage 🛞@160,90,130 #oursin@160,50,176
+L'ours court dans la cour.|ecoledehors 🐻*150:courir
+La poule joue à la poupée.|chambre 🐔@110,90 #poupée@215,90
+La souris goûte la soupe.|cuisine 🐁@210,74,130 🍲@120,74,130
+Le hibou a mal au genou.|foret 🦉@100,100 #genou@220,80 #aie@220,36,80
+Le loup lèche un caillou.|foret 🐺*120:montrer 🪨@205,70
+Le kangourou joue avec la roue.|jardin 🦘@110,120 🛞@220,80
+Le loup court sur la roue.|cirque 🐺*160:courir2 🛞@158,38
+L'écureuil a une écharpe.|neige 🐿️@150,120 🧣@135,54,130
+L'éléphant mange une étoile.|nuit 🐘@200,110 ⭐@90,56,130
+L'écureuil va à l'école.|route 🐿️@90,80 🏫@215,130
+L'éléphant porte une épée.|chateau 🐘@180,120 #épée@85,80
+L'écureuil allume l'électricité.|salon 🐿️@110,96 💡@215,70,100
+Bébé aime le café.|cuisine 👶*130:montrer ☕@210,60,130
+La poupée a une épée.|chambre #poupée@130,110 #épée@215,90
+La fée a trouvé une clé.|foret 🧚@120,110 🔑@220,60,130
+L'araignée est sur le canapé.|salon 🛋️@160,140 🕷️@160,60,110
+Bébé a jeté un dé.|chambre 👶*110:lancer:🎲 
+L'escargot monte l'escalier.|jardin #escalier@190,120 🐌@110,50,150
+L'aigle vole avec une seule aile.|ciel 🦅@120,110,140 🪽@240,60,120
+L'escargot mange de l'herbe.|jardin 🐌~@110,84 🌿@210,70
+L'aigle est sur l'escalier.|chateau #escalier@170,130 🦅@200,80,60
+La mère cherche sa fourchette.|cuisine 👩*110:montrer #fourchette@215,50,130
+Le perroquet boit du lait.|salon 🦜@120,100 🥛@210,70
+Le poulet balaie avec un balai.|cuisine 🐔@110,100 🧹@205,110
+Le perroquet a un jouet.|chambre 🦜@120,110 🧸@225,80
+Le lait est près du robinet.|cuisine 🥛@130,60,130 #robinet@205,70,130
+Le perroquet joue du sifflet.|jardin 🦜@120,110 #sifflet@220,60,120
+L'autruche boit de l'eau.|desert #autruche@110,140 #eau@225,70
+L'autruche court sur l'autoroute.|route #autruche@160,140 💨~@75,40,120
+Une autre auto arrive.|route 🚗@90,80 🚙@235,80
+L'autruche dort à l'hôtel.|nuit 🏨@230,120 #autruche@100,120 💤@150,36,50
+Le dauphin fait des sauts.|mer 🐬@160,96,112 🌊@160,76,176
+Le chameau mange un gâteau.|desert 🐫@210,120 🎂@90,64
+Le chameau a un beau chapeau.|desert 🐫@170,120 🎩@104,40,76
+Le château est sur le bateau.|mer 🚢@160,130,180 🏰@160,64,92
+L'orage tombe sur l'horloge.|nuit ⛈️@160,90,80 🕰️@160,90,176
+L'oreille écoute l'orage.|ciel 👂@90,90,150 ⛈️@225,90,130
+L'homme mange une olive.|cuisine 👨*150:manger:🫒
+Le homard achète un ordinateur.|plage 🦞@110,100 💻@220,84
+L'homme porte une orange.|jardin 👨*140:tenir:🍊
+Le coq porte une botte.|ferme 🐓@120,110 👢@220,70
+La grenouille monte sur la pomme.|jardin 🍎@160,110 🐸@160,50,76
+Le robot fait du chocolat.|cuisine 🤖*110:montrer 🍫@205,60,130
+Le lion dort sur la moto.|route 🏍️@160,120 🦁@150,60,110 💤@205,40,70
+Deux euros sont sur la queue.|ferme 🐄@130,120 #euro@180,30,88 #euro@214,30,88
+Les œufs coûtent deux euros.|cuisine #œufs@110,80,130 #euro@195,40,128 #euro@245,40,128
+Les œufs sont près du feu.|foret #œufs@100,80 🔥@215,90
+La danseuse a deux nœuds.|cirque 💃@160,130 🎀@80,50,100 🎀@240,50,100
+La coiffeuse coupe les cheveux.|bain 👩*100:tenir:✂️ 👦*215~:assis
+La chanteuse a les cheveux bleus.|cirque #bleue*150:tenir:🎤
+Le feu est bleu.|foret #feubleu@160,120
+La danseuse ferme les yeux.|cirque #dodo*160:joie 🎵@240,40,80
+Monsieur regarde le feu.|foret 👨*100:montrer 🔥@225,80
+Les nœuds bleus sont dans ses cheveux.|chambre #noeuds@160,140
+Un œil regarde un œuf.|cuisine 👁️@110,70,130 🥚@215,60,130
+L'œuf a un œil.|jardin #oeufoeil@160,130
+Le facteur a une fleur.|route 📮@250,90 👨*120:tenir:🌼
+L'écureuil cueille une fleur.|jardin 🐿️@120,100 🌼@215,70
+Le docteur soigne le cœur.|salon 👨‍⚕️*110:tenir:🩹 ❤️@220,80,150
+Le beurre est sur la feuille.|foret 🍁@160,110 🧈@160,54,130
+Ma sœur a peur du tracteur.|ferme 👧*90:joie 🚜@225,110 #aie@90,30,60
+Le renard mange un petit melon.|foret 🦊*120:manger:🍈
+La chenille marche sur la chemise.|chambre #chemise@160,130 🐛@160,50,120
+Le requin a une chemise.|mer 🦈@120,110,150 #chemise@235,80,150
+La grenouille mange une cerise.|jardin 🐸*130:manger:🍒
+Le cheval regarde par la fenêtre.|salon 🪟@170,130 🐴@170,56,110
+La petite crevette porte un tournevis.|mer 🦐@110,90,150 🪛@215,64,150
+L'ange lit une enveloppe.|ciel 👼@110,100,150 ✉️@215,64,130
+L'ambulance emmène l'enfant.|route 🚑@200,120 👦*80:marcher
+L'ange change l'ampoule.|salon 👼@110,110 💡@205,60,100
+L'enfant embrasse un ange.|jardin 👧*100:montrer 👼@210,90 ❤️@155,24,70
+L'ancre tombe sur l'ambulance.|route 🚑@170,130 ⚓@180,46,56 💥@230,34,70
+Maman danse avec un pantalon.|salon 👩*130:tenir:👖 🎵@240,36,70
+Le panda chante une chanson.|cirque 🐼*140:tenir:🎤 🎵@235,40,70
+Le serpent a mal aux dents.|desert 🐍@120,110 🦷@225,54,120 #aie@225,46,70
+L'éléphant mange un croissant.|plage 🐘@200,120 🥐@80,60
+Le paon a mis des gants.|jardin 🦚@120,120 🧤@230,64
+Le serpent a un volant.|route 🐍@120,100 #volant@220,80
+L'enfant tient un aimant.|salon 👦*120:tenir:🧲 🔩@230,40
+Mon oncle mange onze bonbons.|salon 👨*70:manger:🍬 🍬@130,32,70 🍬@170,32,70 🍬@210,32,70 🍬@250,32,70 🍬@130,32,106 🍬@170,32,106 🍬@210,32,106 🍬@250,32,106 🍬@130,32,142 🍬@170,32,142 🍬@210,32,142
+Onze ballons sont sur le pont.|plage #pont@160,150 🎈@60,34,72 🎈@80,34,92 🎈@100,34,72 🎈@120,34,92 🎈@140,34,72 🎈@160,34,92 🎈@180,34,72 🎈@200,34,92 🎈@220,34,72 🎈@240,34,92 🎈@260,34,72
+Mon oncle se ronge les ongles.|salon 👨*150:manger
+L'oncle montre onze ballons.|jardin 👨*80:montrer 🎈@150,36,60 🎈@190,36,60 🎈@230,36,60 🎈@270,36,60 🎈@150,36,100 🎈@190,36,100 🎈@230,36,100 🎈@270,36,100 🎈@170,36,140 🎈@210,36,140 🎈@250,36,140
+Le mouton compte les moutons.|nuit 🐑@80,70 🐑@160,70 🐑@240,70 💭@80,44,90
+Mon oncle plonge du pont.|plage #pont@200,140 👨*80:sauter
+Le cochon tombe sur le savon.|bain 🐷*140:tomber 🧼@220,46
+Le dragon fait du violon.|chateau 🐉@120,120 🎻@230,74
+Le mouton mange un melon.|ferme 🐑@210,100 🍈@100,60
+Le poisson fait des ronds.|mer 🐟@210,90,130 #ronds@110,80,120
+L'insecte mord l'infirmière.|salon 👩‍⚕️*110:joie 🪲@200,40,90 💥@165,26,90
+L'infirmière éteint l'incendie.|route #incendie@225,130 👩‍⚕️*90:tenir:🧯
+L'insecte grimpe sur le pingouin.|neige 🐧@160,130 🪲@160,40,70
+L'infirmière soigne le singe.|salon 👩‍⚕️*100:tenir:🩹 🐒@215,90
+L'insecte mange du pain.|cuisine 🪲@110,60,130 🍞@210,70,130
+Le singe peint la dinde.|ferme 🐵*110:tenir:🖌️ 🦃@225,90
+La princesse grimpe sur le sapin.|foret 🌲@170,160 👸@170,46,90
+Le prince pince le singe.|foret #roi*110:montrer 🐵@205,80 💥@170,24,100
+Le lapin mange du pain.|jardin 🐰*140:manger:🍞
+Le requin prend un bain.|bain 🛁@160,150 🦈@150,64,124
+Le poussin est dans le jardin.|jardin 🐤@160,90 🌷@70,50 🌼@250,50
+Le lapin a un coussin.|salon 🐰*130:tenir:#coussin
+Un lapin prend un train.|route 🐰*90:montrer 🚆@220,110
+Un ours brun dort.|foret 🐻*160:dormirsol
+Un monsieur met du parfum.|bain 👨*120:tenir:#parfum
+Lundi, j'ai mangé un pain.|cuisine #lundi@230,70,80 👦*110:manger:🥖
+Un ours brun a un parfum.|foret 🐻*130:tenir:#parfum
+Un chien brun sent un parfum.|salon 🐕@200,110 #parfum@100,70
+Le panda ouvre un cadeau.|salon 🐼*110:joie 🎁@220,90
+Le crocodile attend son cadeau.|jardin 🐊@210,110 🎁@90,64
+Le panda écoute la radio.|chambre 🐼*110:montrer 📻@220,80 🎵@260,36,90
+Une vague emporte la pirogue.|mer 🌊@190,130,170 #pirogue@110,110,100
+Le zombie entre au zoo.|nuit #zoo@215,130 🧟*90:marcher
+Le zèbre compte jusqu'à zéro.|ecole 🦓@110,110 #n0@220,90,150
+Le cochon grimpe à l'échelle.|ferme 🪜@170,150 🐖@170,64,80
+Le cochon porte une écharpe.|neige 🐷*120:tenir:🧣
+Le cochon a une fourchette.|cuisine 🐷*130:tenir:#fourchette
+Le ninja porte un pyjama.|chambre 🥷*110:montrer #pyjama@220,110
+Le pigeon mange une aubergine.|jardin #pigeon@110,100 🍆@220,64
+Le ninja souffle la bougie.|nuit 🥷*100:montrer 💨~@165,34,100 🕯️@230,90
+La nageuse voit un pigeon.|plage 👩*100:montrer #pigeon@225,84
+Le pigeon met un pyjama.|chambre #pigeon@110,100 #pyjama@225,100
+L'aigle attrape un escargot.|ciel 🦅@170,110,120 🐌@170,46,165
+Le fantôme mange des gaufres.|cuisine 👻@110,110 🧇@215,60,130
+Le dauphin a une chaussure.|plage 🐬@120,110,150 👟@225,60
+Eugène mange des œufs.|cuisine 👦*110:manger:🥄 #œufs@210,80,130
+Eugénie donne deux euros.|route 👧*110:montrer #euro@195,42,110 #euro@245,42,110
+L'euro est près des œufs.|cuisine #euro@115,50,128 #œufs@210,80,130
+La chanteuse et la danseuse sautent.|cirque 👩*100:tenir:🎤 💃@220,120
+La danseuse dessine au feutre.|ecole 💃@110,120 #feutre@225,80
+Huit biscuits sont sur la table.|cuisine 🍪@110,30,130 🍪@143,30,130 🍪@176,30,130 🍪@209,30,130 🍪@110,30,100 🍪@143,30,100 🍪@176,30,100 🍪@209,30,100
+La tortue dort devant l'usine.|route 🏭@210,130 🐢@90,70 💤@110,36,100
+Jules arrive à l'usine.|route 🏭@225,130 👦*90:marcher
+La statue est devant l'usine.|route 🏭@230,130 🗽@95,120
+L'ours mange de la soupe.|cuisine 🐻*110:manger:🥄 🍲@200,64,130
+L'écureuil vole un œuf.|foret 🐿️@200,100 🥚@110,50
+Le tracteur transporte un œuf.|ferme 🚜@160,120 🥚@200,44,84
+Le docteur regarde mon œil.|salon 👨‍⚕️*100:montrer 👁️@215,80,130
+Lundi, un ours danse.|cirque #lundi@70,64,84 🐻*180:joie 🎵@260,40,70
+Lundi, il y a un gâteau.|cuisine #lundi@235,64,74 🎂@160,80,130
+Lundi, un chien arrive.|route #lundi@75,64,84 🐕@200,100

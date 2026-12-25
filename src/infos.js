@@ -1,0 +1,43 @@
+/* ===== PHONÈMES : symbole, graphie, famille, mot-clé, consigne pour l'enfant, repère pour la logopède ===== */
+const FAMILLES=['Occlusives','Fricatives','Nasales','Liquides','Semi-consonnes','Voyelles orales','Voyelles nasales'];
+const PHONEMES=[
+['p','p',0,'pomme','Ferme tes lèvres, puis ouvre-les d’un coup : ça fait « pop » !','Occlusive bilabiale sourde. Voile relevé, explosion labiale, pas de vibration.'],
+['b','b',0,'ballon','Ferme tes lèvres, fais vibrer ta gorge, puis ouvre d’un coup.','Occlusive bilabiale sonore. Même position que /p/, avec vibration des cordes vocales.'],
+['t','t',0,'tomate','Colle la pointe de ta langue derrière tes dents du haut, puis lâche.','Occlusive apico-dentale sourde. Voile relevé, bords de la langue contre les molaires.'],
+['d','d',0,'dé','Colle la pointe de ta langue derrière tes dents du haut et fais vibrer ta gorge.','Occlusive apico-dentale sonore. Même position que /t/, avec vibration.'],
+['k','c',0,'coq','Garde la pointe de ta langue en bas. C’est le fond de ta langue qui monte, tout derrière.','Occlusive dorso-vélaire sourde. Pointe en bas, dos contre le voile.'],
+['g','g',0,'gâteau','La pointe de ta langue reste en bas, le fond monte derrière, et ta gorge vibre.','Occlusive dorso-vélaire sonore. Même position que /k/, avec vibration.'],
+['f','f',1,'fée','Pose tes dents du haut sur ta lèvre du bas et souffle doucement.','Fricative labio-dentale sourde. Souffle continu.'],
+['v','v',1,'vélo','Pose tes dents du haut sur ta lèvre du bas, souffle et fais vibrer : ça chatouille !','Fricative labio-dentale sonore. Même position que /f/, avec vibration.'],
+['s','s',1,'soleil','Souris, serre tes dents, garde ta langue derrière et souffle comme le serpent.','Fricative alvéolaire sourde. Lèvres étirées, filet d’air médian. Ici, pointe basse derrière les incisives inférieures ; la variante pointe haute existe aussi.'],
+['z','z',1,'zèbre','Comme le serpent, mais ta gorge vibre : fais l’abeille !','Fricative alvéolaire sonore. Même position que /s/, avec vibration.'],
+['ʃ','ch',1,'chat','Avance tes lèvres en rond, recule un peu ta langue et souffle : « chut ! »','Fricative post-alvéolaire sourde. Lèvres projetées, langue plus en arrière que pour /s/, écoulement large.'],
+['ʒ','j',1,'jupe','Avance tes lèvres en rond comme pour « chut », et fais vibrer ta gorge.','Fricative post-alvéolaire sonore. Même position que /ʃ/, avec vibration.'],
+['m','m',2,'maison','Ferme tes lèvres et laisse sortir le son par ton nez : « mmm ! »','Occlusive nasale bilabiale. Voile abaissé, vibration, écoulement nasal.'],
+['n','n',2,'nez','Colle la pointe de ta langue derrière tes dents du haut. Le son sort par ton nez.','Nasale apico-dentale. Position de /t/ et /d/, voile abaissé.'],
+['ɲ','gn',2,'montagne','Colle le milieu de ta langue au plafond de ta bouche. Le son sort par ton nez.','Nasale palatale. Pointe en bas, dos contre le palais dur, voile abaissé.'],
+['l','l',3,'lion','Lève la pointe de ta langue derrière tes dents du haut. L’air passe sur les côtés.','Latérale apico-alvéolaire sonore. Écoulement par les bords de la langue ; la flèche du schéma montre seulement la direction de l’air.'],
+['ʁ','r',3,'robot','Garde la pointe de ta langue en bas. Ça gratte tout au fond, comme un petit gargarisme.','Fricative uvulaire sonore (r français, non roulé). Dos postérieur proche de la luette. S’assourdit au contact d’une consonne sourde.'],
+['j','ill',4,'yoyo','Souris, monte ta langue près du plafond et glisse vite vers le son suivant.','Semi-consonne palatale. Lèvres étirées, position proche de /i/, plus serrée et brève.'],
+['w','oi',4,'oiseau','Fais un petit rond avec tes lèvres, comme pour « ou », puis ouvre vite.','Semi-consonne labio-vélaire. Lèvres arrondies, dos relevé vers le voile.'],
+['ɥ','ui',4,'huit','Arrondis tes lèvres comme pour « u », puis glisse vite vers « i ».','Semi-consonne labio-palatale. Langue de /j/, lèvres arrondies. En Belgique, souvent réalisée [w].'],
+['a','a',5,'avion','Ouvre grand ta bouche, comme chez le docteur. Ta langue se repose en bas.','Voyelle ouverte, non arrondie.'],
+['i','i',5,'île','Fais un grand sourire. Ta langue monte vers le plafond.','Voyelle fermée antérieure, lèvres étirées.'],
+['y','u',5,'lune','Garde ta langue comme pour « i », mais avance tes lèvres en petit rond.','Voyelle fermée antérieure arrondie. Langue de /i/, lèvres de /u/.'],
+['u','ou',5,'loup','Avance tes lèvres en tout petit rond et recule ta langue.','Voyelle fermée postérieure arrondie.'],
+['e','é',5,'éléphant','Souris un peu. Ta langue touche tes dents du bas.','Voyelle mi-fermée antérieure non arrondie.'],
+['ɛ','è',5,'zèbre','Souris et ouvre un peu plus ta bouche que pour « é ».','Voyelle mi-ouverte antérieure non arrondie.'],
+['o','o / eau',5,'moto','Fais un rond avec tes lèvres et recule ta langue.','Voyelle mi-fermée postérieure arrondie (« moto »).'],
+['ɔ','o',5,'pomme','Fais un rond plus grand que pour « eau ».','Voyelle mi-ouverte postérieure arrondie (« pomme »).'],
+['ø','eu',5,'feu','Dis « é » puis avance tes lèvres en rond, sans bouger ta langue.','Voyelle mi-fermée antérieure arrondie (« feu »).'],
+['œ','eu / œu',5,'fleur','Dis « è » puis arrondis tes lèvres.','Voyelle mi-ouverte antérieure arrondie (« fleur »).'],
+['ə','e',5,'cheval','Tout est détendu : la bouche à peine ouverte et la langue au milieu.','Voyelle centrale, « e » caduc. Souvent réalisée comme /ø/ ou /œ/.'],
+['ɑ̃','an',6,'gant','Ouvre ta bouche et laisse sortir le son par la bouche et par le nez.','Voyelle nasale ouverte postérieure. Voile abaissé, double écoulement.'],
+['ɔ̃','on',6,'ballon','Fais un petit rond avec tes lèvres. Le son sort par la bouche et par le nez.','Voyelle nasale postérieure arrondie. Voile abaissé.'],
+['ɛ̃','in',6,'lapin','Souris, bouche ouverte. Le son sort par la bouche et par le nez.','Voyelle nasale antérieure non arrondie. Voile abaissé.'],
+['œ̃','un',6,'un','Dis « in » en arrondissant tes lèvres.','Voyelle nasale antérieure arrondie. Distincte de /ɛ̃/ en Belgique ; souvent confondue avec /ɛ̃/ dans une partie de la France.'],
+].map(([s,g,f,k,enfant,pro])=>({s,g,f,k,enfant,pro}));
+// Positions sans mot adapté : l'explication s'affiche sous le sélecteur
+const ABSENT={
+'ɲ:i':'« gn » ne se trouve presque jamais au début d’un mot (sauf quelques mots rares, comme « gnocchi »).','w:f':'Aucun mot français courant ne se termine par ce son.','ɥ:f':'Aucun mot français ne se termine par ce son.',
+'ɔ:f':'En fin de mot, « o » se prononce toujours fermé : /o/.','œ:f':'En fin de mot, « eu » se prononce toujours fermé : /ø/.','ə:i':'Aucun mot français ne commence par « e » muet.','ə:f':'Le « e » final ne se prononce pas, sauf dans de petits mots comme « le ».'};

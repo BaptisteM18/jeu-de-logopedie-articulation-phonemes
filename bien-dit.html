@@ -1,0 +1,1538 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><title>Bien dit !</title>
+<meta name="claude:search" content="Jeu de logopédie en français pour travailler l'articulation avec des enfants. On choisit un phonème, sa position et le niveau mots ou phrases, puis on valide chaque image avec un point vert ou rouge. Schémas animés des lèvres et de la langue. Style iOS. Aussi : orthophonie, prononciation, cartes de dénomination.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Bien dit !">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f2f2f7,#000);--card:light-dark(#fff,#1c1c1e);--ink:light-dark(#000,#fff);--sub:light-dark(#62626a,#a1a1a8);--fill:light-dark(#e4e4ea,#2c2c2e);--seg:light-dark(#fff,#636366);--line:light-dark(#d9d9de,#38383a);--blue:light-dark(#007aff,#0a84ff);--link:light-dark(#0064d2,#4da3ff);--green:#34c759;--red:#ff3b30;--son:light-dark(#d70015,#ff6961);--bar:light-dark(#f2f2f7cc,#1c1c1ecc);--spring:cubic-bezier(.3,1.4,.5,1)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif;overflow:hidden;-webkit-text-size-adjust:100%}
+button,input,select{font:inherit;color:inherit}
+button{border:0;background:none;padding:0;cursor:pointer;touch-action:manipulation;transition:transform .25s var(--spring),opacity .15s}
+button:active{transform:scale(.96);opacity:.75}
+button:disabled{cursor:default;opacity:.35;transform:none}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+h1,h2,h3,p{margin:0}h1{font-size:34px;line-height:1.1;letter-spacing:-.4px}h2{font-size:22px;line-height:1.2}
+.sub{color:var(--sub);font-size:15px}
+#app{height:100%;display:flex;flex-direction:column}
+nav{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;min-height:52px;padding:env(safe-area-inset-top) max(12px,env(safe-area-inset-right)) 0 max(12px,env(safe-area-inset-left));background:var(--bar);-webkit-backdrop-filter:blur(20px) saturate(1.8);backdrop-filter:blur(20px) saturate(1.8);border-bottom:.5px solid var(--line);z-index:2}
+nav strong{text-align:center;white-space:nowrap}nav>div:last-child{text-align:right;display:flex;justify-content:flex-end}
+.nb{color:var(--link);min-height:44px;min-width:44px;padding:0 6px;white-space:nowrap}
+main{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:20px max(16px,env(safe-area-inset-right)) calc(28px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+.w{max-width:980px;margin:auto}.n{max-width:620px}
+.lab{font-size:15px;color:var(--sub);margin:24px 16px 8px;font-weight:400}
+.card,.list{background:var(--card);border-radius:20px;box-shadow:0 1px 3px #0000000f}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:12px}
+.tile{background:var(--card);border-radius:20px;padding:10px 6px 10px;box-shadow:0 1px 3px #0000000f,0 4px 14px #0000000a;display:grid;justify-items:center;gap:1px;min-height:128px}
+.tile b{font-size:28px;line-height:1.1;white-space:nowrap}.tile span{color:var(--sub);font-size:14px}.tile .im{width:46px;height:46px}.tile small{font-size:14px}
+.im{display:block}.im svg,.im img{display:block;width:100%;height:100%;object-fit:contain}
+.list{overflow:hidden}.row{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;padding:8px 16px;text-align:left}
+.row+.row{border-top:.5px solid var(--line)}.row>.g{flex:1}.row.act{color:var(--link)}.row.danger{color:var(--red)}
+.chev{color:var(--sub);font-size:22px;line-height:1}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);background:var(--fill);border-radius:12px;padding:3px}
+.seg button{min-height:44px;border-radius:9px;font-size:15px;font-weight:500;padding:0 2px}
+.seg button[aria-pressed=true]{background:var(--seg);box-shadow:0 2px 6px #0002;font-weight:600}
+.sw{appearance:none;-webkit-appearance:none;margin:0;width:51px;height:31px;border-radius:16px;background:var(--fill);position:relative;transition:background .2s;flex:none;cursor:pointer}
+.sw::after{content:"";position:absolute;width:27px;height:27px;border-radius:50%;background:#fff;top:2px;left:2px;box-shadow:0 2px 5px #0004;transition:transform .3s var(--spring)}.sw:checked{background:var(--green)}.sw:checked::after{transform:translateX(20px)}
+.btn{display:block;width:100%;min-height:52px;border-radius:16px;background:var(--blue);color:#fff;font-weight:600;padding:0 16px}.btn.sec{background:var(--fill);color:var(--link)}.stack{display:grid;gap:12px;margin-top:24px}
+.tete{display:flex;align-items:center;gap:16px;padding:16px}.tete .big{font-size:44px;font-weight:700;line-height:1;white-space:nowrap}
+/* jeu */
+.jeu{height:100%;display:flex;flex-direction:column;padding-top:12px;padding-bottom:calc(12px + env(safe-area-inset-bottom));overflow:hidden}
+.prog{display:flex;align-items:center;gap:12px;max-width:760px;width:100%;margin:0 auto 12px;font-size:15px;color:var(--sub);white-space:nowrap}.prog i{flex:1;height:8px;border-radius:4px;background:var(--fill);overflow:hidden}.prog i b{display:block;height:100%;background:var(--green);border-radius:4px;transition:width .5s var(--spring)}
+.carte{flex:1;min-height:0;width:100%;max-width:760px;margin:auto;background:var(--card);border-radius:28px;box-shadow:0 2px 6px #0000000d,0 12px 36px #00000014;display:flex;flex-direction:column;align-items:center;padding:16px;gap:10px;animation:in .45s var(--spring)}
+.carte .im{flex:1;min-height:0;width:100%;display:grid;place-items:center}.carte .im svg,.carte .im img{width:100%;height:100%;max-height:100%;border-radius:18px}
+.carte .im svg.mot{max-width:420px}
+.txt{font-size:clamp(34px,7.5vw,60px);font-weight:700;line-height:1.15;text-align:center;min-height:52px;text-wrap:balance}.txt.ph{font-size:clamp(25px,4.6vw,40px)}.txt em{font-style:normal;color:var(--son)}
+.txt.cache{color:var(--link);font-size:19px;font-weight:600;width:100%}
+.pts{display:flex;align-items:center;justify-content:center;gap:clamp(20px,7vw,72px);padding-top:14px}
+.pt{width:84px;height:84px;border-radius:50%;box-shadow:0 6px 18px #0003,inset 0 -5px 10px #0002,inset 0 5px 10px #fff5}.pt.r{background:var(--red)}.pt.v{background:var(--green)}.pt:active{transform:scale(.88)}
+.outils{display:flex;gap:10px}.rond{width:52px;height:52px;border-radius:50%;background:var(--card);display:grid;place-items:center;box-shadow:0 1px 4px #0002;color:var(--link)}.rond svg{width:26px;height:26px}
+.toast{position:fixed;left:50%;top:calc(66px + env(safe-area-inset-top));transform:translateX(-50%);background:var(--card);border-radius:22px;padding:10px 20px;font-weight:600;box-shadow:0 6px 24px #0003;animation:t 1.7s both;pointer-events:none;z-index:9;white-space:nowrap}
+@keyframes in{from{transform:scale(.93) translateY(14px);opacity:0}}@keyframes t{0%{opacity:0;translate:0 -16px}12%,80%{opacity:1;translate:0}to{opacity:0}}
+@media(orientation:landscape) and (max-height:560px){.jeu{display:grid;grid-template:auto minmax(0,1fr)/minmax(0,1fr) auto;column-gap:16px}.prog{grid-column:1/3;margin-bottom:8px}.carte{height:100%;max-width:none;padding:8px 12px}.txt,.txt.ph{font-size:26px;min-height:32px}.pts{flex-wrap:wrap;width:190px;gap:16px;padding:0;align-content:center}.outils{order:3}}
+/* feuilles */
+dialog{border:0;padding:0;margin:auto auto 0;width:100%;max-width:820px;max-height:92%;background:var(--bg);color:var(--ink);border-radius:24px 24px 0 0;overflow:hidden}
+dialog[open]{display:flex;flex-direction:column;animation:up .45s cubic-bezier(.2,1,.3,1)}dialog::backdrop{background:#0006}@keyframes up{from{transform:translateY(100%)}}
+.fh{display:grid;grid-template-columns:1fr auto;align-items:center;padding:10px 10px 8px 20px;border-bottom:.5px solid var(--line)}.fh .nb{font-weight:600}
+.fc{overflow-y:auto;padding:16px 16px calc(24px + env(safe-area-inset-bottom))}
+.sch{display:grid;grid-template-columns:1fr 1.05fr;gap:12px}.sch figure{margin:0;background:#fff;border-radius:20px;overflow:hidden;display:flex;flex-direction:column}.sch figcaption{padding:8px 12px;font-size:15px;font-weight:600;color:#1c1c1e;text-align:center}.sch svg{display:block;width:100%;margin:auto}
+@media(max-width:560px){.sch{grid-template-columns:1fr}.levres{max-height:210px}.coupe{max-height:330px}}
+.enf{font-size:20px;font-weight:600;line-height:1.35;margin:16px 4px 8px}
+.cles{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--sub);margin:12px 4px}.cles i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px}
+.air{fill:none;stroke:#0a7aff;stroke-width:5;stroke-linecap:round;stroke-dasharray:11 8;animation:air .8s linear infinite}@keyframes air{to{stroke-dashoffset:-19}}
+.vib path{animation:vb .5s ease-in-out infinite alternate}.vib path:nth-child(2){animation-delay:.12s}.vib path:nth-child(3){animation-delay:.24s}@keyframes vb{from{opacity:.25}to{opacity:1}}
+.contact{fill:#ffd60a66;stroke:#ffd60a;stroke-width:3.5}.etiq{font:600 12px -apple-system,Arial,sans-serif;fill:#3a2016}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:20px 0}.stats .card{padding:14px 8px;text-align:center;font-size:14px;color:var(--sub);line-height:1.25}.stats b{display:block;font-size:32px;color:var(--ink);line-height:1.2}
+.row .im{width:48px;height:48px;flex:none}.row .im.sc{width:76px}.pill{background:var(--fill);color:var(--link);border-radius:22px;min-height:44px;padding:0 14px;font-size:15px;font-weight:600;display:inline-grid;place-items:center;cursor:pointer;flex:none}
+.pill input{position:absolute;opacity:0;width:1px;height:1px}.pill:focus-within{outline:3px solid var(--blue)}
+.champ{width:100%;min-height:44px;border:0;background:none;font-size:17px;outline-offset:-2px}label.row{cursor:pointer}
+#conf{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:5}#conf i{position:absolute;top:-20px;width:10px;height:14px;border-radius:3px;animation:cf 3.2s ease-in forwards}@keyframes cf{to{transform:translateY(110vh) rotate(720deg);opacity:.7}}
+@media(prefers-reduced-motion:reduce){*,*::after,::backdrop{animation:none!important;transition:none!important}.toast{animation:none}}
+.pt{flex:none}.carte .im{container-type:size}.carte .im svg.scene{width:min(100cqw,160cqh);height:auto}
+.etiq .cl{fill:#fff}.anim{position:sticky;bottom:0;margin:12px 0;box-shadow:0 0 0 8px var(--bg)}
+@media(max-width:560px){.levres{max-height:150px}.coupe{max-height:290px}}
+@media(max-width:400px){.pts{gap:12px}.pt{width:76px;height:76px}.outils{gap:6px}.rond{width:46px;height:46px}}
+/* ===== HABILLAGE : une couleur par famille de sons, lettres arrondies ===== */
+:root{--rond:ui-rounded,"SF Pro Rounded","Arial Rounded MT Bold",-apple-system,"Nunito",sans-serif;--c:#0a6fe0}
+.f0{--c:#d9480f}.f1{--c:#0a6fe0}.f2{--c:#8944d8}.f3{--c:#007d8a}.f4{--c:#d6336c}.f5{--c:#4a56d6}.f6{--c:#a06200}
+.f0,.f1,.f2,.f3,.f4,.f5,.f6{--doux:light-dark(color-mix(in srgb,var(--c) 11%,#fff),color-mix(in srgb,var(--c) 30%,#141416));--mot:light-dark(var(--c),color-mix(in srgb,var(--c) 52%,#fff))}
+h1,h2,.lab,.tile b,.tete .big,.txt,.btn,.stats b,nav strong,.enf,.toast,.prog{font-family:var(--rond)}
+h1{font-weight:800}
+/* accueil */
+.home{padding:0}.hero{background:#0b72f0;color:#fff;overflow:hidden;position:relative;padding:calc(10px + env(safe-area-inset-top)) max(20px,env(safe-area-inset-right)) 0 max(20px,env(safe-area-inset-left))}
+.hero .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(150px,300px);align-items:end;gap:8px 24px;position:relative}
+.hero .top{grid-column:1/3;text-align:right}.hero .top button{background:#ffffff2e;color:#fff;border-radius:22px;min-height:44px;padding:0 18px;font-weight:600}
+.hero h1{font-size:clamp(40px,8vw,68px);line-height:1}.hero p{font-size:clamp(17px,2.4vw,22px);margin:10px 0 0}.hero .dit{align-self:center;padding-bottom:28px}
+.hero .bul{display:block;width:100%;margin-bottom:-6%}
+.hero .rep{display:inline-flex;align-items:center;min-height:48px;margin-top:18px;padding:6px 20px;border-radius:24px;background:#fff;color:#0a58bd;font-weight:700;font-family:var(--rond);text-align:left}
+.fams{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:26px 14px;padding:24px max(16px,env(safe-area-inset-right)) calc(36px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+.fam{grid-column:span var(--n)}.fam h2{color:var(--mot);font-size:20px;margin:0 4px 10px}.fam .grid{grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:14px}
+.tile{padding:10px 6px 12px;border-radius:24px;gap:0;align-content:start;box-shadow:0 1px 2px #0000000d,0 6px 18px #0000000d}
+.tile b{color:var(--mot);font-size:32px;font-weight:800;line-height:1.15}.tile .im{width:68px;height:68px;padding:11px;border-radius:50%;background:var(--doux);margin:6px 0 5px}.tile small{font-size:15px;font-weight:500}
+@media(max-width:699px){.fam{grid-column:1/-1}.fam .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.fams{gap:24px 10px}.hero .w{grid-template-columns:minmax(0,1fr) 42%;gap:4px 10px}.hero .dit{padding-bottom:22px}}
+/* réglages */
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px;align-items:start;max-width:980px;margin:auto}
+.fiche{background:var(--c);color:#fff;border-radius:28px;overflow:hidden;position:sticky;top:0}.fiche .tt{display:flex;align-items:center;gap:14px;padding:20px 20px 18px}
+.fiche .big{font:800 clamp(52px,8vw,76px)/1 var(--rond);white-space:nowrap}.fiche .tt>span:nth-child(2){flex:1;font-size:17px;line-height:1.35}.fiche .tt .im{width:88px;height:88px;padding:15px;border-radius:50%;background:#fff;flex:none}
+.fiche .vue{display:grid;grid-template-columns:1fr 1fr;gap:3px;width:100%;background:var(--c);color:#fff;text-align:center;font-weight:600}.fiche .vue>span{background:#fff;overflow:hidden;display:grid;align-items:center}.fiche .vue svg{display:block;width:100%;height:100%;max-height:none;pointer-events:none}.fiche .vue .etiq{display:none}.fiche .vue i{grid-column:1/3;font-style:normal;padding:14px}
+.duo .lab:first-child{margin-top:0}.lab{font-weight:600}
+main[data-ecran] .seg button[aria-pressed=true]{background:var(--c);color:#fff}main[data-ecran] .btn:not(.sec){background:var(--c)}main[data-ecran] .row.act{color:var(--mot)}
+footer{padding:10px max(16px,env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));background:var(--bar);border-top:.5px solid var(--line)}footer .btn{background:var(--c);max-width:980px;margin:auto}.btn{border-radius:18px;font-size:18px;min-height:56px}
+@media(max-width:699px){.duo{grid-template-columns:minmax(0,1fr);gap:20px}.fiche{position:static}.fiche .vue{height:auto}.fiche .vue>span{height:112px}.fiche .vue .levres,.fiche .vue .coupe{width:100%;height:112px}}
+/* jeu */
+.jeu{background:var(--doux)}.jeu .prog{color:var(--ink);font-weight:700;font-size:17px}.prog i{background:light-dark(#fff,#0006);height:12px;border-radius:6px}.prog i.pas{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px;background:none}.prog i.pas b{border-radius:6px;background:light-dark(#fff,#0006)}.prog i.pas b.ok{background:var(--green)}
+.pile{flex:1;min-height:0;width:100%;max-width:760px;margin:0 auto;position:relative;padding-bottom:20px;display:flex}
+.pile::before,.pile::after{content:"";position:absolute;height:60px;border-radius:0 0 30px 30px;background:light-dark(#fff,#2a2a2d);box-shadow:0 2px 8px #0000001c}
+.pile::before{left:7%;right:7%;bottom:0;opacity:.6}.pile::after{left:3.500%;right:3.500%;bottom:10px;opacity:.85}.pile.p1::before,.pile.p1::after,.pile.p2::before{display:none}
+.carte{position:relative;z-index:1;margin:0;max-width:none;border-radius:32px;padding:14px 14px 18px;gap:14px;box-shadow:0 2px 6px #00000010,0 10px 30px #00000014}
+.carte .im{border-radius:22px}.mots .carte .im{background:var(--doux)}.carte .im svg.mot{width:min(74cqw,80cqh);height:auto;max-width:480px}.carte .im img{object-fit:contain}
+.carte .im svg.scene{border-radius:22px}.txt{font-weight:800}.txt.cache{color:var(--mot)}
+.pts{padding-top:16px}.pt{width:92px;height:92px;box-shadow:0 0 0 6px light-dark(#fff,#1c1c1e),0 8px 22px #0000002e}.rond{color:var(--mot);width:54px;height:54px}
+.vol{position:fixed;z-index:6;pointer-events:none;margin:0;animation:vol .5s ease-in forwards}.vol.non{z-index:0;animation-name:retour}
+@keyframes vol{to{transform:translate(70vw,-8vh) rotate(16deg);opacity:0}}@keyframes retour{40%{transform:translateY(34px) scale(.95)}to{transform:translateY(30px) scale(.88);opacity:0}}
+.toast{background:light-dark(#1c1c1e,#fff);color:light-dark(#fff,#1c1c1e);font-size:19px;padding:12px 24px;border-radius:26px}
+@media(max-width:400px){.pt{width:78px;height:78px}.rond{width:46px;height:46px}.pts{gap:14px}}
+@media(orientation:landscape) and (max-height:560px){.pile{max-width:none;height:100%;padding-bottom:14px}.carte{padding:8px;gap:6px;border-radius:24px}.pt{width:80px;height:80px}.pts{padding:0;gap:22px}.outils .rond{width:48px;height:48px}.hero .bul{max-width:200px;justify-self:end}}
+/* bilan */
+.res{background:var(--c);color:#fff;border-radius:32px;padding:26px 22px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 24px;align-items:center;text-align:left}
+.ring{width:clamp(116px,24vw,168px)}.ring text{font:800 26px var(--rond);fill:#fff}.res h1{font-size:clamp(27px,5vw,42px);text-wrap:balance}.res p{margin-top:8px}.res .deux{grid-column:1/3;display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.res .deux span{background:#ffffff26;border-radius:18px;padding:12px 14px;font-size:15px;line-height:1.25}.res .deux b{display:block;font:800 30px/1.1 var(--rond)}
+main.fin .btn:not(.sec){background:var(--c)}main.fin .stack{margin-top:20px!important}
+.btn.sec{color:var(--mot,var(--link));background:light-dark(#fff,#2c2c2e)}dialog .btn.sec{background:var(--fill)}
+.rs{border-radius:14px}.row .im:not(.sc){background:var(--doux,var(--fill));border-radius:50%;padding:8px}.row .im:not(.sc) img{border-radius:6px}.row .im.sc svg{border-radius:8px}
+/* bouche */
+.sch figure{border-radius:24px}.sch figcaption{font-family:var(--rond);font-size:17px}dialog .anim{background:var(--c)}.enf{background:var(--doux);color:var(--mot);border-radius:20px;padding:16px 18px;margin:14px 0}
+.nb{color:var(--mot,var(--link))}.tile b.lg{font-size:clamp(20px,5.6vw,25px);line-height:37px}.fiche .big.lg{font-size:40px}
+@media(orientation:portrait){.jeu:not(.mots) .pile{flex:0 1 calc(min(100vw - 32px,760px)*.625 + 170px);margin:auto}}
+@media(orientation:landscape) and (max-height:560px){footer{padding-top:6px;padding-bottom:max(6px,env(safe-area-inset-bottom))}footer .btn{min-height:46px}}
+</style></head><body><div id="app"></div><dialog id="feuille" aria-label="Panneau"></dialog>
+<script>
+{
+/* ===== DONNÉES =====
+ Mot : [texte, API, découpage "lettres:sons", image]. Image : un emoji, "n:8" (chiffre) ou "#nom" (dessin de ART).
+ Le phonème, la position et les lettres à colorer se déduisent du découpage. Exemple : "ch:ʃ a:a t:" (t muet), "oi:w+a" (deux sons). */
+const MOTS=[
+["chat", "ʃa", "ch:ʃ a:a t:", "🐈"],
+["chien", "ʃjɛ̃", "ch:ʃ ien:j+ɛ̃", "🐕"],
+["lapin", "lapɛ̃", "l:l a:a p:p in:ɛ̃", "🐇"],
+["souris", "suʁi", "s:s ou:u r:ʁ i:i s:", "🐁"],
+["vache", "vaʃ", "v:v a:a ch:ʃ e:", "🐄"],
+["cochon", "kɔʃɔ̃", "c:k o:ɔ ch:ʃ on:ɔ̃", "🐖"],
+["cheval", "ʃəval", "ch:ʃ e:ə v:v a:a l:l", "🐎"],
+["mouton", "mutɔ̃", "m:m ou:u t:t on:ɔ̃", "🐑"],
+["chèvre", "ʃɛvʁ", "ch:ʃ è:ɛ v:v r:ʁ e:", "🐐"],
+["poule", "pul", "p:p ou:u l:l e:", "🐔"],
+["coq", "kɔk", "c:k o:ɔ q:k", "🐓"],
+["poussin", "pusɛ̃", "p:p ou:u ss:s in:ɛ̃", "🐤"],
+["canard", "kanaʁ", "c:k a:a n:n a:a r:ʁ d:", "🦆"],
+["cygne", "siɲ", "c:s y:i gn:ɲ e:", "🦢"],
+["hibou", "ibu", "h: i:i b:b ou:u", "🦉"],
+["aigle", "ɛgl", "ai:ɛ g:g l:l e:", "🦅"],
+["perroquet", "pɛʁɔkɛ", "p:p e:ɛ rr:ʁ o:ɔ qu:k et:ɛ", "🦜"],
+["paon", "pɑ̃", "p:p aon:ɑ̃", "🦚"],
+["colombe", "kɔlɔ̃b", "c:k o:ɔ l:l om:ɔ̃ b:b e:", "🕊️"],
+["dinde", "dɛ̃d", "d:d in:ɛ̃ d:d e:", "🦃"],
+["oie", "wa", "oie:w+a", "🪿"],
+["oiseau", "wazo", "oi:w+a s:z eau:o", "🐦"],
+["lion", "ljɔ̃", "l:l i:j on:ɔ̃", "🦁"],
+["tigre", "tigʁ", "t:t i:i g:g r:ʁ e:", "🐅"],
+["léopard", "leɔpaʁ", "l:l é:e o:ɔ p:p a:a r:ʁ d:", "🐆"],
+["zèbre", "zɛbʁ", "z:z è:ɛ b:b r:ʁ e:", "🦓"],
+["girafe", "ʒiʁaf", "g:ʒ i:i r:ʁ a:a f:f e:", "🦒"],
+["éléphant", "elefɑ̃", "é:e l:l é:e ph:f an:ɑ̃ t:", "🐘"],
+["rhinocéros", "ʁinɔseʁɔs", "rh:ʁ i:i n:n o:ɔ c:s é:e r:ʁ o:ɔ s:s", "🦏"],
+["hippopotame", "ipɔpɔtam", "h: i:i pp:p o:ɔ p:p o:ɔ t:t a:a m:m e:", "🦛"],
+["singe", "sɛ̃ʒ", "s:s in:ɛ̃ ge:ʒ", "🐒"],
+["gorille", "gɔʁij", "g:g o:ɔ r:ʁ i:i ll:j e:", "🦍"],
+["chameau", "ʃamo", "ch:ʃ a:a m:m eau:o", "🐫"],
+["kangourou", "kɑ̃guʁu", "k:k an:ɑ̃ g:g ou:u r:ʁ ou:u", "🦘"],
+["koala", "kɔala", "k:k o:ɔ a:a l:l a:a", "🐨"],
+["panda", "pɑ̃da", "p:p an:ɑ̃ d:d a:a", "🐼"],
+["ours", "uʁs", "ou:u r:ʁ s:s", "🐻"],
+["loup", "lu", "l:l ou:u p:", "🐺"],
+["renard", "ʁənaʁ", "r:ʁ e:ə n:n a:a r:ʁ d:", "🦊"],
+["hérisson", "eʁisɔ̃", "h: é:e r:ʁ i:i ss:s on:ɔ̃", "🦔"],
+["écureuil", "ekyʁœj", "é:e c:k u:y r:ʁ eu:œ il:j", "🐿️"],
+["castor", "kastɔʁ", "c:k a:a s:s t:t o:ɔ r:ʁ", "🦫"],
+["loutre", "lutʁ", "l:l ou:u t:t r:ʁ e:", "🦦"],
+["chauve-souris", "ʃovsuʁi", "ch:ʃ au:o v:v e-: s:s ou:u r:ʁ i:i s:", "🦇"],
+["serpent", "sɛʁpɑ̃", "s:s e:ɛ r:ʁ p:p en:ɑ̃ t:", "🐍"],
+["tortue", "tɔʁty", "t:t o:ɔ r:ʁ t:t u:y e:", "🐢"],
+["lézard", "lezaʁ", "l:l é:e z:z a:a r:ʁ d:", "🦎"],
+["crocodile", "kʁɔkɔdil", "c:k r:ʁ o:ɔ c:k o:ɔ d:d i:i l:l e:", "🐊"],
+["grenouille", "gʁənuj", "g:g r:ʁ e:ə n:n ou:u ill:j e:", "🐸"],
+["dragon", "dʁagɔ̃", "d:d r:ʁ a:a g:g on:ɔ̃", "🐉"],
+["dinosaure", "dinozɔʁ", "d:d i:i n:n o:o s:z au:ɔ r:ʁ e:", "🦕"],
+["baleine", "balɛn", "b:b a:a l:l ei:ɛ n:n e:", "🐋"],
+["dauphin", "dofɛ̃", "d:d au:o ph:f in:ɛ̃", "🐬"],
+["phoque", "fɔk", "ph:f o:ɔ qu:k e:", "🦭"],
+["requin", "ʁəkɛ̃", "r:ʁ e:ə qu:k in:ɛ̃", "🦈"],
+["poisson", "pwasɔ̃", "p:p oi:w+a ss:s on:ɔ̃", "🐟"],
+["poulpe", "pulp", "p:p ou:u l:l p:p e:", "🐙"],
+["crabe", "kʁab", "c:k r:ʁ a:a b:b e:", "🦀"],
+["homard", "ɔmaʁ", "h: o:ɔ m:m a:a r:ʁ d:", "🦞"],
+["crevette", "kʁəvɛt", "c:k r:ʁ e:ə v:v e:ɛ tt:t e:", "🦐"],
+["coquillage", "kɔkijaʒ", "c:k o:ɔ qu:k i:i ll:j a:a ge:ʒ", "🐚"],
+["huître", "ɥitʁ", "h: u:ɥ î:i t:t r:ʁ e:", "🦪"],
+["escargot", "ɛskaʁgo", "e:ɛ s:s c:k a:a r:ʁ g:g ot:o", "🐌"],
+["papillon", "papijɔ̃", "p:p a:a p:p i:i ll:j on:ɔ̃", "🦋"],
+["chenille", "ʃənij", "ch:ʃ e:ə n:n i:i ll:j e:", "🐛"],
+["fourmi", "fuʁmi", "f:f ou:u r:ʁ m:m i:i", "🐜"],
+["abeille", "abɛj", "a:a b:b e:ɛ ill:j e:", "🐝"],
+["coccinelle", "kɔksinɛl", "c:k o:ɔ cc:k+s i:i n:n e:ɛ ll:l e:", "🐞"],
+["araignée", "aʁeɲe", "a:a r:ʁ ai:e gn:ɲ ée:e", "🕷️"],
+["moustique", "mustik", "m:m ou:u s:s t:t i:i qu:k e:", "🦟"],
+["mouche", "muʃ", "m:m ou:u ch:ʃ e:", "🪰"],
+["scorpion", "skɔʁpjɔ̃", "s:s c:k o:ɔ r:ʁ p:p i:j on:ɔ̃", "🦂"],
+["ver", "vɛʁ", "v:v e:ɛ r:ʁ", "🪱"],
+["licorne", "likɔʁn", "l:l i:i c:k o:ɔ r:ʁ n:n e:", "🦄"],
+["mammouth", "mamut", "m:m a:a mm:m ou:u th:t", "🦣"],
+["lama", "lama", "l:l a:a m:m a:a", "🦙"],
+["âne", "an", "â:a n:n e:", "🫏"],
+["pingouin", "pɛ̃gwɛ̃", "p:p in:ɛ̃ g:g ou:w in:ɛ̃", "🐧"],
+["bison", "bizɔ̃", "b:b i:i s:z on:ɔ̃", "🦬"],
+["sanglier", "sɑ̃glije", "s:s an:ɑ̃ g:g l:l i:i+j er:e", "🐗"],
+["méduse", "medyz", "m:m é:e d:d u:y s:z e:", "🪼"],
+["plume", "plym", "p:p l:l u:y m:m e:", "🪶"],
+["aile", "ɛl", "ai:ɛ l:l e:", "🪽"],
+["insecte", "ɛ̃sɛkt", "in:ɛ̃ s:s e:ɛ c:k t:t e:", "🪲"],
+["sirène", "siʁɛn", "s:s i:i r:ʁ è:ɛ n:n e:", "🧜‍♀️"],
+["fée", "fe", "f:f ée:e", "🧚"],
+["sorcière", "sɔʁsjɛʁ", "s:s o:ɔ r:ʁ c:s i:j è:ɛ r:ʁ e:", "🧙‍♀️"],
+["fantôme", "fɑ̃tom", "f:f an:ɑ̃ t:t ô:o m:m e:", "👻"],
+["robot", "ʁobo", "r:ʁ o:o b:b ot:o", "🤖"],
+["clown", "klun", "c:k l:l ow:u n:n", "🤡"],
+["ange", "ɑ̃ʒ", "an:ɑ̃ ge:ʒ", "👼"],
+["vampire", "vɑ̃piʁ", "v:v am:ɑ̃ p:p i:i r:ʁ e:", "🧛"],
+["zombie", "zɔ̃bi", "z:z om:ɔ̃ b:b i:i e:", "🧟"],
+["princesse", "pʁɛ̃sɛs", "p:p r:ʁ in:ɛ̃ c:s e:ɛ ss:s e:", "👸"],
+["policier", "pɔlisje", "p:p o:ɔ l:l i:i c:s i:j er:e", "👮"],
+["pompier", "pɔ̃pje", "p:p om:ɔ̃ p:p i:j er:e", "👨‍🚒"],
+["cuisinier", "kɥizinje", "c:k u:ɥ i:i s:z i:i ni:n+j er:e", "👨‍🍳"],
+["astronaute", "astʁonot", "a:a s:s t:t r:ʁ o:o n:n au:o t:t e:", "👩‍🚀"],
+["infirmière", "ɛ̃fiʁmjɛʁ", "in:ɛ̃ f:f i:i r:ʁ m:m i:j è:ɛ r:ʁ e:", "👩‍⚕️"],
+["détective", "detɛktiv", "d:d é:e t:t e:ɛ c:k t:t i:i v:v e:", "🕵️"],
+["jongleur", "ʒɔ̃glœʁ", "j:ʒ on:ɔ̃ g:g l:l eu:œ r:ʁ", "🤹"],
+["chanteuse", "ʃɑ̃tøz", "ch:ʃ an:ɑ̃ t:t eu:ø s:z e:", "👩‍🎤"],
+["danseuse", "dɑ̃søz", "d:d an:ɑ̃ s:s eu:ø s:z e:", "💃"],
+["nageuse", "naʒøz", "n:n a:a g:ʒ eu:ø s:z e:", "🏊‍♀️"],
+["danseur", "dɑ̃sœʁ", "d:d an:ɑ̃ s:s eu:œ r:ʁ", "🕺"],
+["chauve", "ʃov", "ch:ʃ au:o v:v e:", "👨‍🦲"],
+["malade", "malad", "m:m a:a l:l a:a d:d e:", "🤒"],
+["bébé", "bebe", "b:b é:e b:b é:e", "👶"],
+["garçon", "gaʁsɔ̃", "g:g a:a r:ʁ ç:s on:ɔ̃", "👦"],
+["fille", "fij", "f:f i:i ll:j e:", "👧"],
+["homme", "ɔm", "h: o:ɔ mm:m e:", "👨"],
+["femme", "fam", "f:f e:a mm:m e:", "👩"],
+["mamie", "mami", "m:m a:a m:m i:i e:", "👵"],
+["papi", "papi", "p:p a:a p:p i:i", "👴"],
+["ninja", "ninʒa", "n:n i:i n:n j:ʒ a:a", "🥷"],
+["barbe", "baʁb", "b:b a:a r:ʁ b:b e:", "🧔"],
+["pomme", "pɔm", "p:p o:ɔ mm:m e:", "🍎"],
+["poire", "pwaʁ", "p:p oi:w+a r:ʁ e:", "🍐"],
+["orange", "ɔʁɑ̃ʒ", "o:ɔ r:ʁ an:ɑ̃ ge:ʒ", "🍊"],
+["citron", "sitʁɔ̃", "c:s i:i t:t r:ʁ on:ɔ̃", "🍋"],
+["banane", "banan", "b:b a:a n:n a:a n:n e:", "🍌"],
+["pastèque", "pastɛk", "p:p a:a s:s t:t è:ɛ qu:k e:", "🍉"],
+["raisin", "ʁɛzɛ̃", "r:ʁ ai:ɛ s:z in:ɛ̃", "🍇"],
+["fraise", "fʁɛz", "f:f r:ʁ ai:ɛ s:z e:", "🍓"],
+["myrtille", "miʁtij", "m:m y:i r:ʁ t:t i:i ll:j e:", "🫐"],
+["melon", "məlɔ̃", "m:m e:ə l:l on:ɔ̃", "🍈"],
+["cerise", "səʁiz", "c:s e:ə r:ʁ i:i s:z e:", "🍒"],
+["pêche", "pɛʃ", "p:p ê:ɛ ch:ʃ e:", "🍑"],
+["mangue", "mɑ̃g", "m:m an:ɑ̃ gu:g e:", "🥭"],
+["kiwi", "kiwi", "k:k i:i w:w i:i", "🥝"],
+["tomate", "tɔmat", "t:t o:ɔ m:m a:a t:t e:", "🍅"],
+["olive", "ɔliv", "o:ɔ l:l i:i v:v e:", "🫒"],
+["avocat", "avɔka", "a:a v:v o:ɔ c:k a:a t:", "🥑"],
+["aubergine", "obɛʁʒin", "au:o b:b e:ɛ r:ʁ g:ʒ i:i n:n e:", "🍆"],
+["carotte", "kaʁɔt", "c:k a:a r:ʁ o:ɔ tt:t e:", "🥕"],
+["maïs", "mais", "m:m a:a ï:i s:s", "🌽"],
+["piment", "pimɑ̃", "p:p i:i m:m en:ɑ̃ t:", "🌶️"],
+["poivron", "pwavʁɔ̃", "p:p oi:w+a v:v r:ʁ on:ɔ̃", "🫑"],
+["concombre", "kɔ̃kɔ̃bʁ", "c:k on:ɔ̃ c:k om:ɔ̃ b:b r:ʁ e:", "🥒"],
+["salade", "salad", "s:s a:a l:l a:a d:d e:", "🥬"],
+["brocoli", "bʁɔkɔli", "b:b r:ʁ o:ɔ c:k o:ɔ l:l i:i", "🥦"],
+["ail", "aj", "a:a il:j", "🧄"],
+["oignon", "ɔɲɔ̃", "oi:ɔ gn:ɲ on:ɔ̃", "🧅"],
+["champignon", "ʃɑ̃piɲɔ̃", "ch:ʃ am:ɑ̃ p:p i:i gn:ɲ on:ɔ̃", "🍄"],
+["cacahuète", "kakawɛt", "c:k a:a c:k a:a hu:w è:ɛ t:t e:", "🥜"],
+["châtaigne", "ʃatɛɲ", "ch:ʃ â:a t:t ai:ɛ gn:ɲ e:", "🌰"],
+["pain", "pɛ̃", "p:p ain:ɛ̃", "🍞"],
+["croissant", "kʁwasɑ̃", "c:k r:ʁ oi:w+a ss:s an:ɑ̃ t:", "🥐"],
+["baguette", "bagɛt", "b:b a:a gu:g e:ɛ tt:t e:", "🥖"],
+["bretzel", "bʁɛtzɛl", "b:b r:ʁ e:ɛ t:t z:z e:ɛ l:l", "🥨"],
+["gaufre", "gofʁ", "g:g au:o f:f r:ʁ e:", "🧇"],
+["fromage", "fʁɔmaʒ", "f:f r:ʁ o:ɔ m:m a:a ge:ʒ", "🧀"],
+["viande", "vjɑ̃d", "v:v i:j an:ɑ̃ d:d e:", "🥩"],
+["poulet", "pulɛ", "p:p ou:u l:l et:ɛ", "🍗"],
+["os", "ɔs", "o:ɔ s:s", "🦴"],
+["frites", "fʁit", "f:f r:ʁ i:i t:t es:", "🍟"],
+["pizza", "pidza", "p:p i:i zz:d+z a:a", "🍕"],
+["sandwich", "sɑ̃dwiʃ", "s:s an:ɑ̃ d:d w:w i:i ch:ʃ", "🥪"],
+["œuf", "œf", "œu:œ f:f", "🥚"],
+["soupe", "sup", "s:s ou:u p:p e:", "🍲"],
+["spaghetti", "spageti", "s:s p:p a:a g:g h: e:e tt:t i:i", "🍝"],
+["riz", "ʁi", "r:ʁ i:i z:", "🍚"],
+["sushi", "suʃi", "s:s u:u sh:ʃ i:i", "🍣"],
+["glace", "glas", "g:g l:l a:a c:s e:", "🍦"],
+["beignet", "bɛɲɛ", "b:b ei:ɛ gn:ɲ et:ɛ", "🍩"],
+["biscuit", "biskɥi", "b:b i:i s:s c:k u:ɥ i:i t:", "🍪"],
+["gâteau", "gato", "g:g â:a t:t eau:o", "🎂"],
+["chocolat", "ʃɔkɔla", "ch:ʃ o:ɔ c:k o:ɔ l:l a:a t:", "🍫"],
+["bonbon", "bɔ̃bɔ̃", "b:b on:ɔ̃ b:b on:ɔ̃", "🍬"],
+["sucette", "sysɛt", "s:s u:y c:s e:ɛ tt:t e:", "🍭"],
+["miel", "mjɛl", "m:m i:j e:ɛ l:l", "🍯"],
+["lait", "lɛ", "l:l ai:ɛ t:", "🥛"],
+["café", "kafe", "c:k a:a f:f é:e", "☕"],
+["popcorn", "pɔpkɔʁn", "p:p o:ɔ p:p c:k o:ɔ r:ʁ n:n", "🍿"],
+["sel", "sɛl", "s:s e:ɛ l:l", "🧂"],
+["beurre", "bœʁ", "b:b eu:œ rr:ʁ e:", "🧈"],
+["glaçon", "glasɔ̃", "g:g l:l a:a ç:s on:ɔ̃", "🧊"],
+["biberon", "bibʁɔ̃", "b:b i:i b:b e: r:ʁ on:ɔ̃", "🍼"],
+["jus", "ʒy", "j:ʒ u:y s:", "🧃"],
+["théière", "tejɛʁ", "th:t é:e i:j è:ɛ r:ʁ e:", "🫖"],
+["couteau", "kuto", "c:k ou:u t:t eau:o", "🔪"],
+["cuillère", "kɥijɛʁ", "c:k u:ɥ i:i ll:j è:ɛ r:ʁ e:", "🥄"],
+["arbre", "aʁbʁ", "a:a r:ʁ b:b r:ʁ e:", "🌳"],
+["sapin", "sapɛ̃", "s:s a:a p:p in:ɛ̃", "🌲"],
+["palmier", "palmje", "p:p a:a l:l m:m i:j er:e", "🌴"],
+["cactus", "kaktys", "c:k a:a c:k t:t u:y s:s", "🌵"],
+["herbe", "ɛʁb", "h: e:ɛ r:ʁ b:b e:", "🌿"],
+["feuille", "fœj", "f:f eu:œ ill:j e:", "🍁"],
+["trèfle", "tʁɛfl", "t:t r:ʁ è:ɛ f:f l:l e:", "☘️"],
+["tournesol", "tuʁnəsɔl", "t:t ou:u r:ʁ n:n e:ə s:s o:ɔ l:l", "🌻"],
+["tulipe", "tylip", "t:t u:y l:l i:i p:p e:", "🌷"],
+["rose", "ʁoz", "r:ʁ o:o s:z e:", "🌹"],
+["fleur", "flœʁ", "f:f l:l eu:œ r:ʁ", "🌼"],
+["bouquet", "bukɛ", "b:b ou:u qu:k et:ɛ", "💐"],
+["blé", "ble", "b:b l:l é:e", "🌾"],
+["soleil", "sɔlɛj", "s:s o:ɔ l:l e:ɛ il:j", "☀️"],
+["lune", "lyn", "l:l u:y n:n e:", "🌙"],
+["étoile", "etwal", "é:e t:t oi:w+a l:l e:", "⭐"],
+["nuage", "nɥaʒ", "n:n u:ɥ a:a ge:ʒ", "☁️"],
+["pluie", "plɥi", "p:p l:l u:ɥ i:i e:", "🌧️"],
+["neige", "nɛʒ", "n:n ei:ɛ ge:ʒ", "❄️"],
+["arc-en-ciel", "aʁkɑ̃sjɛl", "a:a r:ʁ c:k -: en:ɑ̃ -: c:s i:j e:ɛ l:l", "🌈"],
+["éclair", "eklɛʁ", "é:e c:k l:l ai:ɛ r:ʁ", "⚡"],
+["orage", "ɔʁaʒ", "o:ɔ r:ʁ a:a ge:ʒ", "⛈️"],
+["feu", "fø", "f:f eu:ø", "🔥"],
+["vague", "vag", "v:v a:a gu:g e:", "🌊"],
+["goutte", "gut", "g:g ou:u tt:t e:", "💧"],
+["tornade", "tɔʁnad", "t:t o:ɔ r:ʁ n:n a:a d:d e:", "🌪️"],
+["volcan", "vɔlkɑ̃", "v:v o:ɔ l:l c:k an:ɑ̃", "🌋"],
+["montagne", "mɔ̃taɲ", "m:m on:ɔ̃ t:t a:a gn:ɲ e:", "🏔️"],
+["île", "il", "î:i l:l e:", "🏝️"],
+["plage", "plaʒ", "p:p l:l a:a ge:ʒ", "🏖️"],
+["désert", "dezɛʁ", "d:d é:e s:z e:ɛ r:ʁ t:", "🏜️"],
+["planète", "planɛt", "p:p l:l a:a n:n è:ɛ t:t e:", "🪐"],
+["terre", "tɛʁ", "t:t e:ɛ rr:ʁ e:", "🌍"],
+["caillou", "kaju", "c:k a:a ill:j ou:u", "🪨"],
+["bûche", "byʃ", "b:b û:y ch:ʃ e:", "🪵"],
+["nid", "ni", "n:n i:i d:", "🪺"],
+["voiture", "vwatyʁ", "v:v oi:w+a t:t u:y r:ʁ e:", "🚗"],
+["camion", "kamjɔ̃", "c:k a:a m:m i:j on:ɔ̃", "🚚"],
+["bus", "bys", "b:b u:y s:s", "🚌"],
+["ambulance", "ɑ̃bylɑ̃s", "am:ɑ̃ b:b u:y l:l an:ɑ̃ c:s e:", "🚑"],
+["taxi", "taksi", "t:t a:a x:k+s i:i", "🚕"],
+["tracteur", "tʁaktœʁ", "t:t r:ʁ a:a c:k t:t eu:œ r:ʁ", "🚜"],
+["vélo", "velo", "v:v é:e l:l o:o", "🚲"],
+["moto", "moto", "m:m o:o t:t o:o", "🏍️"],
+["trottinette", "tʁɔtinɛt", "t:t r:ʁ o:ɔ tt:t i:i n:n e:ɛ tt:t e:", "🛴"],
+["train", "tʁɛ̃", "t:t r:ʁ ain:ɛ̃", "🚆"],
+["locomotive", "lɔkɔmɔtiv", "l:l o:ɔ c:k o:ɔ m:m o:ɔ t:t i:i v:v e:", "🚂"],
+["tramway", "tʁamwɛ", "t:t r:ʁ a:a m:m w:w ay:ɛ", "🚋"],
+["avion", "avjɔ̃", "a:a v:v i:j on:ɔ̃", "✈️"],
+["hélicoptère", "elikɔptɛʁ", "h: é:e l:l i:i c:k o:ɔ p:p t:t è:ɛ r:ʁ e:", "🚁"],
+["fusée", "fyze", "f:f u:y s:z ée:e", "🚀"],
+["bateau", "bato", "b:b a:a t:t eau:o", "🚢"],
+["voilier", "vwalje", "v:v oi:w+a l:l i:j er:e", "⛵"],
+["kayak", "kajak", "k:k a:a y:j a:a k:k", "🛶"],
+["ancre", "ɑ̃kʁ", "an:ɑ̃ c:k r:ʁ e:", "⚓"],
+["parachute", "paʁaʃyt", "p:p a:a r:ʁ a:a ch:ʃ u:y t:t e:", "🪂"],
+["roue", "ʁu", "r:ʁ ou:u e:", "🛞"],
+["luge", "lyʒ", "l:l u:y ge:ʒ", "🛷"],
+["ski", "ski", "s:s k:k i:i", "🎿"],
+["patin", "patɛ̃", "p:p a:a t:t in:ɛ̃", "⛸️"],
+["grue", "gʁy", "g:g r:ʁ u:y e:", "🏗️"],
+["autoroute", "otoʁut", "au:o t:t o:o r:ʁ ou:u t:t e:", "🛣️"],
+["maison", "mɛzɔ̃", "m:m ai:ɛ s:z on:ɔ̃", "🏠"],
+["château", "ʃato", "ch:ʃ â:a t:t eau:o", "🏰"],
+["église", "egliz", "é:e g:g l:l i:i s:z e:", "⛪"],
+["école", "ekɔl", "é:e c:k o:ɔ l:l e:", "🏫"],
+["hôtel", "otɛl", "h: ô:o t:t e:ɛ l:l", "🏨"],
+["usine", "yzin", "u:y s:z i:i n:n e:", "🏭"],
+["tente", "tɑ̃t", "t:t en:ɑ̃ t:t e:", "⛺"],
+["immeuble", "imœbl", "i:i mm:m eu:œ b:b l:l e:", "🏢"],
+["toboggan", "tɔbɔgɑ̃", "t:t o:ɔ b:b o:ɔ gg:g an:ɑ̃", "🛝"],
+["manège", "manɛʒ", "m:m a:a n:n è:ɛ ge:ʒ", "🎠"],
+["fontaine", "fɔ̃tɛn", "f:f on:ɔ̃ t:t ai:ɛ n:n e:", "⛲"],
+["cirque", "siʁk", "c:s i:i r:ʁ qu:k e:", "🎪"],
+["stade", "stad", "s:s t:t a:a d:d e:", "🏟️"],
+["statue", "staty", "s:s t:t a:a t:t u:y e:", "🗽"],
+["porte", "pɔʁt", "p:p o:ɔ r:ʁ t:t e:", "🚪"],
+["fenêtre", "fənɛtʁ", "f:f e:ə n:n ê:ɛ t:t r:ʁ e:", "🪟"],
+["lit", "li", "l:l i:i t:", "🛏️"],
+["chaise", "ʃɛz", "ch:ʃ ai:ɛ s:z e:", "🪑"],
+["canapé", "kanape", "c:k a:a n:n a:a p:p é:e", "🛋️"],
+["baignoire", "bɛɲwaʁ", "b:b ai:ɛ gn:ɲ oi:w+a r:ʁ e:", "🛁"],
+["douche", "duʃ", "d:d ou:u ch:ʃ e:", "🚿"],
+["toilettes", "twalɛt", "t:t oi:w+a l:l e:ɛ tt:t es:", "🚽"],
+["miroir", "miʁwaʁ", "m:m i:i r:ʁ oi:w+a r:ʁ", "🪞"],
+["ampoule", "ɑ̃pul", "am:ɑ̃ p:p ou:u l:l e:", "💡"],
+["bougie", "buʒi", "b:b ou:u g:ʒ i:i e:", "🕯️"],
+["échelle", "eʃɛl", "é:e ch:ʃ e:ɛ ll:l e:", "🪜"],
+["balai", "balɛ", "b:b a:a l:l ai:ɛ", "🧹"],
+["seau", "so", "s:s eau:o", "🪣"],
+["éponge", "epɔ̃ʒ", "é:e p:p on:ɔ̃ ge:ʒ", "🧽"],
+["savon", "savɔ̃", "s:s a:a v:v on:ɔ̃", "🧼"],
+["aimant", "ɛmɑ̃", "ai:ɛ m:m an:ɑ̃ t:", "🧲"],
+["marteau", "maʁto", "m:m a:a r:ʁ t:t eau:o", "🔨"],
+["scie", "si", "sc:s i:i e:", "🪚"],
+["tournevis", "tuʁnəvis", "t:t ou:u r:ʁ n:n e:ə v:v i:i s:s", "🪛"],
+["hache", "aʃ", "h: a:a ch:ʃ e:", "🪓"],
+["outils", "uti", "ou:u t:t i:i ls:", "🧰"],
+["clé", "kle", "c:k l:l é:e", "🔑"],
+["cadenas", "kadna", "c:k a:a d:d e: n:n a:a s:", "🔒"],
+["carton", "kaʁtɔ̃", "c:k a:a r:ʁ t:t on:ɔ̃", "📦"],
+["cadeau", "kado", "c:k a:a d:d eau:o", "🎁"],
+["ballon", "balɔ̃", "b:b a:a ll:l on:ɔ̃", "🎈"],
+["dé", "de", "d:d é:e", "🎲"],
+["nounours", "nunuʁs", "n:n ou:u n:n ou:u r:ʁ s:s", "🧸"],
+["cerf-volant", "sɛʁvɔlɑ̃", "c:s e:ɛ r:ʁ f-: v:v o:ɔ l:l an:ɑ̃ t:", "🪁"],
+["yoyo", "jojo", "y:j o:o y:j o:o", "🪀"],
+["pinceau", "pɛ̃so", "p:p in:ɛ̃ c:s eau:o", "🖌️"],
+["crayon", "kʁɛjɔ̃", "c:k r:ʁ ay:ɛ+j on:ɔ̃", "✏️"],
+["palette", "palɛt", "p:p a:a l:l e:ɛ tt:t e:", "🎨"],
+["ciseaux", "sizo", "c:s i:i s:z eaux:o", "✂️"],
+["règle", "ʁɛgl", "r:ʁ è:ɛ g:g l:l e:", "📏"],
+["livre", "livʁ", "l:l i:i v:v r:ʁ e:", "📕"],
+["cahier", "kaje", "c:k a:a h: i:j er:e", "📓"],
+["journal", "ʒuʁnal", "j:ʒ ou:u r:ʁ n:n a:a l:l", "📰"],
+["enveloppe", "ɑ̃vlɔp", "en:ɑ̃ v:v e: l:l o:ɔ pp:p e:", "✉️"],
+["cartable", "kaʁtabl", "c:k a:a r:ʁ t:t a:a b:b l:l e:", "🎒"],
+["punaise", "pynɛz", "p:p u:y n:n ai:ɛ s:z e:", "📌"],
+["loupe", "lup", "l:l ou:u p:p e:", "🔍"],
+["téléphone", "telefɔn", "t:t é:e l:l é:e ph:f o:ɔ n:n e:", "📞"],
+["ordinateur", "ɔʁdinatœʁ", "o:ɔ r:ʁ d:d i:i n:n a:a t:t eu:œ r:ʁ", "💻"],
+["télévision", "televizjɔ̃", "t:t é:e l:l é:e v:v i:i s:z i:j on:ɔ̃", "📺"],
+["radio", "ʁadjo", "r:ʁ a:a d:d i:j o:o", "📻"],
+["caméra", "kameʁa", "c:k a:a m:m é:e r:ʁ a:a", "🎥"],
+["montre", "mɔ̃tʁ", "m:m on:ɔ̃ t:t r:ʁ e:", "⌚"],
+["réveil", "ʁevɛj", "r:ʁ é:e v:v e:ɛ il:j", "⏰"],
+["sablier", "sablije", "s:s a:a b:b l:l i:i+j er:e", "⏳"],
+["horloge", "ɔʁlɔʒ", "h: o:ɔ r:ʁ l:l o:ɔ ge:ʒ", "🕰️"],
+["pile", "pil", "p:p i:i l:l e:", "🔋"],
+["antenne", "ɑ̃tɛn", "an:ɑ̃ t:t e:ɛ nn:n e:", "📡"],
+["lunettes", "lynɛt", "l:l u:y n:n e:ɛ tt:t es:", "👓"],
+["chapeau", "ʃapo", "ch:ʃ a:a p:p eau:o", "🎩"],
+["casquette", "kaskɛt", "c:k a:a s:s qu:k e:ɛ tt:t e:", "🧢"],
+["couronne", "kuʁɔn", "c:k ou:u r:ʁ o:ɔ nn:n e:", "👑"],
+["casque", "kask", "c:k a:a s:s qu:k e:", "⛑️"],
+["écharpe", "eʃaʁp", "é:e ch:ʃ a:a r:ʁ p:p e:", "🧣"],
+["gant", "gɑ̃", "g:g an:ɑ̃ t:", "🧤"],
+["manteau", "mɑ̃to", "m:m an:ɑ̃ t:t eau:o", "🧥"],
+["robe", "ʁɔb", "r:ʁ o:ɔ b:b e:", "👗"],
+["pantalon", "pɑ̃talɔ̃", "p:p an:ɑ̃ t:t a:a l:l on:ɔ̃", "👖"],
+["short", "ʃɔʁt", "sh:ʃ o:ɔ r:ʁ t:t", "🩳"],
+["chaussette", "ʃosɛt", "ch:ʃ au:o ss:s e:ɛ tt:t e:", "🧦"],
+["chaussure", "ʃosyʁ", "ch:ʃ au:o ss:s u:y r:ʁ e:", "👟"],
+["botte", "bɔt", "b:b o:ɔ tt:t e:", "👢"],
+["sandale", "sɑ̃dal", "s:s an:ɑ̃ d:d a:a l:l e:", "👡"],
+["maillot", "majo", "m:m a:a ill:j ot:o", "🩱"],
+["judo", "ʒydo", "j:ʒ u:y d:d o:o", "🥋"],
+["parapluie", "paʁaplɥi", "p:p a:a r:ʁ a:a p:p l:l u:ɥ i:i e:", "☂️"],
+["valise", "valiz", "v:v a:a l:l i:i s:z e:", "🧳"],
+["sac", "sak", "s:s a:a c:k", "👜"],
+["bague", "bag", "b:b a:a gu:g e:", "💍"],
+["collier", "kɔlje", "c:k o:ɔ ll:l i:j er:e", "📿"],
+["diamant", "djamɑ̃", "d:d i:j a:a m:m an:ɑ̃ t:", "💎"],
+["peigne", "pɛɲ", "p:p ei:ɛ gn:ɲ e:", "🪮"],
+["pansement", "pɑ̃smɑ̃", "p:p an:ɑ̃ s:s e: m:m en:ɑ̃ t:", "🩹"],
+["seringue", "səʁɛ̃g", "s:s e:ə r:ʁ in:ɛ̃ gu:g e:", "💉"],
+["thermomètre", "tɛʁmɔmɛtʁ", "th:t e:ɛ r:ʁ m:m o:ɔ m:m è:ɛ t:t r:ʁ e:", "🌡️"],
+["béquille", "bekij", "b:b é:e qu:k i:i ll:j e:", "🩼"],
+["médaille", "medaj", "m:m é:e d:d a:a ill:j e:", "🏅"],
+["drapeau", "dʁapo", "d:d r:ʁ a:a p:p eau:o", "🚩"],
+["cloche", "klɔʃ", "c:k l:l o:ɔ ch:ʃ e:", "🔔"],
+["tambour", "tɑ̃buʁ", "t:t am:ɑ̃ b:b ou:u r:ʁ", "🥁"],
+["guitare", "gitaʁ", "gu:g i:i t:t a:a r:ʁ e:", "🎸"],
+["violon", "vjɔlɔ̃", "v:v i:j o:ɔ l:l on:ɔ̃", "🎻"],
+["trompette", "tʁɔ̃pɛt", "t:t r:ʁ om:ɔ̃ p:p e:ɛ tt:t e:", "🎺"],
+["piano", "pjano", "p:p i:j a:a n:n o:o", "🎹"],
+["accordéon", "akɔʁdeɔ̃", "a:a cc:k o:ɔ r:ʁ d:d é:e on:ɔ̃", "🪗"],
+["flûte", "flyt", "f:f l:l û:y t:t e:", "🪈"],
+["saxophone", "saksɔfɔn", "s:s a:a x:k+s o:ɔ ph:f o:ɔ n:n e:", "🎷"],
+["micro", "mikʁo", "m:m i:i c:k r:ʁ o:o", "🎤"],
+["haut-parleur", "opaʁlœʁ", "h: au:o t-: p:p a:a r:ʁ l:l eu:œ r:ʁ", "🔊"],
+["arc", "aʁk", "a:a r:ʁ c:k", "🏹"],
+["bouclier", "buklije", "b:b ou:u c:k l:l i:i+j er:e", "🛡️"],
+["pirate", "piʁat", "p:p i:i r:ʁ a:a t:t e:", "#pirate"],
+["citrouille", "sitʁuj", "c:s i:i t:t r:ʁ ou:u ill:j e:", "🎃"],
+["fil", "fil", "f:f i:i l:l", "🧵"],
+["aiguille", "egɥij", "ai:e g:g u:ɥ i:i ll:j e:", "🪡"],
+["laine", "lɛn", "l:l ai:ɛ n:n e:", "🧶"],
+["nœud", "nø", "n:n œu:ø d:", "🎀"],
+["panier", "panje", "p:p a:a ni:n+j er:e", "🧺"],
+["poubelle", "pubɛl", "p:p ou:u b:b e:ɛ ll:l e:", "🗑️"],
+["boussole", "busɔl", "b:b ou:u ss:s o:ɔ l:l e:", "🧭"],
+["télescope", "telɛskɔp", "t:t é:e l:l e:ɛ s:s c:k o:ɔ p:p e:", "🔭"],
+["microscope", "mikʁɔskɔp", "m:m i:i c:k r:ʁ o:ɔ s:s c:k o:ɔ p:p e:", "🔬"],
+["chaîne", "ʃɛn", "ch:ʃ aî:ɛ n:n e:", "⛓️"],
+["ticket", "tikɛ", "t:t i:i ck:k et:ɛ", "🎫"],
+["bulle", "byl", "b:b u:y ll:l e:", "🫧"],
+["urne", "yʁn", "u:y r:ʁ n:n e:", "🗳️"],
+["extincteur", "ɛkstɛ̃ktœʁ", "e:ɛ x:k+s t:t in:ɛ̃ c:k t:t eu:œ r:ʁ", "🧯"],
+["disque", "disk", "d:d i:i s:s qu:k e:", "💿"],
+["quille", "kij", "qu:k i:i ll:j e:", "🎳"],
+["cible", "sibl", "c:s i:i b:b l:l e:", "🎯"],
+["golf", "gɔlf", "g:g o:ɔ l:l f:f", "⛳"],
+["surf", "sœʁf", "s:s u:œ r:ʁ f:f", "🏄"],
+["yoga", "jɔga", "y:j o:ɔ g:g a:a", "🧘"],
+["flèche", "flɛʃ", "f:f l:l è:ɛ ch:ʃ e:", "➡️"],
+["zéro", "zeʁo", "z:z é:e r:ʁ o:o", "n:0"],
+["un", "œ̃", "un:œ̃", "n:1"],
+["deux", "dø", "d:d eux:ø", "n:2"],
+["trois", "tʁwa", "t:t r:ʁ oi:w+a s:", "n:3"],
+["huit", "ɥit", "h: u:ɥ i:i t:t", "n:8"],
+["neuf", "nœf", "n:n eu:œ f:f", "n:9"],
+["onze", "ɔ̃z", "on:ɔ̃ z:z e:", "n:11"],
+["douze", "duz", "d:d ou:u z:z e:", "n:12"],
+["euro", "øʁo", "eu:ø r:ʁ o:o", "#euro"],
+["œil", "œj", "œ:œ il:j", "👁️"],
+["yeux", "jø", "y:j eux:ø", "👀"],
+["nez", "ne", "n:n ez:e", "👃"],
+["oreille", "ɔʁɛj", "o:ɔ r:ʁ e:ɛ ill:j e:", "👂"],
+["bouche", "buʃ", "b:b ou:u ch:ʃ e:", "👄"],
+["langue", "lɑ̃g", "l:l an:ɑ̃ gu:g e:", "👅"],
+["dent", "dɑ̃", "d:d en:ɑ̃ t:", "🦷"],
+["main", "mɛ̃", "m:m ain:ɛ̃", "✋"],
+["pied", "pje", "p:p i:j e:e d:", "🦶"],
+["jambe", "ʒɑ̃b", "j:ʒ am:ɑ̃ b:b e:", "🦵"],
+["pouce", "pus", "p:p ou:u c:s e:", "👍"],
+["poing", "pwɛ̃", "p:p oin:w+ɛ̃ g:", "✊"],
+["cœur", "kœʁ", "c:k œu:œ r:ʁ", "❤️"],
+["cerveau", "sɛʁvo", "c:s e:ɛ r:ʁ v:v eau:o", "🧠"],
+["bras", "bʁa", "b:b r:ʁ a:a s:", "💪"],
+["doigt", "dwa", "d:d oi:w+a gt:", "☝️"],
+["ongle", "ɔ̃gl", "on:ɔ̃ g:g l:l e:", "💅"],
+["lampe", "lɑ̃p", "l:l am:ɑ̃ p:p e:", "#lampe"],
+["igloo", "iglu", "i:i g:g l:l oo:u", "#igloo"],
+["puits", "pɥi", "p:p u:ɥ i:i ts:", "#puits"],
+["fourchette", "fuʁʃɛt", "f:f ou:u r:ʁ ch:ʃ e:ɛ tt:t e:", "#fourchette"],
+["épée", "epe", "é:e p:p ée:e", "#épée"],
+["autruche", "otʁyʃ", "au:o t:t r:ʁ u:y ch:ʃ e:", "#autruche"],
+["phare", "faʁ", "ph:f a:a r:ʁ e:", "#phare"],
+["moulin", "mulɛ̃", "m:m ou:u l:l in:ɛ̃", "#moulin"],
+["clou", "klu", "c:k l:l ou:u", "#clou"],
+["bonnet", "bɔnɛ", "b:b o:ɔ nn:n et:ɛ", "#bonnet"],
+["huile", "ɥil", "h: u:ɥ i:i l:l e:", "#huile"],
+["escalier", "ɛskalje", "e:ɛ s:s c:k a:a l:l i:j er:e", "#escalier"],
+["crêpe", "kʁɛp", "c:k r:ʁ ê:ɛ p:p e:", "#crêpe"],
+["jupe", "ʒyp", "j:ʒ u:y p:p e:", "#jupe"],
+["table", "tabl", "t:t a:a b:b l:l e:", "#table"],
+["enclume", "ɑ̃klym", "en:ɑ̃ c:k l:l u:y m:m e:", "#enclume"],
+["entonnoir", "ɑ̃tɔnwaʁ", "en:ɑ̃ t:t o:ɔ nn:n oi:w+a r:ʁ", "#entonnoir"],
+["ombre", "ɔ̃bʁ", "om:ɔ̃ b:b r:ʁ e:", "#ombre"],
+["bleu", "blø", "b:b l:l eu:ø", "#bleu"],
+["rouge", "ʁuʒ", "r:ʁ ou:u ge:ʒ", "#rouge"],
+["lundi", "lœ̃di", "l:l un:œ̃ d:d i:i", "#lundi"],
+["parfum", "paʁfœ̃", "p:p a:a r:ʁ f:f um:œ̃", "#parfum"],
+["brun", "bʁœ̃", "b:b r:ʁ un:œ̃", "#brun"],
+["feutre", "føtʁ", "f:f eu:ø t:t r:ʁ e:", "#feutre"],
+["fauteuil", "fotœj", "f:f au:o t:t eu:œ il:j", "#fauteuil"],
+["sifflet", "siflɛ", "s:s i:i ff:f l:l et:ɛ", "#sifflet"],
+["robinet", "ʁɔbinɛ", "r:ʁ o:ɔ b:b i:i n:n et:ɛ", "#robinet"],
+["tutu", "tyty", "t:t u:y t:t u:y", "#tutu"],
+["zigzag", "zigzag", "z:z i:i g:g z:z a:a g:g", "#zigzag"],
+["cube", "kyb", "c:k u:y b:b e:", "#cube"],
+["pyjama", "piʒama", "p:p y:i j:ʒ a:a m:m a:a", "#pyjama"],
+["cigogne", "sigɔɲ", "c:s i:i g:g o:ɔ gn:ɲ e:", "#cigogne"],
+["bouteille", "butɛj", "b:b ou:u t:t e:ɛ ill:j e:", "#bouteille"],
+["yaourt", "jauʁt", "y:j a:a ou:u r:ʁ t:t", "#yaourt"],
+["oursin", "uʁsɛ̃", "ou:u r:ʁ s:s in:ɛ̃", "#oursin"],
+["interrupteur", "ɛ̃tɛʁyptœʁ", "in:ɛ̃ t:t e:ɛ rr:ʁ u:y p:p t:t eu:œ r:ʁ", "#interrupteur"],
+["genou", "ʒənu", "g:ʒ e:ə n:n ou:u", "#genou"],
+["cheveux", "ʃəvø", "ch:ʃ e:ə v:v eux:ø", "#cheveux"],
+["verre", "vɛʁ", "v:v e:ɛ rr:ʁ e:", "#verre"],
+["gomme", "gɔm", "g:g o:ɔ mm:m e:", "#gomme"],
+["tasse", "tas", "t:t a:a ss:s e:", "#tasse"],
+["assiette", "asjɛt", "a:a ss:s i:j e:ɛ tt:t e:", "#assiette"],
+["poupée", "pupe", "p:p ou:u p:p ée:e", "#poupée"],
+["rue", "ʁy", "r:ʁ u:y e:", "#rue"],
+["taupe", "top", "t:t au:o p:p e:", "#taupe"],
+["forêt", "fɔʁɛ", "f:f o:ɔ r:ʁ ê:ɛ t:", "#forêt"],
+["eau", "o", "eau:o", "#eau"],
+["confiture", "kɔ̃fityʁ", "c:k on:ɔ̃ f:f i:i t:t u:y r:ʁ e:", "#confiture"],
+["incendie", "ɛ̃sɑ̃di", "in:ɛ̃ c:s en:ɑ̃ d:d i:i e:", "#incendie"],
+["tunnel", "tynɛl", "t:t u:y nn:n e:ɛ l:l", "#tunnel"],
+["vase", "vaz", "v:v a:a s:z e:", "#vase"],
+["ardoise", "aʁdwaz", "a:a r:ʁ d:d oi:w+a s:z e:", "#ardoise"],
+["tuile", "tɥil", "t:t u:ɥ i:i l:l e:", "#tuile"],
+["nuit", "nɥi", "n:n u:ɥ i:i t:", "#nuit"],
+["œufs", "ø", "œufs:ø", "#œufs"],
+["zoo", "zo", "z:z oo:o", "#zoo"],
+["pneu", "pnø", "p:p n:n eu:ø", "#pneu"],
+["pont", "pɔ̃", "p:p on:ɔ̃ t:", "#pont"],
+["pirogue", "piʁɔg", "p:p i:i r:ʁ o:ɔ gu:g e:", "#pirogue"],
+["algue", "alg", "a:a l:l gu:g e:", "#algue"],
+["pigeon", "piʒɔ̃", "p:p i:i ge:ʒ on:ɔ̃", "#pigeon"]
+];
+/* Phrase : [texte, mots découpés séparés par "|", scène]. "~" marque un petit mot (le, une...) qui ne compte pas, "_" un espace ou un signe. */
+const PHRASES=[
+["Papa porte un panier.", "P:p a:a p:p a:a|_ |p:p o:ɔ r:ʁ t:t e:|_ |~un:œ̃|_ |p:p a:a ni:n+j er:e|_.", "jardin 👨*130:tenir:🧺 🌳@260,110"],
+["La poule picore le pain.", "~L:l a:a|_ |p:p ou:u l:l e:|_ |p:p i:i c:k o:ɔ r:ʁ e:|_ |~l:l e:ə|_ |p:p ain:ɛ̃|_.", "ferme 🐔@210,84 🍞@110,50"],
+["Le lapin porte un chapeau.", "~L:l e:ə|_ |l:l a:a p:p in:ɛ̃|_ |p:p o:ɔ r:ʁ t:t e:|_ |~un:œ̃|_ |ch:ʃ a:a p:p eau:o|_.", "jardin 🐰*160:joie:🎩 🥕@60,40"],
+["Papi pêche un poisson.", "P:p a:a p:p i:i|_ |p:p ê:ɛ ch:ʃ e:|_ |~un:œ̃|_ |p:p oi:w+a ss:s on:ɔ̃|_.", "plage 👴*90:tenir:#canne 🐟@215,50,150"],
+["Maman coupe une poire.", "M:m a:a m:m an:ɑ̃|_ |c:k ou:u p:p e:|_ |~u:y n:n e:|_ |p:p oi:w+a r:ʁ e:|_.", "cuisine 👩*110:tenir:🔪 🍐@170,40,128"],
+["Le poulpe porte une jupe.", "~L:l e:ə|_ |p:p ou:u l:l p:p e:|_ |p:p o:ɔ r:ʁ t:t e:|_ |~u:y n:n e:|_ |j:ʒ u:y p:p e:|_.", "mer 🐙@160,110,140 #jupe@160,64,172"],
+["La loupe est près de la lampe.", "~L:l a:a|_ |l:l ou:u p:p e:|_ |~est:ɛ|_ |~p:p r:ʁ ès:ɛ|_ |~d:d e:ə|_ |~l:l a:a|_ |l:l am:ɑ̃ p:p e:|_.", "chambre #lampe@110,90 🔍@205,60"],
+["Papa coupe la crêpe.", "P:p a:a p:p a:a|_ |c:k ou:u p:p e:|_ |~l:l a:a|_ |c:k r:ʁ ê:ɛ p:p e:|_.", "cuisine 👨*110:tenir:🔪 #crêpe@178,56,130"],
+["La taupe mange la soupe.", "~L:l a:a|_ |t:t au:o p:p e:|_ |m:m an:ɑ̃ ge:ʒ|_ |~l:l a:a|_ |s:s ou:u p:p e:|_.", "jardin #taupe@120,100 🍲@215,64"],
+["Papi attrape une tulipe.", "P:p a:a p:p i:i|_ |a:a tt:t r:ʁ a:a p:p e:|_ |~u:y n:n e:|_ |t:t u:y l:l i:i p:p e:|_.", "jardin 👴*110:tenir:🌷 🌷@230,50 🌷@270,50"],
+["Le loup prend une écharpe rouge.", "~L:l e:ə|_ |l:l ou:u p:|_ |p:p r:ʁ en:ɑ̃ d:|_ |~u:y n:n e:|_ |é:e ch:ʃ a:a r:ʁ p:p e:|_ |r:ʁ ou:u ge:ʒ|_.", "neige 🐺*130:tenir:🧣 🌲@265,110"],
+["Le bébé boit son biberon.", "~L:l e:ə|_ |b:b é:e b:b é:e|_ |b:b oi:w+a t:|_ |~s:s on:ɔ̃|_ |b:b i:i b:b e: r:ʁ on:ɔ̃|_.", "chambre 👶*150:manger:🍼 🧸@250,60"],
+["Le bateau est dans la baignoire.", "~L:l e:ə|_ |b:b a:a t:t eau:o|_ |~est:ɛ|_ |~d:d an:ɑ̃ s:|_ |~l:l a:a|_ |b:b ai:ɛ gn:ɲ oi:w+a r:ʁ e:|_.", "bain 🛁@160,150 🚢@150,54,118"],
+["Le robot a un gros ballon.", "~L:l e:ə|_ |r:ʁ o:o b:b ot:o|_ |~a:a|_ |~un:œ̃|_ |g:g r:ʁ o:o s:|_ |b:b a:a ll:l on:ɔ̃|_.", "salon 🤖*130:tenir:🎈"],
+["La baleine lance un ballon.", "~L:l a:a|_ |b:b a:a l:l ei:ɛ n:n e:|_ |l:l an:ɑ̃ c:s e:|_ |~un:œ̃|_ |b:b a:a ll:l on:ɔ̃|_.", "mer 🐋@120,120,165 ⚽@235,44,90"],
+["Le bébé lance un cube.", "~L:l e:ə|_ |b:b é:e b:b é:e|_ |l:l an:ɑ̃ c:s e:|_ |~un:œ̃|_ |c:k u:y b:b e:|_.", "chambre 👶*110:lancer:#cube 🧸@260,60"],
+["Le crabe porte une robe.", "~L:l e:ə|_ |c:k r:ʁ a:a b:b e:|_ |p:p o:ɔ r:ʁ t:t e:|_ |~u:y n:n e:|_ |r:ʁ o:ɔ b:b e:|_.", "plage 🦀@160,100,150 👗@160,64,176"],
+["Le robot a une barbe.", "~L:l e:ə|_ |r:ʁ o:o b:b ot:o|_ |~a:a|_ |~u:y n:n e:|_ |b:b a:a r:ʁ b:b e:|_.", "salon #barbu@160,150"],
+["La colombe mange de l'herbe.", "~L:l a:a|_ |c:k o:ɔ l:l om:ɔ̃ b:b e:|_ |m:m an:ɑ̃ ge:ʒ|_ |~d:d e:ə|_ |~l:l|_'|h: e:ɛ r:ʁ b:b e:|_.", "jardin 🕊️~@120,74 🌿@200,56"],
+["Le crabe tombe dans la soupe.", "~L:l e:ə|_ |c:k r:ʁ a:a b:b e:|_ |t:t om:ɔ̃ b:b e:|_ |~d:d an:ɑ̃ s:|_ |~l:l a:a|_ |s:s ou:u p:p e:|_.", "cuisine 🍲@170,90,130 🦀@170,44,62 #bouge@170,60,80"],
+["Le zèbre saute sur une jambe.", "~L:l e:ə|_ |z:z è:ɛ b:b r:ʁ e:|_ |s:s au:o t:t e:|_ |~s:s u:y r:ʁ|_ |~u:y n:n e:|_ |j:ʒ am:ɑ̃ b:b e:|_.", "ferme 🦓*160:pied 🌳@270,100"],
+["Le bébé tombe du toboggan.", "~L:l e:ə|_ |b:b é:e b:b é:e|_ |t:t om:ɔ̃ b:b e:|_ |~d:d u:y|_ |t:t o:ɔ b:b o:ɔ gg:g an:ɑ̃|_.", "jardin 🛝@210,120 👶*80:tomber"],
+["La tortue mange une tomate.", "~L:l a:a|_ |t:t o:ɔ r:ʁ t:t u:y e:|_ |m:m an:ɑ̃ ge:ʒ|_ |~u:y n:n e:|_ |t:t o:ɔ m:m a:a t:t e:|_.", "jardin 🐢~@110,90 🍅@200,50"],
+["Le tigre tape sur le tambour.", "~L:l e:ə|_ |t:t i:i g:g r:ʁ e:|_ |t:t a:a p:p e:|_ |~s:s u:y r:ʁ|_ |~l:l e:ə|_ |t:t am:ɑ̃ b:b ou:u r:ʁ|_.", "cirque 🐯*110:tenir:#baguette 🥁@195,74"],
+["La trottinette est dans la tente.", "~L:l a:a|_ |t:t r:ʁ o:ɔ tt:t i:i n:n e:ɛ tt:t e:|_ |~est:ɛ|_ |~d:d an:ɑ̃ s:|_ |~l:l a:a|_ |t:t en:ɑ̃ t:t e:|_.", "foret ⛺@165,150 🛴@165,56"],
+["Le train traverse la montagne.", "~L:l e:ə|_ |t:t r:ʁ ain:ɛ̃|_ |t:t r:ʁ a:a v:v e:ɛ r:ʁ s:s e:|_ |~l:l a:a|_ |m:m on:ɔ̃ t:t a:a gn:ɲ e:|_.", "montagne 🚆@110,74 🏔️@240,110"],
+["Maman gratte la carotte.", "M:m a:a m:m an:ɑ̃|_ |g:g r:ʁ a:a tt:t e:|_ |~l:l a:a|_ |c:k a:a r:ʁ o:ɔ tt:t e:|_.", "cuisine 👩*110:tenir:🔪 🥕@175,46,128"],
+["La chouette porte des lunettes.", "~L:l a:a|_ |ch:ʃ ou:w e:ɛ tt:t e:|_ |p:p o:ɔ r:ʁ t:t e:|_ |~d:d es:e|_ |l:l u:y n:n e:ɛ tt:t es:|_.", "nuit 🦉@160,120 👓@160,56,118"],
+["Le pirate monte dans le bateau.", "~L:l e:ə|_ |p:p i:i r:ʁ a:a t:t e:|_ |m:m on:ɔ̃ t:t e:|_ |~d:d an:ɑ̃ s:|_ |~l:l e:ə|_ |b:b a:a t:t eau:o|_.", "mer 🚢@180,150,176 #pirate@110,60,96"],
+["La sorcière saute sur sa botte.", "~L:l a:a|_ |s:s o:ɔ r:ʁ c:s i:j è:ɛ r:ʁ e:|_ |s:s au:o t:t e:|_ |~s:s u:y r:ʁ|_ |~s:s a:a|_ |b:b o:ɔ tt:t e:|_.", "foret #sorciere*160:pied 👢@230,56"],
+["Le dauphin danse avec le dragon.", "~L:l e:ə|_ |d:d au:o ph:f in:ɛ̃|_ |d:d an:ɑ̃ s:s e:|_ |~a:a v:v e:ɛ c:k|_ |~l:l e:ə|_ |d:d r:ʁ a:a g:g on:ɔ̃|_.", "plage 🐬@95,90,150 🐉@225,100 🎵@160,36,60"],
+["Le dinosaure a mal aux dents.", "~L:l e:ə|_ |d:d i:i n:n o:o s:z au:ɔ r:ʁ e:|_ |~a:a|_ |m:m a:a l:l|_ |~aux:o|_ |d:d en:ɑ̃ ts:|_.", "foret 🦕@120,130 🦷@225,54,100 #aie@225,50,56"],
+["La dame donne un cadeau.", "~L:l a:a|_ |d:d a:a m:m e:|_ |d:d o:ɔ nn:n e:|_ |~un:œ̃|_ |c:k a:a d:d eau:o|_.", "salon 👩*100:tenir:🎁 👧*230~:joie"],
+["Le panda doit dormir.", "~L:l e:ə|_ |p:p an:ɑ̃ d:d a:a|_ |d:d oi:w+a t:|_ |d:d o:ɔ r:ʁ m:m i:i r:ʁ|_.", "chambre 🐼*160:dormir"],
+["Le garçon malade demande de l'eau.", "~L:l e:ə|_ |g:g a:a r:ʁ ç:s on:ɔ̃|_ |m:m a:a l:l a:a d:d e:|_ |d:d e:ə m:m an:ɑ̃ d:d e:|_ |~d:d e:ə|_ |~l:l|_'|eau:o|_.", "chambre 🤒*110:montrer #eau@210,60,130 #table@210,90"],
+["Le dindon regarde la dinde.", "~L:l e:ə|_ |d:d in:ɛ̃ d:d on:ɔ̃|_ |r:ʁ e:ə g:g a:a r:ʁ d:d e:|_ |~l:l a:a|_ |d:d in:ɛ̃ d:d e:|_.", "ferme 🦃@230,80 🦃~@90,80 ❤️@160,30,80"],
+["Le malade mange de la salade.", "~L:l e:ə|_ |m:m a:a l:l a:a d:d e:|_ |m:m an:ɑ̃ ge:ʒ|_ |~d:d e:ə|_ |~l:l a:a|_ |s:s a:a l:l a:a d:d e:|_.", "cuisine 🤒*120:manger:🥬 🥗@200,54,130"],
+["La limonade tombe sur la viande.", "~L:l a:a|_ |l:l i:i m:m o:ɔ n:n a:a d:d e:|_ |t:t om:ɔ̃ b:b e:|_ |~s:s u:y r:ʁ|_ |~l:l a:a|_ |v:v i:j an:ɑ̃ d:d e:|_.", "cuisine #limonade@130,64,120 🥩@195,56,134 💧@160,24,112"],
+["Le malade regarde le stade.", "~L:l e:ə|_ |m:m a:a l:l a:a d:d e:|_ |r:ʁ e:ə g:g a:a r:ʁ d:d e:|_ |~l:l e:ə|_ |s:s t:t a:a d:d e:|_.", "route 🤒*80:montrer 🏟️@220,130"],
+["Le canard a un collier.", "~L:l e:ə|_ |c:k a:a n:n a:a r:ʁ d:|_ |~a:a|_ |~un:œ̃|_ |c:k o:ɔ ll:l i:j er:e|_.", "jardin 🦆@160,110 📿@138,40,140"],
+["Le koala mange du chocolat.", "~L:l e:ə|_ |k:k o:ɔ a:a l:l a:a|_ |m:m an:ɑ̃ ge:ʒ|_ |~d:d u:y|_ |ch:ʃ o:ɔ c:k o:ɔ l:l a:a t:|_.", "foret 🐨*140:manger:🍫 🌳@265,120"],
+["Le clown a cassé un carton.", "~L:l e:ə|_ |c:k l:l ow:u n:n|_ |~a:a|_ |c:k a:a ss:s é:e|_ |~un:œ̃|_ |c:k a:a r:ʁ t:t on:ɔ̃|_.", "cirque 🤡*100:joie 📦@210,74 💥@210,44,110"],
+["Le cochon conduit un camion.", "~L:l e:ə|_ |c:k o:ɔ ch:ʃ on:ɔ̃|_ |c:k on:ɔ̃ d:d u:ɥ i:i t:|_ |~un:œ̃|_ |c:k a:a m:m i:j on:ɔ̃|_.", "route 🚚~@170,130 🐷@221,34,120"],
+["L'escargot écoute un disque.", "~L:l|_'|e:ɛ s:s c:k a:a r:ʁ g:g ot:o|_ |é:e c:k ou:u t:t e:|_ |~un:œ̃|_ |d:d i:i s:s qu:k e:|_.", "salon 🐌@100,84 💿@215,70 🎵@165,34,80"],
+["Le phoque porte un sac.", "~L:l e:ə|_ |ph:f o:ɔ qu:k e:|_ |p:p o:ɔ r:ʁ t:t e:|_ |~un:œ̃|_ |s:s a:a c:k|_.", "plage 🦭@180,110 👜@110,60"],
+["Le coq attaque le moustique.", "~L:l e:ə|_ |c:k o:ɔ q:k|_ |a:a tt:t a:a qu:k e:|_ |~l:l e:ə|_ |m:m ou:u s:s t:t i:i qu:k e:|_.", "ferme 🐓@210,100 🦟@100,46,120 💥@140,26,130"],
+["Le coq claque son bec.", "~L:l e:ə|_ |c:k o:ɔ q:k|_ |c:k l:l a:a qu:k e:|_ |~s:s on:ɔ̃|_ |b:b e:ɛ c:k|_.", "ferme 🐓@160,120 💥@92,40,110"],
+["Le masque est dans le sac.", "~L:l e:ə|_ |m:m a:a s:s qu:k e:|_ |~est:ɛ|_ |~d:d an:ɑ̃ s:|_ |~l:l e:ə|_ |s:s a:a c:k|_.", "chambre 👜@160,120 #masque@160,60,80"],
+["Le garçon mange un gâteau.", "~L:l e:ə|_ |g:g a:a r:ʁ ç:s on:ɔ̃|_ |m:m an:ɑ̃ ge:ʒ|_ |~un:œ̃|_ |g:g â:a t:t eau:o|_.", "cuisine 👦*130:manger:🍰 🎂@215,70,130 "],
+["Le gorille joue de la guitare.", "~L:l e:ə|_ |g:g o:ɔ r:ʁ i:i ll:j e:|_ |j:ʒ ou:u e:|_ |~d:d e:ə|_ |~l:l a:a|_ |gu:g i:i t:t a:a r:ʁ e:|_.", "foret 🦍@110,110 🎸@190,80 🎵@250,36,90"],
+["La grenouille goûte la glace.", "~L:l a:a|_ |g:g r:ʁ e:ə n:n ou:u ill:j e:|_ |g:g oû:u t:t e:|_ |~l:l a:a|_ |g:g l:l a:a c:s e:|_.", "jardin 🐸*140:manger:🍦"],
+["Le kangourou glisse sur le toboggan.", "~L:l e:ə|_ |k:k an:ɑ̃ g:g ou:u r:ʁ ou:u|_ |g:g l:l i:i ss:s e:|_ |~s:s u:y r:ʁ|_ |~l:l e:ə|_ |t:t o:ɔ b:b o:ɔ gg:g an:ɑ̃|_.", "jardin 🛝@170,140 🦘@120,60,90"],
+["Le dragon regarde un légume.", "~L:l e:ə|_ |d:d r:ʁ a:a g:g on:ɔ̃|_ |r:ʁ e:ə g:g a:a r:ʁ d:d e:|_ |~un:œ̃|_ |l:l é:e g:g u:y m:m e:|_.", "foret 🐉@210,120 🥕@90,60"],
+["L'escargot a gagné la médaille.", "~L:l|_'|e:ɛ s:s c:k a:a r:ʁ g:g ot:o|_ |~a:a|_ |g:g a:a gn:ɲ é:e|_ |~l:l a:a|_ |m:m é:e d:d a:a ill:j e:|_.", "jardin 🐌@150,100 🏅@235,60,150"],
+["La mangue est sur la bague.", "~L:l a:a|_ |m:m an:ɑ̃ gu:g e:|_ |~est:ɛ|_ |~s:s u:y r:ʁ|_ |~l:l a:a|_ |b:b a:a gu:g e:|_.", "cuisine 💍@160,70,130 🥭@160,60,74"],
+["Le garçon tire la langue.", "~L:l e:ə|_ |g:g a:a r:ʁ ç:s on:ɔ̃|_ |t:t i:i r:ʁ e:|_ |~l:l a:a|_ |l:l an:ɑ̃ gu:g e:|_.", "ecole #langue@160,140"],
+["Le gorille regarde la seringue.", "~L:l e:ə|_ |g:g o:ɔ r:ʁ i:i ll:j e:|_ |r:ʁ e:ə g:g a:a r:ʁ d:d e:|_ |~l:l a:a|_ |s:s e:ə r:ʁ in:ɛ̃ gu:g e:|_.", "salon 🦍@100,110 💉@220,64,130"],
+["Mon collègue donne une mangue.", "~M:m on:ɔ̃|_ |c:k o:ɔ ll:l è:ɛ gu:g e:|_ |d:d o:ɔ nn:n e:|_ |~u:y n:n e:|_ |m:m an:ɑ̃ gu:g e:|_.", "salon 👨*100:tenir:🥭 🧑*230~:joie"],
+["La fée fait un gâteau.", "~L:l a:a|_ |f:f ée:e|_ |f:f ai:ɛ t:|_ |~un:œ̃|_ |g:g â:a t:t eau:o|_.", "cuisine 🧚@95,100 🎂@210,80,130 ✨@160,40,90"],
+["L'éléphant mange des frites.", "~L:l|_'|é:e l:l é:e ph:f an:ɑ̃ t:|_ |m:m an:ɑ̃ ge:ʒ|_ |~d:d es:e|_ |f:f r:ʁ i:i t:t es:|_.", "plage 🐘@205,120 🍟@95,60"],
+["La femme cueille une fleur.", "~L:l a:a|_ |f:f e:a mm:m e:|_ |c:k ue:œ ill:j e:|_ |~u:y n:n e:|_ |f:f l:l eu:œ r:ʁ|_.", "jardin 👩*120:tenir:🌼 🌼@230,50 🌼@275,44"],
+["Le dauphin fait du café.", "~L:l e:ə|_ |d:d au:o ph:f in:ɛ̃|_ |f:f ai:ɛ t:|_ |~d:d u:y|_ |c:k a:a f:f é:e|_.", "cuisine 🐬@95,96,150 ☕@205,60,130"],
+["L'éléphant fait du vélo.", "~L:l|_'|é:e l:l é:e ph:f an:ɑ̃ t:|_ |f:f ai:ɛ t:|_ |~d:d u:y|_ |v:v é:e l:l o:o|_.", "route 🚲@160,120 🐘@160,86,104"],
+["Le dauphin a un téléphone.", "~L:l e:ə|_ |d:d au:o ph:f in:ɛ̃|_ |~a:a|_ |~un:œ̃|_ |t:t é:e l:l é:e ph:f o:ɔ n:n e:|_.", "mer 🐬@110,110,140 📞@215,56,110"],
+["L'enfant souffle fort.", "~L:l|_'|en:ɑ̃ f:f an:ɑ̃ t:|_ |s:s ou:u ff:f l:l e:|_ |f:f o:ɔ r:ʁ t:|_.", "salon 👦*110:montrer 🎂@205,70,130 💨~@158,30,100"],
+["La girafe mange un œuf.", "~L:l a:a|_ |g:ʒ i:i r:ʁ a:a f:f e:|_ |m:m an:ɑ̃ ge:ʒ|_ |~un:œ̃|_ |œu:œ f:f|_.", "cuisine 🦒@110,140 🥚@205,56,130"],
+["La girafe a un parfum neuf.", "~L:l a:a|_ |g:ʒ i:i r:ʁ a:a f:f e:|_ |~a:a|_ |~un:œ̃|_ |p:p a:a r:ʁ f:f um:œ̃|_ |n:n eu:œ f:f|_.", "chambre 🦒@110,140 #parfum@215,74 ✨@250,34,90"],
+["Le chef coupe un œuf.", "~L:l e:ə|_ |ch:ʃ e:ɛ f:f|_ |c:k ou:u p:p e:|_ |~un:œ̃|_ |œu:œ f:f|_.", "cuisine 👨‍🍳*110:tenir:🔪 🥚@175,46,130"],
+["L'éléphant joue au golf.", "~L:l|_'|é:e l:l é:e ph:f an:ɑ̃ t:|_ |j:ʒ ou:u e:|_ |~au:o|_ |g:g o:ɔ l:l f:f|_.", "jardin 🐘@110,110 ⛳@250,90 #balle@195,16"],
+["Le veau suit la vache.", "~L:l e:ə|_ |v:v eau:o|_ |s:s u:ɥ i:i t:|_ |~l:l a:a|_ |v:v a:a ch:ʃ e:|_.", "ferme 🐄@95,100 🐄@240,64"],
+["Le vampire va vite à vélo.", "~L:l e:ə|_ |v:v am:ɑ̃ p:p i:i r:ʁ e:|_ |v:v a:a|_ |v:v i:i t:t e:|_ |~à:a|_ |v:v é:e l:l o:o|_.", "nuit 🚲@160,120 🧛@170,60,92"],
+["La voiture va vers le village.", "~L:l a:a|_ |v:v oi:w+a t:t u:y r:ʁ e:|_ |v:v a:a|_ |~v:v e:ɛ r:ʁ s:|_ |~l:l e:ə|_ |v:v i:i ll:l a:a ge:ʒ|_.", "route 🚗~@80,80 🏠@210,76 ⛪@270,90"],
+["Le cheval a volé la valise.", "~L:l e:ə|_ |ch:ʃ e:ə v:v a:a l:l|_ |~a:a|_ |v:v o:o l:l é:e|_ |~l:l a:a|_ |v:v a:a l:l i:i s:z e:|_.", "route 🐎@120,120 🧳@230,76"],
+["Le vampire trouve un livre.", "~L:l e:ə|_ |v:v am:ɑ̃ p:p i:i r:ʁ e:|_ |t:t r:ʁ ou:u v:v e:|_ |~un:œ̃|_ |l:l i:i v:v r:ʁ e:|_.", "chateau 🧛@100,100 📕@220,64"],
+["L'avion évite un nuage.", "~L:l|_'|a:a v:v i:j on:ɔ̃|_ |é:e v:v i:i t:t e:|_ |~un:œ̃|_ |n:n u:ɥ a:a ge:ʒ|_.", "ciel ✈️@110,90,150 ☁️@240,90,90"],
+["La locomotive arrive à la gare.", "~L:l a:a|_ |l:l o:ɔ c:k o:ɔ m:m o:ɔ t:t i:i v:v e:|_ |a:a rr:ʁ i:i v:v e:|_ |~à:a|_ |~l:l a:a|_ |g:g a:a r:ʁ e:|_.", "route 🚂@120,90 #gare@245,120"],
+["Le chauve se lave le visage.", "~L:l e:ə|_ |ch:ʃ au:o v:v e:|_ |~s:s e:ə|_ |l:l a:a v:v e:|_ |~l:l e:ə|_ |v:v i:i s:z a:a ge:ʒ|_.", "bain 👨‍🦲*140:manger:🧼 💧@200,30,100 #robinet@245,80,130"],
+["La vieille louve se sauve.", "~L:l a:a|_ |v:v i:j e:ɛ ill:j e:|_ |l:l ou:u v:v e:|_ |~s:s e:ə|_ |s:s au:o v:v e:|_.", "nuit 🐺*150:courir 💨~@80,40,130"],
+["Le cheval trouve une olive.", "~L:l e:ə|_ |ch:ʃ e:ə v:v a:a l:l|_ |t:t r:ʁ ou:u v:v e:|_ |~u:y n:n e:|_ |o:ɔ l:l i:i v:v e:|_.", "jardin 🐎@200,120 🫒@90,46"],
+["Le détective arrive en ville.", "~L:l e:ə|_ |d:d é:e t:t e:ɛ c:k t:t i:i v:v e:|_ |a:a rr:ʁ i:i v:v e:|_ |~en:ɑ̃|_ |v:v i:i ll:l e:|_.", "route 🕵️*100:marcher 🏢@210,120 🏢@270,100"],
+["Le serpent siffle dans le sable.", "~L:l e:ə|_ |s:s e:ɛ r:ʁ p:p en:ɑ̃ t:|_ |s:s i:i ff:f l:l e:|_ |~d:d an:ɑ̃ s:|_ |~l:l e:ə|_ |s:s a:a b:b l:l e:|_.", "desert 🐍@150,100 🎵@235,34,80"],
+["La souris sent le saucisson.", "~L:l a:a|_ |s:s ou:u r:ʁ i:i s:|_ |s:s en:ɑ̃ t:|_ |~l:l e:ə|_ |s:s au:o c:s i:i ss:s on:ɔ̃|_.", "cuisine 🐁@200,70,130 #saucisson@115,56,130"],
+["Le singe saute sur le sofa.", "~L:l e:ə|_ |s:s in:ɛ̃ ge:ʒ|_ |s:s au:o t:t e:|_ |~s:s u:y r:ʁ|_ |~l:l e:ə|_ |s:s o:o f:f a:a|_.", "salon 🛋️@170,130 🐒@170,64,106"],
+["Papa sort son sac.", "P:p a:a p:p a:a|_ |s:s o:ɔ r:ʁ t:|_ |~s:s on:ɔ̃|_ |s:s a:a c:k|_.", "route 👨*140:tenir:👜 🚗@250,76"],
+["Le poisson danse avec un ours.", "~L:l e:ə|_ |p:p oi:w+a ss:s on:ɔ̃|_ |d:d an:ɑ̃ s:s e:|_ |~a:a v:v e:ɛ c:k|_ |~un:œ̃|_ |ou:u r:ʁ s:s|_.", "plage 🐻*110:joie 🐟@215,70,150 🎵@165,34,50"],
+["Le garçon a perdu sa chaussure.", "~L:l e:ə|_ |g:g a:a r:ʁ ç:s on:ɔ̃|_ |~a:a|_ |p:p e:ɛ r:ʁ d:d u:y|_ |~s:s a:a|_ |ch:ʃ au:o ss:s u:y r:ʁ e:|_.", "jardin 👦*110:pied 👟@220,50"],
+["La princesse a une brosse.", "~L:l a:a|_ |p:p r:ʁ in:ɛ̃ c:s e:ɛ ss:s e:|_ |~a:a|_ |~u:y n:n e:|_ |b:b r:ʁ o:ɔ ss:s e:|_.", "chambre 👸*140:tenir:#brosse 🪞@245,96"],
+["L'ours mange une glace.", "~L:l|_'|ou:u r:ʁ s:s|_ |m:m an:ɑ̃ ge:ʒ|_ |~u:y n:n e:|_ |g:g l:l a:a c:s e:|_.", "neige 🐻*150:manger:🍦"],
+["La princesse perd son pouce.", "~L:l a:a|_ |p:p r:ʁ in:ɛ̃ c:s e:ɛ ss:s e:|_ |p:p e:ɛ r:ʁ d:|_ |~s:s on:ɔ̃|_ |p:p ou:u c:s e:|_.", "chambre 👸*130:manger:👍"],
+["Le bus passe devant la place.", "~L:l e:ə|_ |b:b u:y s:s|_ |p:p a:a ss:s e:|_ |d:d e:ə v:v an:ɑ̃ t:|_ |~l:l a:a|_ |p:p l:l a:a c:s e:|_.", "route 🚌@110,100 ⛲@250,90"],
+["La princesse porte une tasse.", "~L:l a:a|_ |p:p r:ʁ in:ɛ̃ c:s e:ɛ ss:s e:|_ |p:p o:ɔ r:ʁ t:t e:|_ |~u:y n:n e:|_ |t:t a:a ss:s e:|_.", "salon 👸*130:tenir:#tasse"],
+["Le zèbre visite le zoo.", "~L:l e:ə|_ |z:z è:ɛ b:b r:ʁ e:|_ |v:v i:i s:z i:i t:t e:|_ |~l:l e:ə|_ |z:z oo:o|_.", "jardin #zoo@210,130 🦓~@80,90"],
+["Le zombie mange zéro cerise.", "~L:l e:ə|_ |z:z om:ɔ̃ b:b i:i e:|_ |m:m an:ɑ̃ ge:ʒ|_ |z:z é:e r:ʁ o:o|_ |c:s e:ə r:ʁ i:i s:z e:|_.", "nuit 🧟*110:joie #assiette@225,80"],
+["Le zèbre fait des zigzags.", "~L:l e:ə|_ |z:z è:ɛ b:b r:ʁ e:|_ |f:f ai:ɛ t:|_ |~d:d es:e|_ |z:z i:i g:g z:z a:a g:g s:|_.", "route #zigzag@210,90,165 🦓@90,96"],
+["Le zombie fait des bisous.", "~L:l e:ə|_ |z:z om:ɔ̃ b:b i:i e:|_ |f:f ai:ɛ t:|_ |~d:d es:e|_ |b:b i:i s:z ou:u s:|_.", "nuit 🧟*100:montrer ❤️@180,30,110 ❤️@220,40,90"],
+["L'oiseau visite la maison.", "~L:l|_'|oi:w+a s:z eau:o|_ |v:v i:i s:z i:i t:t e:|_ |~l:l a:a|_ |m:m ai:ɛ s:z on:ɔ̃|_.", "jardin 🏠@200,120 🐦@90,60,90"],
+["Le lézard mange du raisin.", "~L:l e:ə|_ |l:l é:e z:z a:a r:ʁ d:|_ |m:m an:ɑ̃ ge:ʒ|_ |~d:d u:y|_ |r:ʁ ai:ɛ s:z in:ɛ̃|_.", "desert 🦎@110,90 🍇@215,64"],
+["Le cuisinier rase le lézard.", "~L:l e:ə|_ |c:k u:ɥ i:i s:z i:i ni:n+j er:e|_ |r:ʁ a:a s:z e:|_ |~l:l e:ə|_ |l:l é:e z:z a:a r:ʁ d:|_.", "cuisine 👨‍🍳*110:tenir:🪒 🦎@205,74,132"],
+["La fusée vise la maison.", "~L:l a:a|_ |f:f u:y s:z ée:e|_ |v:v i:i s:z e:|_ |~l:l a:a|_ |m:m ai:ɛ s:z on:ɔ̃|_.", "ciel 🚀@230,80,90 🏠@85,100,190"],
+["La chaise est dans la maison.", "~L:l a:a|_ |ch:ʃ ai:ɛ s:z e:|_ |~est:ɛ|_ |~d:d an:ɑ̃ s:|_ |~l:l a:a|_ |m:m ai:ɛ s:z on:ɔ̃|_.", "salon 🪑@160,110 🖼️@245,56,90"],
+["La framboise tombe dans la valise.", "~L:l a:a|_ |f:f r:ʁ am:ɑ̃ b:b oi:w+a s:z e:|_ |t:t om:ɔ̃ b:b e:|_ |~d:d an:ɑ̃ s:|_ |~l:l a:a|_ |v:v a:a l:l i:i s:z e:|_.", "chambre 🧳@160,110 #framboise@160,40,52"],
+["Rose pose la fraise.", "R:ʁ o:o s:z e:|_ |p:p o:ɔ s:z e:|_ |~l:l a:a|_ |f:f r:ʁ ai:ɛ s:z e:|_.", "cuisine 👧*110:tenir:🍓 #assiette@205,64,130"],
+["Le lézard mange une cerise.", "~L:l e:ə|_ |l:l é:e z:z a:a r:ʁ d:|_ |m:m an:ɑ̃ ge:ʒ|_ |~u:y n:n e:|_ |c:s e:ə r:ʁ i:i s:z e:|_.", "jardin 🦎@210,90 🍒@110,54"],
+["Le chat cherche une chaussure.", "~L:l e:ə|_ |ch:ʃ a:a t:|_ |ch:ʃ e:ɛ r:ʁ ch:ʃ e:|_ |~u:y n:n e:|_ |ch:ʃ au:o ss:s u:y r:ʁ e:|_.", "chambre 🐈@210,90 👟@90,54"],
+["Le chien mâche un champignon.", "~L:l e:ə|_ |ch:ʃ ien:j+ɛ̃|_ |m:m â:a ch:ʃ e:|_ |~un:œ̃|_ |ch:ʃ am:ɑ̃ p:p i:i gn:ɲ on:ɔ̃|_.", "foret 🐕@200,100 🍄@115,60"],
+["Le cheval cache un chapeau.", "~L:l e:ə|_ |ch:ʃ e:ə v:v a:a l:l|_ |c:k a:a ch:ʃ e:|_ |~un:œ̃|_ |ch:ʃ a:a p:p eau:o|_.", "ferme 🐎@200,120 🎩@90,60"],
+["Le cochon se cache.", "~L:l e:ə|_ |c:k o:ɔ ch:ʃ on:ɔ̃|_ |~s:s e:ə|_ |c:k a:a ch:ʃ e:|_.", "ferme 🐖@170,90 🌳@205,140"],
+["Le chat achète une échelle.", "~L:l e:ə|_ |ch:ʃ a:a t:|_ |a:a ch:ʃ è:ɛ t:t e:|_ |~u:y n:n e:|_ |é:e ch:ʃ e:ɛ ll:l e:|_.", "route 🐱*110:tenir:💶 🪜@225,110"],
+["La chèvre mange la fourchette.", "~L:l a:a|_ |ch:ʃ è:ɛ v:v r:ʁ e:|_ |m:m an:ɑ̃ ge:ʒ|_ |~l:l a:a|_ |f:f ou:u r:ʁ ch:ʃ e:ɛ tt:t e:|_.", "ferme 🐐@200,100 #fourchette@100,70"],
+["La vache se couche.", "~L:l a:a|_ |v:v a:a ch:ʃ e:|_ |~s:s e:ə|_ |c:k ou:u ch:ʃ e:|_.", "ferme 🐄@150,110 💤@235,50,90"],
+["La mouche touche la pêche.", "~L:l a:a|_ |m:m ou:u ch:ʃ e:|_ |t:t ou:u ch:ʃ e:|_ |~l:l a:a|_ |p:p ê:ɛ ch:ʃ e:|_.", "cuisine 🍑@160,80,130 🪰@160,36,66"],
+["Le chat prend une douche.", "~L:l e:ə|_ |ch:ʃ a:a t:|_ |p:p r:ʁ en:ɑ̃ d:|_ |~u:y n:n e:|_ |d:d ou:u ch:ʃ e:|_.", "bain 🐱*150:joie 🚿@185,64,64 💧@130,20,70 💧@205,20,110"],
+["La vache mange une pêche.", "~L:l a:a|_ |v:v a:a ch:ʃ e:|_ |m:m an:ɑ̃ ge:ʒ|_ |~u:y n:n e:|_ |p:p ê:ɛ ch:ʃ e:|_.", "ferme 🐄@200,110 🍑@95,56"],
+["Une mouche est sur la bûche.", "~U:y n:n e:|_ |m:m ou:u ch:ʃ e:|_ |~est:ɛ|_ |~s:s u:y r:ʁ|_ |~l:l a:a|_ |b:b û:y ch:ʃ e:|_.", "foret 🪵@160,110 🪰@160,44,110"],
+["La girafe joue au judo.", "~L:l a:a|_ |g:ʒ i:i r:ʁ a:a f:f e:|_ |j:ʒ ou:u e:|_ |~au:o|_ |j:ʒ u:y d:d o:o|_.", "salon 🦒@100,140 🥋@215,90"],
+["Jules a mal au genou.", "J:ʒ u:y l:l es:|_ |~a:a|_ |m:m a:a l:l|_ |~au:o|_ |g:ʒ e:ə n:n ou:u|_.", "jardin 👦*120:assis #genou@240,80 #aie@240,40,86"],
+["Le jongleur jette des oranges.", "~L:l e:ə|_ |j:ʒ on:ɔ̃ g:g l:l eu:œ r:ʁ|_ |j:ʒ e:ɛ tt:t e:|_ |~d:d es:e|_ |o:ɔ r:ʁ an:ɑ̃ g:ʒ es:|_.", "cirque 🤹*160:joie 🍊@110,30,60 🍊@160,30,40 🍊@210,30,60"],
+["La jupe jaune sèche au soleil.", "~L:l a:a|_ |j:ʒ u:y p:p e:|_ |j:ʒ au:o n:n e:|_ |s:s è:ɛ ch:ʃ e:|_ |~au:o|_ |s:s o:ɔ l:l e:ɛ il:j|_.", "jardin #fil@160,280,70 #jupe@150,80,130 ☀️@270,60,70"],
+["Le pigeon mange une bougie.", "~L:l e:ə|_ |p:p i:i ge:ʒ on:ɔ̃|_ |m:m an:ɑ̃ ge:ʒ|_ |~u:y n:n e:|_ |b:b ou:u g:ʒ i:i e:|_.", "cuisine #pigeon@120,90 🕯️@215,64"],
+["La fille range sa jolie jupe.", "~L:l a:a|_ |f:f i:i ll:j e:|_ |r:ʁ an:ɑ̃ ge:ʒ|_ |~s:s a:a|_ |j:ʒ o:ɔ l:l i:i e:|_ |j:ʒ u:y p:p e:|_.", "chambre 👧*110:tenir:#jupe 🧳@230,90"],
+["Le singe mange une orange.", "~L:l e:ə|_ |s:s in:ɛ̃ ge:ʒ|_ |m:m an:ɑ̃ ge:ʒ|_ |~u:y n:n e:|_ |o:ɔ r:ʁ an:ɑ̃ ge:ʒ|_.", "foret 🐒@120,100 🍊@210,54"],
+["Il neige sur la plage.", "~I:i l:l|_ |n:n ei:ɛ ge:ʒ|_ |~s:s u:y r:ʁ|_ |~l:l a:a|_ |p:p l:l a:a ge:ʒ|_.", "plage ❄️@80,30,60 ❄️@160,34,90 ❄️@240,30,60 🏖️@200,80"],
+["Le singe fait de la luge.", "~L:l e:ə|_ |s:s in:ɛ̃ ge:ʒ|_ |f:f ai:ɛ t:|_ |~d:d e:ə|_ |~l:l a:a|_ |l:l u:y ge:ʒ|_.", "neige 🛷@160,110 🐒@150,70,130"],
+["Le singe nage et plonge.", "~L:l e:ə|_ |s:s in:ɛ̃ ge:ʒ|_ |n:n a:a ge:ʒ|_ |~et:e|_ |p:p l:l on:ɔ̃ ge:ʒ|_.", "mer 🐒@150,90,120 💦@230,50,80"],
+["Maman met son manteau.", "M:m a:a m:m an:ɑ̃|_ |m:m et:ɛ|_ |~s:s on:ɔ̃|_ |m:m an:ɑ̃ t:t eau:o|_.", "chambre 👩*110:tenir:🧥 🪞@240,100"],
+["Mamie mange une mangue.", "M:m a:a m:m i:i e:|_ |m:m an:ɑ̃ ge:ʒ|_ |~u:y n:n e:|_ |m:m an:ɑ̃ gu:g e:|_.", "cuisine 👵*150:manger:🥭"],
+["Le mouton mord la moto.", "~L:l e:ə|_ |m:m ou:u t:t on:ɔ̃|_ |m:m o:ɔ r:ʁ d:|_ |~l:l a:a|_ |m:m o:o t:t o:o|_.", "ferme 🐑@230,90 🏍️@110,90"],
+["Le chameau aime la tomate.", "~L:l e:ə|_ |ch:ʃ a:a m:m eau:o|_ |ai:ɛ m:m e:|_ |~l:l a:a|_ |t:t o:ɔ m:m a:a t:t e:|_.", "desert 🐫@200,120 🍅@80,54 ❤️@115,30,90"],
+["Maman allume la lampe.", "M:m a:a m:m an:ɑ̃|_ |a:a ll:l u:y m:m e:|_ |~l:l a:a|_ |l:l am:ɑ̃ p:p e:|_.", "chambre 👩*110:montrer #lampe@215,100"],
+["La femme aime les pommes.", "~L:l a:a|_ |f:f e:a mm:m e:|_ |ai:ɛ m:m e:|_ |~l:l es:e|_ |p:p o:ɔ mm:m es:|_.", "jardin 👩*130:manger:🍎 🍎@230,50 ❤️@185,30,50"],
+["Le fantôme mange une pomme.", "~L:l e:ə|_ |f:f an:ɑ̃ t:t ô:o m:m e:|_ |m:m an:ɑ̃ ge:ʒ|_ |~u:y n:n e:|_ |p:p o:ɔ mm:m e:|_.", "nuit 👻@120,110 🍎@215,56"],
+["L'homme a mal au pouce.", "~L:l|_'|h: o:ɔ mm:m e:|_ |~a:a|_ |m:m a:a l:l|_ |~au:o|_ |p:p ou:u c:s e:|_.", "salon 👨*120:joie 👍@220,80 #aie@220,40,80"],
+["L'hippopotame a une plume.", "~L:l|_'|h: i:i pp:p o:ɔ p:p o:ɔ t:t a:a m:m e:|_ |~a:a|_ |~u:y n:n e:|_ |p:p l:l u:y m:m e:|_.", "plage 🦛@120,120 🪶@225,60,120"],
+["Nina nage la nuit.", "N:n i:i n:n a:a|_ |n:n a:a ge:ʒ|_ |~l:l a:a|_ |n:n u:ɥ i:i t:|_.", "nuitmer 👧@130,64,140 🌊@225,76,156 💦@80,34,140"],
+["Le nounours a un nez noir.", "~L:l e:ə|_ |n:n ou:u n:n ou:u r:ʁ s:s|_ |~a:a|_ |~un:œ̃|_ |n:n ez:e|_ |n:n oi:w+a r:ʁ|_.", "chambre 🧸@160,140"],
+["La nageuse met des lunettes.", "~L:l a:a|_ |n:n a:a g:ʒ eu:ø s:z e:|_ |m:m et:ɛ|_ |~d:d es:e|_ |l:l u:y n:n e:ɛ tt:t es:|_.", "bain 👧*120:joie 🥽@120,46,87"],
+["Le ninja dort dans la niche.", "~L:l e:ə|_ |n:n i:i n:n j:ʒ a:a|_ |d:d o:ɔ r:ʁ t:|_ |~d:d an:ɑ̃ s:|_ |~l:l a:a|_ |n:n i:i ch:ʃ e:|_.", "jardin #niche@170,130 🥷@170,54,166"],
+["Neuf nuages cachent le soleil.", "N:n eu:œ f:f|_ |n:n u:ɥ a:a g:ʒ es:|_ |c:k a:a ch:ʃ ent:|_ |~l:l e:ə|_ |s:s o:ɔ l:l e:ɛ il:j|_.", "ciel ☀️@160,90,120 ☁️@50,50,60 ☁️@130,50,50 ☁️@220,50,60 ☁️@280,50,95 ☁️@60,50,115 ☁️@130,50,110 ☁️@200,50,125 ☁️@110,50,165 ☁️@240,50,170"],
+["Le canard a un bonnet.", "~L:l e:ə|_ |c:k a:a n:n a:a r:ʁ d:|_ |~a:a|_ |~un:œ̃|_ |b:b o:ɔ nn:n et:ɛ|_.", "neige 🦆@160,120 #bonnet@118,50,96"],
+["Le renard mange un panier.", "~L:l e:ə|_ |r:ʁ e:ə n:n a:a r:ʁ d:|_ |m:m an:ɑ̃ ge:ʒ|_ |~un:œ̃|_ |p:p a:a ni:n+j er:e|_.", "foret 🦊*120:manger:🧺"],
+["La cane a mis des lunettes.", "~L:l a:a|_ |c:k a:a n:n e:|_ |~a:a|_ |m:m i:i s:|_ |~d:d es:e|_ |l:l u:y n:n e:ɛ tt:t es:|_.", "jardin 🦆@160,130 👓@115,40,106"],
+["L'âne mange une banane.", "~L:l|_'|â:a n:n e:|_ |m:m an:ɑ̃ ge:ʒ|_ |~u:y n:n e:|_ |b:b a:a n:n a:a n:n e:|_.", "ferme 🫏@210,120 🍌@90,56"],
+["La sirène a une couronne.", "~L:l a:a|_ |s:s i:i r:ʁ è:ɛ n:n e:|_ |~a:a|_ |~u:y n:n e:|_ |c:k ou:u r:ʁ o:ɔ nn:n e:|_.", "mer 🧜‍♀️@130,130,160 👑@230,56,120"],
+["L'âne dort sous la lune.", "~L:l|_'|â:a n:n e:|_ |d:d o:ɔ r:ʁ t:|_ |~s:s ou:u s:|_ |~l:l a:a|_ |l:l u:y n:n e:|_.", "nuit 🫏@160,120 💤@80,44,80"],
+["Le chien a une antenne.", "~L:l e:ə|_ |ch:ʃ ien:j+ɛ̃|_ |~a:a|_ |~u:y n:n e:|_ |an:ɑ̃ t:t e:ɛ nn:n e:|_.", "jardin 🐕@170,110 #antennes@133,40,82"],
+["L'araignée monte la montagne.", "~L:l|_'|a:a r:ʁ ai:e gn:ɲ ée:e|_ |m:m on:ɔ̃ t:t e:|_ |~l:l a:a|_ |m:m on:ɔ̃ t:t a:a gn:ɲ e:|_.", "montagne 🏔️@180,150 🕷️@130,44,110"],
+["Le champignon parle à l'araignée.", "~L:l e:ə|_ |ch:ʃ am:ɑ̃ p:p i:i gn:ɲ on:ɔ̃|_ |p:p a:a r:ʁ l:l e:|_ |~à:a|_ |~l:l|_'|a:a r:ʁ ai:e gn:ɲ ée:e|_.", "foret 🍄@110,90 🕷️@220,60 💬@160,40,70"],
+["L'araignée est dans la baignoire.", "~L:l|_'|a:a r:ʁ ai:e gn:ɲ ée:e|_ |~est:ɛ|_ |~d:d an:ɑ̃ s:|_ |~l:l a:a|_ |b:b ai:ɛ gn:ɲ oi:w+a r:ʁ e:|_.", "bain 🛁@160,150 🕷️@150,56,118"],
+["Le cygne mange un beignet.", "~L:l e:ə|_ |c:s y:i gn:ɲ e:|_ |m:m an:ɑ̃ ge:ʒ|_ |~un:œ̃|_ |b:b ei:ɛ gn:ɲ et:ɛ|_.", "plage 🦢@200,100 🍩@95,50"],
+["L'araignée mange un oignon.", "~L:l|_'|a:a r:ʁ ai:e gn:ɲ ée:e|_ |m:m an:ɑ̃ ge:ʒ|_ |~un:œ̃|_ |oi:ɔ gn:ɲ on:ɔ̃|_.", "cuisine 🕷️@110,74,130 🧅@210,60,130"],
+["Le cygne a un peigne.", "~L:l e:ə|_ |c:s y:i gn:ɲ e:|_ |~a:a|_ |~un:œ̃|_ |p:p ei:ɛ gn:ɲ e:|_.", "jardin 🦢@130,110 🪮@235,64,140"],
+["La cigogne vole vers la montagne.", "~L:l a:a|_ |c:s i:i g:g o:ɔ gn:ɲ e:|_ |v:v o:ɔ l:l e:|_ |~v:v e:ɛ r:ʁ s:|_ |~l:l a:a|_ |m:m on:ɔ̃ t:t a:a gn:ɲ e:|_.", "montagne #cigogne@100,90,130 🏔️@240,110"],
+["La cigogne regarde le cygne.", "~L:l a:a|_ |c:s i:i g:g o:ɔ gn:ɲ e:|_ |r:ʁ e:ə g:g a:a r:ʁ d:d e:|_ |~l:l e:ə|_ |c:s y:i gn:ɲ e:|_.", "plage #cigogne@90,110 🦢@230,90"],
+["L'araignée grimpe sur la cigogne.", "~L:l|_'|a:a r:ʁ ai:e gn:ɲ ée:e|_ |g:g r:ʁ im:ɛ̃ p:p e:|_ |~s:s u:y r:ʁ|_ |~l:l a:a|_ |c:s i:i g:g o:ɔ gn:ɲ e:|_.", "jardin #cigogne@170,140 🕷️@180,34,96"],
+["La grand-mère peigne la cigogne.", "~L:l a:a|_ |g:g r:ʁ an:ɑ̃ d-: m:m è:ɛ r:ʁ e:|_ |p:p ei:ɛ gn:ɲ e:|_ |~l:l a:a|_ |c:s i:i g:g o:ɔ gn:ɲ e:|_.", "salon 👵*100:tenir:🪮 #cigogne@220,130"],
+["Le lion lèche la glace.", "~L:l e:ə|_ |l:l i:j on:ɔ̃|_ |l:l è:ɛ ch:ʃ e:|_ |~l:l a:a|_ |g:g l:l a:a c:s e:|_.", "jardin 🦁*140:manger:🍦"],
+["Le lapin lit un livre.", "~L:l e:ə|_ |l:l a:a p:p in:ɛ̃|_ |l:l i:i t:|_ |~un:œ̃|_ |l:l i:i v:v r:ʁ e:|_.", "chambre 🐰*150:tenir:📕"],
+["La lune éclaire le lac.", "~L:l a:a|_ |l:l u:y n:n e:|_ |é:e c:k l:l ai:ɛ r:ʁ e:|_ |~l:l e:ə|_ |l:l a:a c:k|_.", "nuitmer 🌲@40,80,124 🌲@90,60,122"],
+["Le loup lave son linge.", "~L:l e:ə|_ |l:l ou:u p:|_ |l:l a:a v:v e:|_ |~s:s on:ɔ̃|_ |l:l in:ɛ̃ ge:ʒ|_.", "jardin 🐺*100:tenir:👕 #fil@170,300,70 🧦@230,50,120"],
+["Le hibou lit un livre à l'école.", "~L:l e:ə|_ |h: i:i b:b ou:u|_ |l:l i:i t:|_ |~un:œ̃|_ |l:l i:i v:v r:ʁ e:|_ |~à:a|_ |~l:l|_'|é:e c:k o:ɔ l:l e:|_.", "ecole 🦉@110,100 📕@200,60"],
+["L'éléphant vole avec un ballon.", "~L:l|_'|é:e l:l é:e ph:f an:ɑ̃ t:|_ |v:v o:ɔ l:l e:|_ |~a:a v:v e:ɛ c:k|_ |~un:œ̃|_ |b:b a:a ll:l on:ɔ̃|_.", "ciel 🐘@160,100,180 🎈@175,60,80"],
+["Le cheval mange la salade.", "~L:l e:ə|_ |ch:ʃ e:ə v:v a:a l:l|_ |m:m an:ɑ̃ ge:ʒ|_ |~l:l a:a|_ |s:s a:a l:l a:a d:d e:|_.", "ferme 🐎@200,120 🥬@90,60"],
+["La poule vole sur l'école.", "~L:l a:a|_ |p:p ou:u l:l e:|_ |v:v o:ɔ l:l e:|_ |~s:s u:y r:ʁ|_ |~l:l|_'|é:e c:k o:ɔ l:l e:|_.", "route 🏫@180,130 🐔@100,60,70"],
+["La coccinelle est sur le journal.", "~L:l a:a|_ |c:k o:ɔ cc:k+s i:i n:n e:ɛ ll:l e:|_ |~est:ɛ|_ |~s:s u:y r:ʁ|_ |~l:l e:ə|_ |j:ʒ ou:u r:ʁ n:n a:a l:l|_.", "salon 📰@160,120 🐞@160,46,120"],
+["L'abeille cherche du miel.", "~L:l|_'|a:a b:b e:ɛ ill:j e:|_ |ch:ʃ e:ɛ r:ʁ ch:ʃ e:|_ |~d:d u:y|_ |m:m i:j e:ɛ l:l|_.", "jardin 🐝@110,64,110 🍯@215,84"],
+["L'écureuil monte sur l'échelle.", "~L:l|_'|é:e c:k u:y r:ʁ eu:œ il:j|_ |m:m on:ɔ̃ t:t e:|_ |~s:s u:y r:ʁ|_ |~l:l|_'|é:e ch:ʃ e:ɛ ll:l e:|_.", "foret 🪜@170,140 🐿️@170,56,90"],
+["Le renard regarde la roue.", "~L:l e:ə|_ |r:ʁ e:ə n:n a:a r:ʁ d:|_ |r:ʁ e:ə g:g a:a r:ʁ d:d e:|_ |~l:l a:a|_ |r:ʁ ou:u e:|_.", "route 🦊*110:montrer 🛞@220,90"],
+["Le robot range sa robe rouge.", "~L:l e:ə|_ |r:ʁ o:o b:b ot:o|_ |r:ʁ an:ɑ̃ ge:ʒ|_ |~s:s a:a|_ |r:ʁ o:ɔ b:b e:|_ |r:ʁ ou:u ge:ʒ|_.", "chambre 🤖*110:tenir:👗 🧳@235,90"],
+["Le requin rate le radeau.", "~L:l e:ə|_ |r:ʁ e:ə qu:k in:ɛ̃|_ |r:ʁ a:a t:t e:|_ |~l:l e:ə|_ |r:ʁ a:a d:d eau:o|_.", "mer 🦈@100,100,160 #radeau@230,90,90"],
+["Le renard rit sous la pluie.", "~L:l e:ə|_ |r:ʁ e:ə n:n a:a r:ʁ d:|_ |r:ʁ i:i t:|_ |~s:s ou:u s:|_ |~l:l a:a|_ |p:p l:l u:ɥ i:i e:|_.", "jardin 🦊*160:joie 🌧️@160,80,66"],
+["Le renard respire une rose.", "~L:l e:ə|_ |r:ʁ e:ə n:n a:a r:ʁ d:|_ |r:ʁ e:ɛ s:s p:p i:i r:ʁ e:|_ |~u:y n:n e:|_ |r:ʁ o:o s:z e:|_.", "jardin 🦊*140:manger:🌹"],
+["La souris mange une carotte.", "~L:l a:a|_ |s:s ou:u r:ʁ i:i s:|_ |m:m an:ɑ̃ ge:ʒ|_ |~u:y n:n e:|_ |c:k a:a r:ʁ o:ɔ tt:t e:|_.", "cuisine 🐁@210,80,130 🥕@115,64,130"],
+["Le perroquet parle au crocodile.", "~L:l e:ə|_ |p:p e:ɛ rr:ʁ o:ɔ qu:k et:ɛ|_ |p:p a:a r:ʁ l:l e:|_ |~au:o|_ |c:k r:ʁ o:ɔ c:k o:ɔ d:d i:i l:l e:|_.", "foret 🦜@95,80 🐊@220,120 💬@140,34,80"],
+["La girafe traverse la forêt.", "~L:l a:a|_ |g:ʒ i:i r:ʁ a:a f:f e:|_ |t:t r:ʁ a:a v:v e:ɛ r:ʁ s:s e:|_ |~l:l a:a|_ |f:f o:ɔ r:ʁ ê:ɛ t:|_.", "foret 🦒~@160,130 🌲@60,90 🌲@270,90"],
+["L'ours dort par terre.", "~L:l|_'|ou:u r:ʁ s:s|_ |d:d o:ɔ r:ʁ t:|_ |~p:p a:a r:ʁ|_ |t:t e:ɛ rr:ʁ e:|_.", "foret 🐻*160:dormirsol "],
+["Le castor joue dans l'herbe.", "~L:l e:ə|_ |c:k a:a s:s t:t o:ɔ r:ʁ|_ |j:ʒ ou:u e:|_ |~d:d an:ɑ̃ s:|_ |~l:l|_'|h: e:ɛ r:ʁ b:b e:|_.", "jardin 🦫@130,90 ⚽@215,44 🌿@265,56"],
+["Le canard mord la voiture.", "~L:l e:ə|_ |c:k a:a n:n a:a r:ʁ d:|_ |m:m o:ɔ r:ʁ d:|_ |~l:l a:a|_ |v:v oi:w+a t:t u:y r:ʁ e:|_.", "route 🦆@230,90 🚗@120,100"],
+["Le dinosaure ouvre la porte.", "~L:l e:ə|_ |d:d i:i n:n o:o s:z au:ɔ r:ʁ e:|_ |ou:u v:v r:ʁ e:|_ |~l:l a:a|_ |p:p o:ɔ r:ʁ t:t e:|_.", "salon 🚪@235,120 🦕~@110,130"],
+["La sorcière prépare du beurre.", "~L:l a:a|_ |s:s o:ɔ r:ʁ c:s i:j è:ɛ r:ʁ e:|_ |p:p r:ʁ é:e p:p a:a r:ʁ e:|_ |~d:d u:y|_ |b:b eu:œ rr:ʁ e:|_.", "cuisine #sorciere*110:tenir:🥄 🧈@195,60,130"],
+["Le tracteur sort de l'usine.", "~L:l e:ə|_ |t:t r:ʁ a:a c:k t:t eu:œ r:ʁ|_ |s:s o:ɔ r:ʁ t:|_ |~d:d e:ə|_ |~l:l|_'|u:y s:z i:i n:n e:|_.", "route 🏭@230,130 🚜@100,90"],
+["La fille prend un yaourt.", "~L:l a:a|_ |f:f i:i ll:j e:|_ |p:p r:ʁ en:ɑ̃ d:|_ |~un:œ̃|_ |y:j a:a ou:u r:ʁ t:t|_.", "cuisine 👧*130:tenir:#yaourt 🥄@215,44,130"],
+["Le yéti aime le yoga.", "~L:l e:ə|_ |y:j é:e t:t i:i|_ |ai:ɛ m:m e:|_ |~l:l e:ə|_ |y:j o:ɔ g:g a:a|_.", "neige #yeti@160,140"],
+["Le lion joue au yoyo.", "~L:l e:ə|_ |l:l i:j on:ɔ̃|_ |j:ʒ ou:u e:|_ |~au:o|_ |y:j o:o y:j o:o|_.", "jardin 🦁*130:tenir:🪀"],
+["Yann a les yeux fermés.", "Y:j a:a nn:n|_ |~a:a|_ |~l:l es:e|_ |y:j eux:ø|_ |f:f e:ɛ r:ʁ m:m és:e|_.", "chambre 👦*160:dormir"],
+["Le yéti mange un yaourt.", "~L:l e:ə|_ |y:j é:e t:t i:i|_ |m:m an:ɑ̃ ge:ʒ|_ |~un:œ̃|_ |y:j a:a ou:u r:ʁ t:t|_.", "neige #yeti@120,130 #yaourt@225,60"],
+["Youssef a un yoyo.", "Y:j ou:u ss:s e:ɛ f:f|_ |~a:a|_ |~un:œ̃|_ |y:j o:o y:j o:o|_.", "jardin 👦*140:tenir:🪀"],
+["Les yeux du yéti sont ouverts.", "~L:l es:e|_ |y:j eux:ø|_ |~d:d u:y|_ |y:j é:e t:t i:i|_ |~s:s on:ɔ̃ t:|_ |ou:u v:v e:ɛ r:ʁ ts:|_.", "nuit #yeti@160,140"],
+["Le papillon vole vers l'avion.", "~L:l e:ə|_ |p:p a:a p:p i:i ll:j on:ɔ̃|_ |v:v o:ɔ l:l e:|_ |~v:v e:ɛ r:ʁ s:|_ |~l:l|_'|a:a v:v i:j on:ɔ̃|_.", "ciel 🦋@90,60,150 ✈️@220,90,110"],
+["Le lion a mal au pied.", "~L:l e:ə|_ |l:l i:j on:ɔ̃|_ |~a:a|_ |m:m a:a l:l|_ |~au:o|_ |p:p i:j e:e d:|_.", "ferme 🦁*120:pied 🦶@230,60 #aie@230,36,86"],
+["Le chien a un crayon.", "~L:l e:ə|_ |ch:ʃ ien:j+ɛ̃|_ |~a:a|_ |~un:œ̃|_ |c:k r:ʁ ay:ɛ+j on:ɔ̃|_.", "ecole 🐶*140:tenir:✏️"],
+["Le pompier monte dans le camion.", "~L:l e:ə|_ |p:p om:ɔ̃ p:p i:j er:e|_ |m:m on:ɔ̃ t:t e:|_ |~d:d an:ɑ̃ s:|_ |~l:l e:ə|_ |c:k a:a m:m i:j on:ɔ̃|_.", "route 🚒@210,130 👨‍🚒*80:montrer"],
+["Le papillon se pose sur le papier.", "~L:l e:ə|_ |p:p a:a p:p i:i ll:j on:ɔ̃|_ |~s:s e:ə|_ |p:p o:ɔ s:z e:|_ |~s:s u:y r:ʁ|_ |~l:l e:ə|_ |p:p a:a p:p i:j er:e|_.", "ecole 📄@160,100 🦋@160,56,120"],
+["La fille a une grenouille.", "~L:l a:a|_ |f:f i:i ll:j e:|_ |~a:a|_ |~u:y n:n e:|_ |g:g r:ʁ e:ə n:n ou:u ill:j e:|_.", "jardin 👧*120:tenir:🐸"],
+["L'abeille dort sur la feuille.", "~L:l|_'|a:a b:b e:ɛ ill:j e:|_ |d:d o:ɔ r:ʁ t:|_ |~s:s u:y r:ʁ|_ |~l:l a:a|_ |f:f eu:œ ill:j e:|_.", "foret 🍁@160,110 🐝@160,50,120 💤@215,40,70"],
+["La grenouille porte une béquille.", "~L:l a:a|_ |g:g r:ʁ e:ə n:n ou:u ill:j e:|_ |p:p o:ɔ r:ʁ t:t e:|_ |~u:y n:n e:|_ |b:b é:e qu:k i:i ll:j e:|_.", "jardin 🐸*140:tenir:🩼"],
+["Le soleil réveille la fille.", "~L:l e:ə|_ |s:s o:ɔ l:l e:ɛ il:j|_ |r:ʁ é:e v:v e:ɛ ill:j e:|_ |~l:l a:a|_ |f:f i:i ll:j e:|_.", "chambre 👧*130:joie ☀️@245,76,90"],
+["La chenille mange une feuille.", "~L:l a:a|_ |ch:ʃ e:ə n:n i:i ll:j e:|_ |m:m an:ɑ̃ ge:ʒ|_ |~u:y n:n e:|_ |f:f eu:œ ill:j e:|_.", "jardin 🐛@210,84 🍁@110,64"],
+["L'oiseau regarde une oie.", "~L:l|_'|oi:w+a s:z eau:o|_ |r:ʁ e:ə g:g a:a r:ʁ d:d e:|_ |~u:y n:n e:|_ |oie:w+a|_.", "ferme 🐦~@90,60 🪿@220,100"],
+["L'oiseau boit de l'eau.", "~L:l|_'|oi:w+a s:z eau:o|_ |b:b oi:w+a t:|_ |~d:d e:ə|_ |~l:l|_'|eau:o|_.", "jardin 🐦@190,74 #eau@110,70"],
+["L'oie avale trois noix.", "~L:l|_'|oie:w+a|_ |a:a v:v a:a l:l e:|_ |t:t r:ʁ oi:w+a s:|_ |n:n oi:w+a x:|_.", "ferme 🪿@210,100 #noix@60,34 #noix@95,34 #noix@130,34"],
+["L'oiseau voit une poire.", "~L:l|_'|oi:w+a s:z eau:o|_ |v:v oi:w+a t:|_ |~u:y n:n e:|_ |p:p oi:w+a r:ʁ e:|_.", "jardin 🐦@210,70 🍐@100,60"],
+["L'oie joue avec une boîte.", "~L:l|_'|oie:w+a|_ |j:ʒ ou:u e:|_ |~a:a v:v e:ɛ c:k|_ |~u:y n:n e:|_ |b:b oî:w+a t:t e:|_.", "ferme 🪿@210,100 📦@100,70"],
+["La voiture noire va au garage.", "~L:l a:a|_ |v:v oi:w+a t:t u:y r:ʁ e:|_ |n:n oi:w+a r:ʁ e:|_ |v:v a:a|_ |~au:o|_ |g:g a:a r:ʁ a:a ge:ʒ|_.", "route #voiturenoire@100,90 #garage@240,120"],
+["Le roi boit du lait.", "~L:l e:ə|_ |r:ʁ oi:w+a|_ |b:b oi:w+a t:|_ |~d:d u:y|_ |l:l ai:ɛ t:|_.", "salon #roi*150:manger:🥛"],
+["Le poisson voit une étoile.", "~L:l e:ə|_ |p:p oi:w+a ss:s on:ɔ̃|_ |v:v oi:w+a t:|_ |~u:y n:n e:|_ |é:e t:t oi:w+a l:l e:|_.", "mer 🐟@210,80,120 #etoilemer@95,64,170"],
+["Il pleut sur huit parapluies.", "~I:i l:l|_ |p:p l:l eu:ø t:|_ |~s:s u:y r:ʁ|_ |h: u:ɥ i:i t:t|_ |p:p a:a r:ʁ a:a p:p l:l u:ɥ i:i es:|_.", "pluie ☂️@50,50,110 ☂️@125,50,110 ☂️@200,50,110 ☂️@275,50,110 ☂️@50,50,172 ☂️@125,50,172 ☂️@200,50,172 ☂️@275,50,172"],
+["Le cuisinier verse de l'huile.", "~L:l e:ə|_ |c:k u:ɥ i:i s:z i:i ni:n+j er:e|_ |v:v e:ɛ r:ʁ s:s e:|_ |~d:d e:ə|_ |~l:l|_'|h: u:ɥ i:i l:l e:|_.", "cuisine 👨‍🍳*110:tenir:#huile 🥗@200,60,130"],
+["Huit huîtres sont dans la cuisine.", "H: u:ɥ i:i t:t|_ |h: u:ɥ î:i t:t r:ʁ es:|_ |~s:s on:ɔ̃ t:|_ |~d:d an:ɑ̃ s:|_ |~l:l a:a|_ |c:k u:ɥ i:i s:z i:i n:n e:|_.", "cuisine 🦪@120,34,130 🦪@155,34,130 🦪@190,34,130 🦪@225,34,130 🦪@120,34,100 🦪@155,34,100 🦪@190,34,100 🦪@225,34,100"],
+["Le cuisinier prépare des huîtres.", "~L:l e:ə|_ |c:k u:ɥ i:i s:z i:i ni:n+j er:e|_ |p:p r:ʁ é:e p:p a:a r:ʁ e:|_ |~d:d es:e|_ |h: u:ɥ î:i t:t r:ʁ es:|_.", "cuisine 👨‍🍳*110:montrer 🦪@200,54,130"],
+["Le cuisinier prend une cuillère.", "~L:l e:ə|_ |c:k u:ɥ i:i s:z i:i ni:n+j er:e|_ |p:p r:ʁ en:ɑ̃ d:|_ |~u:y n:n e:|_ |c:k u:ɥ i:i ll:j è:ɛ r:ʁ e:|_.", "cuisine 👨‍🍳*140:tenir:🥄"],
+["La pluie tombe la nuit.", "~L:l a:a|_ |p:p l:l u:ɥ i:i e:|_ |t:t om:ɔ̃ b:b e:|_ |~l:l a:a|_ |n:n u:ɥ i:i t:|_.", "nuit 🌧️@110,90,100 🌧️@220,90,100"],
+["Le cuisinier mange un biscuit.", "~L:l e:ə|_ |c:k u:ɥ i:i s:z i:i ni:n+j er:e|_ |m:m an:ɑ̃ ge:ʒ|_ |~un:œ̃|_ |b:b i:i s:s c:k u:ɥ i:i t:|_.", "cuisine 👨‍🍳*150:manger:🍪"],
+["Je suis sous le parapluie.", "~J:ʒ e:ə|_ |~s:s u:ɥ i:i s:|_ |~s:s ou:u s:|_ |~l:l e:ə|_ |p:p a:a r:ʁ a:a p:p l:l u:ɥ i:i e:|_.", "pluie 👧*160:joie ☂️@160,84,82"],
+["Le cuisinier épluche des fruits.", "~L:l e:ə|_ |c:k u:ɥ i:i s:z i:i ni:n+j er:e|_ |é:e p:p l:l u:y ch:ʃ e:|_ |~d:d es:e|_ |f:f r:ʁ u:ɥ i:i ts:|_.", "cuisine 👨‍🍳*110:tenir:🔪 🍎@190,40,130 🍐@225,40,130"],
+["L'âne a avalé un ananas.", "~L:l|_'|â:a n:n e:|_ |~a:a|_ |a:a v:v a:a l:l é:e|_ |~un:œ̃|_ |a:a n:n a:a n:n a:a s:|_.", "ferme 🫏@210,120 🍍@95,70"],
+["L'abeille attrape une araignée.", "~L:l|_'|a:a b:b e:ɛ ill:j e:|_ |a:a tt:t r:ʁ a:a p:p e:|_ |~u:y n:n e:|_ |a:a r:ʁ ai:e gn:ɲ ée:e|_.", "jardin 🐝@110,80,130 🕷️@220,64"],
+["L'avion atterrit dans l'arbre.", "~L:l|_'|a:a v:v i:j on:ɔ̃|_ |a:a tt:t e:ɛ rr:ʁ i:i t:|_ |~d:d an:ɑ̃ s:|_ |~l:l|_'|a:a r:ʁ b:b r:ʁ e:|_.", "jardin 🌳@200,150 ✈️@110,80,90"],
+["L'astronaute a un accordéon.", "~L:l|_'|a:a s:s t:t r:ʁ o:o n:n au:o t:t e:|_ |~a:a|_ |~un:œ̃|_ |a:a cc:k o:ɔ r:ʁ d:d é:e on:ɔ̃|_.", "lune 👩‍🚀*130:tenir:🪗"],
+["L'âne arrache un arbre.", "~L:l|_'|â:a n:n e:|_ |a:a rr:ʁ a:a ch:ʃ e:|_ |~un:œ̃|_ |a:a r:ʁ b:b r:ʁ e:|_.", "ferme 🫏@230,110 🌳@100,120"],
+["Le chat attrape le rat.", "~L:l e:ə|_ |ch:ʃ a:a t:|_ |a:a tt:t r:ʁ a:a p:p e:|_ |~l:l e:ə|_ |r:ʁ a:a t:|_.", "chambre 🐈@220,100 🐀@100,60"],
+["Le lama mange une pizza.", "~L:l e:ə|_ |l:l a:a m:m a:a|_ |m:m an:ɑ̃ ge:ʒ|_ |~u:y n:n e:|_ |p:p i:i zz:d+z a:a|_.", "cuisine 🦙@110,130 🍕@215,60,130"],
+["Le panda a un chocolat.", "~L:l e:ə|_ |p:p an:ɑ̃ d:d a:a|_ |~a:a|_ |~un:œ̃|_ |ch:ʃ o:ɔ c:k o:ɔ l:l a:a t:|_.", "foret 🐼*140:tenir:🍫"],
+["Il y a un igloo sur l'île.", "~I:i l:l|_ |~y:i|_ |~a:a|_ |~un:œ̃|_ |i:i g:g l:l oo:u|_ |~s:s u:y r:ʁ|_ |~l:l|_'|î:i l:l e:|_.", "mer 🏝️@160,150,170 #igloo@150,60,150"],
+["Le hibou habite un immeuble.", "~L:l e:ə|_ |h: i:i b:b ou:u|_ |h: a:a b:b i:i t:t e:|_ |~un:œ̃|_ |i:i mm:m eu:œ b:b l:l e:|_.", "nuit 🏢@200,140 🦉@90,70"],
+["L'hippopotame habite sur une île.", "~L:l|_'|h: i:i pp:p o:ɔ p:p o:ɔ t:t a:a m:m e:|_ |h: a:a b:b i:i t:t e:|_ |~s:s u:y r:ʁ|_ |~u:y n:n e:|_ |î:i l:l e:|_.", "mer 🏝️@180,150,170 🦛@110,64,160"],
+["Le hibou imite l'hippopotame.", "~L:l e:ə|_ |h: i:i b:b ou:u|_ |i:i m:m i:i t:t e:|_ |~l:l|_'|h: i:i pp:p o:ɔ p:p o:ɔ t:t a:a m:m e:|_.", "foret 🦉@90,80 🦛@220,110"],
+["Le hibou visite un igloo.", "~L:l e:ə|_ |h: i:i b:b ou:u|_ |v:v i:i s:z i:i t:t e:|_ |~un:œ̃|_ |i:i g:g l:l oo:u|_.", "neige #igloo@210,110 🦉@80,74"],
+["L'hippopotame imite un pirate.", "~L:l|_'|h: i:i pp:p o:ɔ p:p o:ɔ t:t a:a m:m e:|_ |i:i m:m i:i t:t e:|_ |~un:œ̃|_ |p:p i:i r:ʁ a:a t:t e:|_.", "plage 🦛@110,120 #pirate@235,100"],
+["La fourmi mange du riz.", "~L:l a:a|_ |f:f ou:u r:ʁ m:m i:i|_ |m:m an:ɑ̃ ge:ʒ|_ |~d:d u:y|_ |r:ʁ i:i z:|_.", "cuisine 🐜@110,64,130 🍚@210,70,130"],
+["La souris est dans mon lit.", "~L:l a:a|_ |s:s ou:u r:ʁ i:i s:|_ |~est:ɛ|_ |~d:d an:ɑ̃ s:|_ |~m:m on:ɔ̃|_ |l:l i:i t:|_.", "chambre 🛏️@160,150 🐁@170,50,104"],
+["La souris mange un kiwi.", "~L:l a:a|_ |s:s ou:u r:ʁ i:i s:|_ |m:m an:ɑ̃ ge:ʒ|_ |~un:œ̃|_ |k:k i:i w:w i:i|_.", "cuisine 🐁@210,80,130 🥝@115,60,130"],
+["La fourmi fait du ski.", "~L:l a:a|_ |f:f ou:u r:ʁ m:m i:i|_ |f:f ai:ɛ t:|_ |~d:d u:y|_ |s:s k:k i:i|_.", "neige 🎿@160,100 🐜@150,60,130"],
+["Hugo construit une usine.", "H: u:y g:g o:o|_ |c:k on:ɔ̃ s:s t:t r:ʁ u:ɥ i:i t:|_ |~u:y n:n e:|_ |u:y s:z i:i n:n e:|_.", "route 👦*90:tenir:🔨 🏭@215,120"],
+["Il jette son bulletin dans l'urne.", "~I:i l:l|_ |j:ʒ e:ɛ tt:t e:|_ |~s:s on:ɔ̃|_ |b:b u:y ll:l e: t:t in:ɛ̃|_ |~d:d an:ɑ̃ s:|_ |~l:l|_'|u:y r:ʁ n:n e:|_.", "ecole 👨*100:tenir:📄 🗳️@215,90"],
+["La tortue a une plume.", "~L:l a:a|_ |t:t o:ɔ r:ʁ t:t u:y e:|_ |~a:a|_ |~u:y n:n e:|_ |p:p l:l u:y m:m e:|_.", "plage 🐢@120,90 🪶@220,64"],
+["La lune est sur la statue.", "~L:l a:a|_ |l:l u:y n:n e:|_ |~est:ɛ|_ |~s:s u:y r:ʁ|_ |~l:l a:a|_ |s:s t:t a:a t:t u:y e:|_.", "chateau 🗽@140,130 🌙@140,44,46"],
+["La tortue boit un jus.", "~L:l a:a|_ |t:t o:ɔ r:ʁ t:t u:y e:|_ |b:b oi:w+a t:|_ |~un:œ̃|_ |j:ʒ u:y s:|_.", "plage 🐢~@110,90 🧃@210,64"],
+["La tortue met un tutu.", "~L:l a:a|_ |t:t o:ɔ r:ʁ t:t u:y e:|_ |m:m et:ɛ|_ |~un:œ̃|_ |t:t u:y t:t u:y|_.", "cirque 🐢@160,120 #tutu@170,70,176"],
+["La tortue est dans la rue.", "~L:l a:a|_ |t:t o:ɔ r:ʁ t:t u:y e:|_ |~est:ɛ|_ |~d:d an:ɑ̃ s:|_ |~l:l a:a|_ |r:ʁ u:y e:|_.", "route 🐢@160,90 🏠@60,70 🏠@260,70"],
+["La tortue a vu une statue.", "~L:l a:a|_ |t:t o:ɔ r:ʁ t:t u:y e:|_ |~a:a|_ |v:v u:y|_ |~u:y n:n e:|_ |s:s t:t a:a t:t u:y e:|_.", "jardin 🐢~@90,80 🗽@225,130"],
+["L'ours trouve un outil.", "~L:l|_'|ou:u r:ʁ s:s|_ |t:t r:ʁ ou:u v:v e:|_ |~un:œ̃|_ |ou:u t:t i:i l:|_.", "foret 🐻*120:tenir:🔨"],
+["L'ours ouvre la porte.", "~L:l|_'|ou:u r:ʁ s:s|_ |ou:u v:v r:ʁ e:|_ |~l:l a:a|_ |p:p o:ɔ r:ʁ t:t e:|_.", "salon 🐻*120:montrer 🚪@225,120"],
+["Un oursin est sous la roue.", "~Un:œ̃|_ |ou:u r:ʁ s:s in:ɛ̃|_ |~est:ɛ|_ |~s:s ou:u s:|_ |~l:l a:a|_ |r:ʁ ou:u e:|_.", "plage 🛞@160,90,130 #oursin@160,50,176"],
+["L'ours court dans la cour.", "~L:l|_'|ou:u r:ʁ s:s|_ |c:k ou:u r:ʁ t:|_ |~d:d an:ɑ̃ s:|_ |~l:l a:a|_ |c:k ou:u r:ʁ|_.", "ecoledehors 🐻*150:courir"],
+["La poule joue à la poupée.", "~L:l a:a|_ |p:p ou:u l:l e:|_ |j:ʒ ou:u e:|_ |~à:a|_ |~l:l a:a|_ |p:p ou:u p:p ée:e|_.", "chambre 🐔@110,90 #poupée@215,90"],
+["La souris goûte la soupe.", "~L:l a:a|_ |s:s ou:u r:ʁ i:i s:|_ |g:g oû:u t:t e:|_ |~l:l a:a|_ |s:s ou:u p:p e:|_.", "cuisine 🐁@210,74,130 🍲@120,74,130"],
+["Le hibou a mal au genou.", "~L:l e:ə|_ |h: i:i b:b ou:u|_ |~a:a|_ |m:m a:a l:l|_ |~au:o|_ |g:ʒ e:ə n:n ou:u|_.", "foret 🦉@100,100 #genou@220,80 #aie@220,36,80"],
+["Le loup lèche un caillou.", "~L:l e:ə|_ |l:l ou:u p:|_ |l:l è:ɛ ch:ʃ e:|_ |~un:œ̃|_ |c:k a:a ill:j ou:u|_.", "foret 🐺*120:montrer 🪨@205,70"],
+["Le kangourou joue avec la roue.", "~L:l e:ə|_ |k:k an:ɑ̃ g:g ou:u r:ʁ ou:u|_ |j:ʒ ou:u e:|_ |~a:a v:v e:ɛ c:k|_ |~l:l a:a|_ |r:ʁ ou:u e:|_.", "jardin 🦘@110,120 🛞@220,80"],
+["Le loup court sur la roue.", "~L:l e:ə|_ |l:l ou:u p:|_ |c:k ou:u r:ʁ t:|_ |~s:s u:y r:ʁ|_ |~l:l a:a|_ |r:ʁ ou:u e:|_.", "cirque 🐺*160:courir2 🛞@158,38"],
+["L'écureuil a une écharpe.", "~L:l|_'|é:e c:k u:y r:ʁ eu:œ il:j|_ |~a:a|_ |~u:y n:n e:|_ |é:e ch:ʃ a:a r:ʁ p:p e:|_.", "neige 🐿️@150,120 🧣@135,54,130"],
+["L'éléphant mange une étoile.", "~L:l|_'|é:e l:l é:e ph:f an:ɑ̃ t:|_ |m:m an:ɑ̃ ge:ʒ|_ |~u:y n:n e:|_ |é:e t:t oi:w+a l:l e:|_.", "nuit 🐘@200,110 ⭐@90,56,130"],
+["L'écureuil va à l'école.", "~L:l|_'|é:e c:k u:y r:ʁ eu:œ il:j|_ |v:v a:a|_ |~à:a|_ |~l:l|_'|é:e c:k o:ɔ l:l e:|_.", "route 🐿️@90,80 🏫@215,130"],
+["L'éléphant porte une épée.", "~L:l|_'|é:e l:l é:e ph:f an:ɑ̃ t:|_ |p:p o:ɔ r:ʁ t:t e:|_ |~u:y n:n e:|_ |é:e p:p ée:e|_.", "chateau 🐘@180,120 #épée@85,80"],
+["L'écureuil allume l'électricité.", "~L:l|_'|é:e c:k u:y r:ʁ eu:œ il:j|_ |a:a ll:l u:y m:m e:|_ |~l:l|_'|é:e l:l e:ɛ c:k t:t r:ʁ i:i c:s i:i t:t é:e|_.", "salon 🐿️@110,96 💡@215,70,100"],
+["Bébé aime le café.", "B:b é:e b:b é:e|_ |ai:ɛ m:m e:|_ |~l:l e:ə|_ |c:k a:a f:f é:e|_.", "cuisine 👶*130:montrer ☕@210,60,130"],
+["La poupée a une épée.", "~L:l a:a|_ |p:p ou:u p:p ée:e|_ |~a:a|_ |~u:y n:n e:|_ |é:e p:p ée:e|_.", "chambre #poupée@130,110 #épée@215,90"],
+["La fée a trouvé une clé.", "~L:l a:a|_ |f:f ée:e|_ |~a:a|_ |t:t r:ʁ ou:u v:v é:e|_ |~u:y n:n e:|_ |c:k l:l é:e|_.", "foret 🧚@120,110 🔑@220,60,130"],
+["L'araignée est sur le canapé.", "~L:l|_'|a:a r:ʁ ai:e gn:ɲ ée:e|_ |~est:ɛ|_ |~s:s u:y r:ʁ|_ |~l:l e:ə|_ |c:k a:a n:n a:a p:p é:e|_.", "salon 🛋️@160,140 🕷️@160,60,110"],
+["Bébé a jeté un dé.", "B:b é:e b:b é:e|_ |~a:a|_ |j:ʒ e:ə t:t é:e|_ |~un:œ̃|_ |d:d é:e|_.", "chambre 👶*110:lancer:🎲 "],
+["L'escargot monte l'escalier.", "~L:l|_'|e:ɛ s:s c:k a:a r:ʁ g:g ot:o|_ |m:m on:ɔ̃ t:t e:|_ |~l:l|_'|e:ɛ s:s c:k a:a l:l i:j er:e|_.", "jardin #escalier@190,120 🐌@110,50,150"],
+["L'aigle vole avec une seule aile.", "~L:l|_'|ai:ɛ g:g l:l e:|_ |v:v o:ɔ l:l e:|_ |~a:a v:v e:ɛ c:k|_ |~u:y n:n e:|_ |s:s eu:œ l:l e:|_ |ai:ɛ l:l e:|_.", "ciel 🦅@120,110,140 🪽@240,60,120"],
+["L'escargot mange de l'herbe.", "~L:l|_'|e:ɛ s:s c:k a:a r:ʁ g:g ot:o|_ |m:m an:ɑ̃ ge:ʒ|_ |~d:d e:ə|_ |~l:l|_'|h: e:ɛ r:ʁ b:b e:|_.", "jardin 🐌~@110,84 🌿@210,70"],
+["L'aigle est sur l'escalier.", "~L:l|_'|ai:ɛ g:g l:l e:|_ |~est:ɛ|_ |~s:s u:y r:ʁ|_ |~l:l|_'|e:ɛ s:s c:k a:a l:l i:j er:e|_.", "chateau #escalier@170,130 🦅@200,80,60"],
+["La mère cherche sa fourchette.", "~L:l a:a|_ |m:m è:ɛ r:ʁ e:|_ |ch:ʃ e:ɛ r:ʁ ch:ʃ e:|_ |~s:s a:a|_ |f:f ou:u r:ʁ ch:ʃ e:ɛ tt:t e:|_.", "cuisine 👩*110:montrer #fourchette@215,50,130"],
+["Le perroquet boit du lait.", "~L:l e:ə|_ |p:p e:ɛ rr:ʁ o:ɔ qu:k et:ɛ|_ |b:b oi:w+a t:|_ |~d:d u:y|_ |l:l ai:ɛ t:|_.", "salon 🦜@120,100 🥛@210,70"],
+["Le poulet balaie avec un balai.", "~L:l e:ə|_ |p:p ou:u l:l et:ɛ|_ |b:b a:a l:l ai:ɛ e:|_ |~a:a v:v e:ɛ c:k|_ |~un:œ̃|_ |b:b a:a l:l ai:ɛ|_.", "cuisine 🐔@110,100 🧹@205,110"],
+["Le perroquet a un jouet.", "~L:l e:ə|_ |p:p e:ɛ rr:ʁ o:ɔ qu:k et:ɛ|_ |~a:a|_ |~un:œ̃|_ |j:ʒ ou:w et:ɛ|_.", "chambre 🦜@120,110 🧸@225,80"],
+["Le lait est près du robinet.", "~L:l e:ə|_ |l:l ai:ɛ t:|_ |~est:ɛ|_ |~p:p r:ʁ ès:ɛ|_ |~d:d u:y|_ |r:ʁ o:ɔ b:b i:i n:n et:ɛ|_.", "cuisine 🥛@130,60,130 #robinet@205,70,130"],
+["Le perroquet joue du sifflet.", "~L:l e:ə|_ |p:p e:ɛ rr:ʁ o:ɔ qu:k et:ɛ|_ |j:ʒ ou:u e:|_ |~d:d u:y|_ |s:s i:i ff:f l:l et:ɛ|_.", "jardin 🦜@120,110 #sifflet@220,60,120"],
+["L'autruche boit de l'eau.", "~L:l|_'|au:o t:t r:ʁ u:y ch:ʃ e:|_ |b:b oi:w+a t:|_ |~d:d e:ə|_ |~l:l|_'|eau:o|_.", "desert #autruche@110,140 #eau@225,70"],
+["L'autruche court sur l'autoroute.", "~L:l|_'|au:o t:t r:ʁ u:y ch:ʃ e:|_ |c:k ou:u r:ʁ t:|_ |~s:s u:y r:ʁ|_ |~l:l|_'|au:o t:t o:o r:ʁ ou:u t:t e:|_.", "route #autruche@160,140 💨~@75,40,120"],
+["Une autre auto arrive.", "~U:y n:n e:|_ |au:o t:t r:ʁ e:|_ |au:o t:t o:o|_ |a:a rr:ʁ i:i v:v e:|_.", "route 🚗@90,80 🚙@235,80"],
+["L'autruche dort à l'hôtel.", "~L:l|_'|au:o t:t r:ʁ u:y ch:ʃ e:|_ |d:d o:ɔ r:ʁ t:|_ |~à:a|_ |~l:l|_'|h: ô:o t:t e:ɛ l:l|_.", "nuit 🏨@230,120 #autruche@100,120 💤@150,36,50"],
+["Le dauphin fait des sauts.", "~L:l e:ə|_ |d:d au:o ph:f in:ɛ̃|_ |f:f ai:ɛ t:|_ |~d:d es:e|_ |s:s au:o ts:|_.", "mer 🐬@160,96,112 🌊@160,76,176"],
+["Le chameau mange un gâteau.", "~L:l e:ə|_ |ch:ʃ a:a m:m eau:o|_ |m:m an:ɑ̃ ge:ʒ|_ |~un:œ̃|_ |g:g â:a t:t eau:o|_.", "desert 🐫@210,120 🎂@90,64"],
+["Le chameau a un beau chapeau.", "~L:l e:ə|_ |ch:ʃ a:a m:m eau:o|_ |~a:a|_ |~un:œ̃|_ |b:b eau:o|_ |ch:ʃ a:a p:p eau:o|_.", "desert 🐫@170,120 🎩@104,40,76"],
+["Le château est sur le bateau.", "~L:l e:ə|_ |ch:ʃ â:a t:t eau:o|_ |~est:ɛ|_ |~s:s u:y r:ʁ|_ |~l:l e:ə|_ |b:b a:a t:t eau:o|_.", "mer 🚢@160,130,180 🏰@160,64,92"],
+["L'orage tombe sur l'horloge.", "~L:l|_'|o:ɔ r:ʁ a:a ge:ʒ|_ |t:t om:ɔ̃ b:b e:|_ |~s:s u:y r:ʁ|_ |~l:l|_'|h: o:ɔ r:ʁ l:l o:ɔ ge:ʒ|_.", "nuit ⛈️@160,90,80 🕰️@160,90,176"],
+["L'oreille écoute l'orage.", "~L:l|_'|o:ɔ r:ʁ e:ɛ ill:j e:|_ |é:e c:k ou:u t:t e:|_ |~l:l|_'|o:ɔ r:ʁ a:a ge:ʒ|_.", "ciel 👂@90,90,150 ⛈️@225,90,130"],
+["L'homme mange une olive.", "~L:l|_'|h: o:ɔ mm:m e:|_ |m:m an:ɑ̃ ge:ʒ|_ |~u:y n:n e:|_ |o:ɔ l:l i:i v:v e:|_.", "cuisine 👨*150:manger:🫒"],
+["Le homard achète un ordinateur.", "~L:l e:ə|_ |h: o:ɔ m:m a:a r:ʁ d:|_ |a:a ch:ʃ è:ɛ t:t e:|_ |~un:œ̃|_ |o:ɔ r:ʁ d:d i:i n:n a:a t:t eu:œ r:ʁ|_.", "plage 🦞@110,100 💻@220,84"],
+["L'homme porte une orange.", "~L:l|_'|h: o:ɔ mm:m e:|_ |p:p o:ɔ r:ʁ t:t e:|_ |~u:y n:n e:|_ |o:ɔ r:ʁ an:ɑ̃ ge:ʒ|_.", "jardin 👨*140:tenir:🍊"],
+["Le coq porte une botte.", "~L:l e:ə|_ |c:k o:ɔ q:k|_ |p:p o:ɔ r:ʁ t:t e:|_ |~u:y n:n e:|_ |b:b o:ɔ tt:t e:|_.", "ferme 🐓@120,110 👢@220,70"],
+["La grenouille monte sur la pomme.", "~L:l a:a|_ |g:g r:ʁ e:ə n:n ou:u ill:j e:|_ |m:m on:ɔ̃ t:t e:|_ |~s:s u:y r:ʁ|_ |~l:l a:a|_ |p:p o:ɔ mm:m e:|_.", "jardin 🍎@160,110 🐸@160,50,76"],
+["Le robot fait du chocolat.", "~L:l e:ə|_ |r:ʁ o:o b:b ot:o|_ |f:f ai:ɛ t:|_ |~d:d u:y|_ |ch:ʃ o:ɔ c:k o:ɔ l:l a:a t:|_.", "cuisine 🤖*110:montrer 🍫@205,60,130"],
+["Le lion dort sur la moto.", "~L:l e:ə|_ |l:l i:j on:ɔ̃|_ |d:d o:ɔ r:ʁ t:|_ |~s:s u:y r:ʁ|_ |~l:l a:a|_ |m:m o:o t:t o:o|_.", "route 🏍️@160,120 🦁@150,60,110 💤@205,40,70"],
+["Deux euros sont sur la queue.", "D:d eux:ø|_ |eu:ø r:ʁ o:o s:|_ |~s:s on:ɔ̃ t:|_ |~s:s u:y r:ʁ|_ |~l:l a:a|_ |qu:k eu:ø e:|_.", "ferme 🐄@130,120 #euro@180,30,88 #euro@214,30,88"],
+["Les œufs coûtent deux euros.", "~L:l es:e|_ |œufs:ø|_ |c:k oû:u t:t ent:|_ |d:d eux:ø|_ |eu:ø r:ʁ o:o s:|_.", "cuisine #œufs@110,80,130 #euro@195,40,128 #euro@245,40,128"],
+["Les œufs sont près du feu.", "~L:l es:e|_ |œufs:ø|_ |~s:s on:ɔ̃ t:|_ |~p:p r:ʁ ès:ɛ|_ |~d:d u:y|_ |f:f eu:ø|_.", "foret #œufs@100,80 🔥@215,90"],
+["La danseuse a deux nœuds.", "~L:l a:a|_ |d:d an:ɑ̃ s:s eu:ø s:z e:|_ |~a:a|_ |d:d eux:ø|_ |n:n œu:ø ds:|_.", "cirque 💃@160,130 🎀@80,50,100 🎀@240,50,100"],
+["La coiffeuse coupe les cheveux.", "~L:l a:a|_ |c:k oi:w+a ff:f eu:ø s:z e:|_ |c:k ou:u p:p e:|_ |~l:l es:e|_ |ch:ʃ e:ə v:v eux:ø|_.", "bain 👩*100:tenir:✂️ 👦*215~:assis"],
+["La chanteuse a les cheveux bleus.", "~L:l a:a|_ |ch:ʃ an:ɑ̃ t:t eu:ø s:z e:|_ |~a:a|_ |~l:l es:e|_ |ch:ʃ e:ə v:v eux:ø|_ |b:b l:l eu:ø s:|_.", "cirque #bleue*150:tenir:🎤"],
+["Le feu est bleu.", "~L:l e:ə|_ |f:f eu:ø|_ |~est:ɛ|_ |b:b l:l eu:ø|_.", "foret #feubleu@160,120"],
+["La danseuse ferme les yeux.", "~L:l a:a|_ |d:d an:ɑ̃ s:s eu:ø s:z e:|_ |f:f e:ɛ r:ʁ m:m e:|_ |~l:l es:e|_ |y:j eux:ø|_.", "cirque #dodo*160:joie 🎵@240,40,80"],
+["Monsieur regarde le feu.", "M:m on:ə s:s i:j eu:ø r:|_ |r:ʁ e:ə g:g a:a r:ʁ d:d e:|_ |~l:l e:ə|_ |f:f eu:ø|_.", "foret 👨*100:montrer 🔥@225,80"],
+["Les nœuds bleus sont dans ses cheveux.", "~L:l es:e|_ |n:n œu:ø ds:|_ |b:b l:l eu:ø s:|_ |~s:s on:ɔ̃ t:|_ |~d:d an:ɑ̃ s:|_ |~s:s es:e|_ |ch:ʃ e:ə v:v eux:ø|_.", "chambre #noeuds@160,140"],
+["Un œil regarde un œuf.", "~Un:œ̃|_ |œ:œ il:j|_ |r:ʁ e:ə g:g a:a r:ʁ d:d e:|_ |~un:œ̃|_ |œu:œ f:f|_.", "cuisine 👁️@110,70,130 🥚@215,60,130"],
+["L'œuf a un œil.", "~L:l|_'|œu:œ f:f|_ |~a:a|_ |~un:œ̃|_ |œ:œ il:j|_.", "jardin #oeufoeil@160,130"],
+["Le facteur a une fleur.", "~L:l e:ə|_ |f:f a:a c:k t:t eu:œ r:ʁ|_ |~a:a|_ |~u:y n:n e:|_ |f:f l:l eu:œ r:ʁ|_.", "route 📮@250,90 👨*120:tenir:🌼"],
+["L'écureuil cueille une fleur.", "~L:l|_'|é:e c:k u:y r:ʁ eu:œ il:j|_ |c:k ue:œ ill:j e:|_ |~u:y n:n e:|_ |f:f l:l eu:œ r:ʁ|_.", "jardin 🐿️@120,100 🌼@215,70"],
+["Le docteur soigne le cœur.", "~L:l e:ə|_ |d:d o:ɔ c:k t:t eu:œ r:ʁ|_ |s:s oi:w+a gn:ɲ e:|_ |~l:l e:ə|_ |c:k œu:œ r:ʁ|_.", "salon 👨‍⚕️*110:tenir:🩹 ❤️@220,80,150"],
+["Le beurre est sur la feuille.", "~L:l e:ə|_ |b:b eu:œ rr:ʁ e:|_ |~est:ɛ|_ |~s:s u:y r:ʁ|_ |~l:l a:a|_ |f:f eu:œ ill:j e:|_.", "foret 🍁@160,110 🧈@160,54,130"],
+["Ma sœur a peur du tracteur.", "~M:m a:a|_ |s:s œu:œ r:ʁ|_ |~a:a|_ |p:p eu:œ r:ʁ|_ |~d:d u:y|_ |t:t r:ʁ a:a c:k t:t eu:œ r:ʁ|_.", "ferme 👧*90:joie 🚜@225,110 #aie@90,30,60"],
+["Le renard mange un petit melon.", "~L:l e:ə|_ |r:ʁ e:ə n:n a:a r:ʁ d:|_ |m:m an:ɑ̃ ge:ʒ|_ |~un:œ̃|_ |p:p e:ə t:t i:i t:|_ |m:m e:ə l:l on:ɔ̃|_.", "foret 🦊*120:manger:🍈"],
+["La chenille marche sur la chemise.", "~L:l a:a|_ |ch:ʃ e:ə n:n i:i ll:j e:|_ |m:m a:a r:ʁ ch:ʃ e:|_ |~s:s u:y r:ʁ|_ |~l:l a:a|_ |ch:ʃ e:ə m:m i:i s:z e:|_.", "chambre #chemise@160,130 🐛@160,50,120"],
+["Le requin a une chemise.", "~L:l e:ə|_ |r:ʁ e:ə qu:k in:ɛ̃|_ |~a:a|_ |~u:y n:n e:|_ |ch:ʃ e:ə m:m i:i s:z e:|_.", "mer 🦈@120,110,150 #chemise@235,80,150"],
+["La grenouille mange une cerise.", "~L:l a:a|_ |g:g r:ʁ e:ə n:n ou:u ill:j e:|_ |m:m an:ɑ̃ ge:ʒ|_ |~u:y n:n e:|_ |c:s e:ə r:ʁ i:i s:z e:|_.", "jardin 🐸*130:manger:🍒"],
+["Le cheval regarde par la fenêtre.", "~L:l e:ə|_ |ch:ʃ e:ə v:v a:a l:l|_ |r:ʁ e:ə g:g a:a r:ʁ d:d e:|_ |~p:p a:a r:ʁ|_ |~l:l a:a|_ |f:f e:ə n:n ê:ɛ t:t r:ʁ e:|_.", "salon 🪟@170,130 🐴@170,56,110"],
+["La petite crevette porte un tournevis.", "~L:l a:a|_ |p:p e:ə t:t i:i t:t e:|_ |c:k r:ʁ e:ə v:v e:ɛ tt:t e:|_ |p:p o:ɔ r:ʁ t:t e:|_ |~un:œ̃|_ |t:t ou:u r:ʁ n:n e:ə v:v i:i s:s|_.", "mer 🦐@110,90,150 🪛@215,64,150"],
+["L'ange lit une enveloppe.", "~L:l|_'|an:ɑ̃ ge:ʒ|_ |l:l i:i t:|_ |~u:y n:n e:|_ |en:ɑ̃ v:v e: l:l o:ɔ pp:p e:|_.", "ciel 👼@110,100,150 ✉️@215,64,130"],
+["L'ambulance emmène l'enfant.", "~L:l|_'|am:ɑ̃ b:b u:y l:l an:ɑ̃ c:s e:|_ |em:ɑ̃ m:m è:ɛ n:n e:|_ |~l:l|_'|en:ɑ̃ f:f an:ɑ̃ t:|_.", "route 🚑@200,120 👦*80:marcher"],
+["L'ange change l'ampoule.", "~L:l|_'|an:ɑ̃ ge:ʒ|_ |ch:ʃ an:ɑ̃ ge:ʒ|_ |~l:l|_'|am:ɑ̃ p:p ou:u l:l e:|_.", "salon 👼@110,110 💡@205,60,100"],
+["L'enfant embrasse un ange.", "~L:l|_'|en:ɑ̃ f:f an:ɑ̃ t:|_ |em:ɑ̃ b:b r:ʁ a:a ss:s e:|_ |~un:œ̃|_ |an:ɑ̃ ge:ʒ|_.", "jardin 👧*100:montrer 👼@210,90 ❤️@155,24,70"],
+["L'ancre tombe sur l'ambulance.", "~L:l|_'|an:ɑ̃ c:k r:ʁ e:|_ |t:t om:ɔ̃ b:b e:|_ |~s:s u:y r:ʁ|_ |~l:l|_'|am:ɑ̃ b:b u:y l:l an:ɑ̃ c:s e:|_.", "route 🚑@170,130 ⚓@180,46,56 💥@230,34,70"],
+["Maman danse avec un pantalon.", "M:m a:a m:m an:ɑ̃|_ |d:d an:ɑ̃ s:s e:|_ |~a:a v:v e:ɛ c:k|_ |~un:œ̃|_ |p:p an:ɑ̃ t:t a:a l:l on:ɔ̃|_.", "salon 👩*130:tenir:👖 🎵@240,36,70"],
+["Le panda chante une chanson.", "~L:l e:ə|_ |p:p an:ɑ̃ d:d a:a|_ |ch:ʃ an:ɑ̃ t:t e:|_ |~u:y n:n e:|_ |ch:ʃ an:ɑ̃ s:s on:ɔ̃|_.", "cirque 🐼*140:tenir:🎤 🎵@235,40,70"],
+["Le serpent a mal aux dents.", "~L:l e:ə|_ |s:s e:ɛ r:ʁ p:p en:ɑ̃ t:|_ |~a:a|_ |m:m a:a l:l|_ |~aux:o|_ |d:d en:ɑ̃ ts:|_.", "desert 🐍@120,110 🦷@225,54,120 #aie@225,46,70"],
+["L'éléphant mange un croissant.", "~L:l|_'|é:e l:l é:e ph:f an:ɑ̃ t:|_ |m:m an:ɑ̃ ge:ʒ|_ |~un:œ̃|_ |c:k r:ʁ oi:w+a ss:s an:ɑ̃ t:|_.", "plage 🐘@200,120 🥐@80,60"],
+["Le paon a mis des gants.", "~L:l e:ə|_ |p:p aon:ɑ̃|_ |~a:a|_ |m:m i:i s:|_ |~d:d es:e|_ |g:g an:ɑ̃ ts:|_.", "jardin 🦚@120,120 🧤@230,64"],
+["Le serpent a un volant.", "~L:l e:ə|_ |s:s e:ɛ r:ʁ p:p en:ɑ̃ t:|_ |~a:a|_ |~un:œ̃|_ |v:v o:o l:l an:ɑ̃ t:|_.", "route 🐍@120,100 #volant@220,80"],
+["L'enfant tient un aimant.", "~L:l|_'|en:ɑ̃ f:f an:ɑ̃ t:|_ |t:t ien:j+ɛ̃ t:|_ |~un:œ̃|_ |ai:ɛ m:m an:ɑ̃ t:|_.", "salon 👦*120:tenir:🧲 🔩@230,40"],
+["Mon oncle mange onze bonbons.", "~M:m on:ɔ̃|_ |on:ɔ̃ c:k l:l e:|_ |m:m an:ɑ̃ ge:ʒ|_ |on:ɔ̃ z:z e:|_ |b:b on:ɔ̃ b:b on:ɔ̃ s:|_.", "salon 👨*70:manger:🍬 🍬@130,32,70 🍬@170,32,70 🍬@210,32,70 🍬@250,32,70 🍬@130,32,106 🍬@170,32,106 🍬@210,32,106 🍬@250,32,106 🍬@130,32,142 🍬@170,32,142 🍬@210,32,142"],
+["Onze ballons sont sur le pont.", "On:ɔ̃ z:z e:|_ |b:b a:a ll:l on:ɔ̃ s:|_ |~s:s on:ɔ̃ t:|_ |~s:s u:y r:ʁ|_ |~l:l e:ə|_ |p:p on:ɔ̃ t:|_.", "plage #pont@160,150 🎈@60,34,72 🎈@80,34,92 🎈@100,34,72 🎈@120,34,92 🎈@140,34,72 🎈@160,34,92 🎈@180,34,72 🎈@200,34,92 🎈@220,34,72 🎈@240,34,92 🎈@260,34,72"],
+["Mon oncle se ronge les ongles.", "~M:m on:ɔ̃|_ |on:ɔ̃ c:k l:l e:|_ |~s:s e:ə|_ |r:ʁ on:ɔ̃ ge:ʒ|_ |~l:l es:e|_ |on:ɔ̃ g:g l:l es:|_.", "salon 👨*150:manger"],
+["L'oncle montre onze ballons.", "~L:l|_'|on:ɔ̃ c:k l:l e:|_ |m:m on:ɔ̃ t:t r:ʁ e:|_ |on:ɔ̃ z:z e:|_ |b:b a:a ll:l on:ɔ̃ s:|_.", "jardin 👨*80:montrer 🎈@150,36,60 🎈@190,36,60 🎈@230,36,60 🎈@270,36,60 🎈@150,36,100 🎈@190,36,100 🎈@230,36,100 🎈@270,36,100 🎈@170,36,140 🎈@210,36,140 🎈@250,36,140"],
+["Le mouton compte les moutons.", "~L:l e:ə|_ |m:m ou:u t:t on:ɔ̃|_ |c:k om:ɔ̃ p: t:t e:|_ |~l:l es:e|_ |m:m ou:u t:t on:ɔ̃ s:|_.", "nuit 🐑@80,70 🐑@160,70 🐑@240,70 💭@80,44,90"],
+["Mon oncle plonge du pont.", "~M:m on:ɔ̃|_ |on:ɔ̃ c:k l:l e:|_ |p:p l:l on:ɔ̃ ge:ʒ|_ |~d:d u:y|_ |p:p on:ɔ̃ t:|_.", "plage #pont@200,140 👨*80:sauter"],
+["Le cochon tombe sur le savon.", "~L:l e:ə|_ |c:k o:ɔ ch:ʃ on:ɔ̃|_ |t:t om:ɔ̃ b:b e:|_ |~s:s u:y r:ʁ|_ |~l:l e:ə|_ |s:s a:a v:v on:ɔ̃|_.", "bain 🐷*140:tomber 🧼@220,46"],
+["Le dragon fait du violon.", "~L:l e:ə|_ |d:d r:ʁ a:a g:g on:ɔ̃|_ |f:f ai:ɛ t:|_ |~d:d u:y|_ |v:v i:j o:ɔ l:l on:ɔ̃|_.", "chateau 🐉@120,120 🎻@230,74"],
+["Le mouton mange un melon.", "~L:l e:ə|_ |m:m ou:u t:t on:ɔ̃|_ |m:m an:ɑ̃ ge:ʒ|_ |~un:œ̃|_ |m:m e:ə l:l on:ɔ̃|_.", "ferme 🐑@210,100 🍈@100,60"],
+["Le poisson fait des ronds.", "~L:l e:ə|_ |p:p oi:w+a ss:s on:ɔ̃|_ |f:f ai:ɛ t:|_ |~d:d es:e|_ |r:ʁ on:ɔ̃ ds:|_.", "mer 🐟@210,90,130 #ronds@110,80,120"],
+["L'insecte mord l'infirmière.", "~L:l|_'|in:ɛ̃ s:s e:ɛ c:k t:t e:|_ |m:m o:ɔ r:ʁ d:|_ |~l:l|_'|in:ɛ̃ f:f i:i r:ʁ m:m i:j è:ɛ r:ʁ e:|_.", "salon 👩‍⚕️*110:joie 🪲@200,40,90 💥@165,26,90"],
+["L'infirmière éteint l'incendie.", "~L:l|_'|in:ɛ̃ f:f i:i r:ʁ m:m i:j è:ɛ r:ʁ e:|_ |é:e t:t ein:ɛ̃ t:|_ |~l:l|_'|in:ɛ̃ c:s en:ɑ̃ d:d i:i e:|_.", "route #incendie@225,130 👩‍⚕️*90:tenir:🧯"],
+["L'insecte grimpe sur le pingouin.", "~L:l|_'|in:ɛ̃ s:s e:ɛ c:k t:t e:|_ |g:g r:ʁ im:ɛ̃ p:p e:|_ |~s:s u:y r:ʁ|_ |~l:l e:ə|_ |p:p in:ɛ̃ g:g ou:w in:ɛ̃|_.", "neige 🐧@160,130 🪲@160,40,70"],
+["L'infirmière soigne le singe.", "~L:l|_'|in:ɛ̃ f:f i:i r:ʁ m:m i:j è:ɛ r:ʁ e:|_ |s:s oi:w+a gn:ɲ e:|_ |~l:l e:ə|_ |s:s in:ɛ̃ ge:ʒ|_.", "salon 👩‍⚕️*100:tenir:🩹 🐒@215,90"],
+["L'insecte mange du pain.", "~L:l|_'|in:ɛ̃ s:s e:ɛ c:k t:t e:|_ |m:m an:ɑ̃ ge:ʒ|_ |~d:d u:y|_ |p:p ain:ɛ̃|_.", "cuisine 🪲@110,60,130 🍞@210,70,130"],
+["Le singe peint la dinde.", "~L:l e:ə|_ |s:s in:ɛ̃ ge:ʒ|_ |p:p ein:ɛ̃ t:|_ |~l:l a:a|_ |d:d in:ɛ̃ d:d e:|_.", "ferme 🐵*110:tenir:🖌️ 🦃@225,90"],
+["La princesse grimpe sur le sapin.", "~L:l a:a|_ |p:p r:ʁ in:ɛ̃ c:s e:ɛ ss:s e:|_ |g:g r:ʁ im:ɛ̃ p:p e:|_ |~s:s u:y r:ʁ|_ |~l:l e:ə|_ |s:s a:a p:p in:ɛ̃|_.", "foret 🌲@170,160 👸@170,46,90"],
+["Le prince pince le singe.", "~L:l e:ə|_ |p:p r:ʁ in:ɛ̃ c:s e:|_ |p:p in:ɛ̃ c:s e:|_ |~l:l e:ə|_ |s:s in:ɛ̃ ge:ʒ|_.", "foret #roi*110:montrer 🐵@205,80 💥@170,24,100"],
+["Le lapin mange du pain.", "~L:l e:ə|_ |l:l a:a p:p in:ɛ̃|_ |m:m an:ɑ̃ ge:ʒ|_ |~d:d u:y|_ |p:p ain:ɛ̃|_.", "jardin 🐰*140:manger:🍞"],
+["Le requin prend un bain.", "~L:l e:ə|_ |r:ʁ e:ə qu:k in:ɛ̃|_ |p:p r:ʁ en:ɑ̃ d:|_ |~un:œ̃|_ |b:b ain:ɛ̃|_.", "bain 🛁@160,150 🦈@150,64,124"],
+["Le poussin est dans le jardin.", "~L:l e:ə|_ |p:p ou:u ss:s in:ɛ̃|_ |~est:ɛ|_ |~d:d an:ɑ̃ s:|_ |~l:l e:ə|_ |j:ʒ a:a r:ʁ d:d in:ɛ̃|_.", "jardin 🐤@160,90 🌷@70,50 🌼@250,50"],
+["Le lapin a un coussin.", "~L:l e:ə|_ |l:l a:a p:p in:ɛ̃|_ |~a:a|_ |~un:œ̃|_ |c:k ou:u ss:s in:ɛ̃|_.", "salon 🐰*130:tenir:#coussin"],
+["Un lapin prend un train.", "~Un:œ̃|_ |l:l a:a p:p in:ɛ̃|_ |p:p r:ʁ en:ɑ̃ d:|_ |~un:œ̃|_ |t:t r:ʁ ain:ɛ̃|_.", "route 🐰*90:montrer 🚆@220,110"],
+["Un ours brun dort.", "~Un:œ̃|_ |ou:u r:ʁ s:s|_ |b:b r:ʁ un:œ̃|_ |d:d o:ɔ r:ʁ t:|_.", "foret 🐻*160:dormirsol"],
+["Un monsieur met du parfum.", "~Un:œ̃|_ |m:m on:ə s:s i:j eu:ø r:|_ |m:m et:ɛ|_ |~d:d u:y|_ |p:p a:a r:ʁ f:f um:œ̃|_.", "bain 👨*120:tenir:#parfum"],
+["Lundi, j'ai mangé un pain.", "L:l un:œ̃ d:d i:i|_, |~j:ʒ|_'|~ai:e|_ |m:m an:ɑ̃ g:ʒ é:e|_ |~un:œ̃|_ |p:p ain:ɛ̃|_.", "cuisine #lundi@230,70,80 👦*110:manger:🥖"],
+["Un ours brun a un parfum.", "~Un:œ̃|_ |ou:u r:ʁ s:s|_ |b:b r:ʁ un:œ̃|_ |~a:a|_ |~un:œ̃|_ |p:p a:a r:ʁ f:f um:œ̃|_.", "foret 🐻*130:tenir:#parfum"],
+["Un chien brun sent un parfum.", "~Un:œ̃|_ |ch:ʃ ien:j+ɛ̃|_ |b:b r:ʁ un:œ̃|_ |s:s en:ɑ̃ t:|_ |~un:œ̃|_ |p:p a:a r:ʁ f:f um:œ̃|_.", "salon 🐕@200,110 #parfum@100,70"],
+["Le panda ouvre un cadeau.", "~L:l e:ə|_ |p:p an:ɑ̃ d:d a:a|_ |ou:u v:v r:ʁ e:|_ |~un:œ̃|_ |c:k a:a d:d eau:o|_.", "salon 🐼*110:joie 🎁@220,90"],
+["Le crocodile attend son cadeau.", "~L:l e:ə|_ |c:k r:ʁ o:ɔ c:k o:ɔ d:d i:i l:l e:|_ |a:a tt:t en:ɑ̃ d:|_ |~s:s on:ɔ̃|_ |c:k a:a d:d eau:o|_.", "jardin 🐊@210,110 🎁@90,64"],
+["Le panda écoute la radio.", "~L:l e:ə|_ |p:p an:ɑ̃ d:d a:a|_ |é:e c:k ou:u t:t e:|_ |~l:l a:a|_ |r:ʁ a:a d:d i:j o:o|_.", "chambre 🐼*110:montrer 📻@220,80 🎵@260,36,90"],
+["Une vague emporte la pirogue.", "~U:y n:n e:|_ |v:v a:a gu:g e:|_ |em:ɑ̃ p:p o:ɔ r:ʁ t:t e:|_ |~l:l a:a|_ |p:p i:i r:ʁ o:ɔ gu:g e:|_.", "mer 🌊@190,130,170 #pirogue@110,110,100"],
+["Le zombie entre au zoo.", "~L:l e:ə|_ |z:z om:ɔ̃ b:b i:i e:|_ |en:ɑ̃ t:t r:ʁ e:|_ |~au:o|_ |z:z oo:o|_.", "nuit #zoo@215,130 🧟*90:marcher"],
+["Le zèbre compte jusqu'à zéro.", "~L:l e:ə|_ |z:z è:ɛ b:b r:ʁ e:|_ |c:k om:ɔ̃ p: t:t e:|_ |j:ʒ u:y s:s qu:k|_'|~à:a|_ |z:z é:e r:ʁ o:o|_.", "ecole 🦓@110,110 #n0@220,90,150"],
+["Le cochon grimpe à l'échelle.", "~L:l e:ə|_ |c:k o:ɔ ch:ʃ on:ɔ̃|_ |g:g r:ʁ im:ɛ̃ p:p e:|_ |~à:a|_ |~l:l|_'|é:e ch:ʃ e:ɛ ll:l e:|_.", "ferme 🪜@170,150 🐖@170,64,80"],
+["Le cochon porte une écharpe.", "~L:l e:ə|_ |c:k o:ɔ ch:ʃ on:ɔ̃|_ |p:p o:ɔ r:ʁ t:t e:|_ |~u:y n:n e:|_ |é:e ch:ʃ a:a r:ʁ p:p e:|_.", "neige 🐷*120:tenir:🧣"],
+["Le cochon a une fourchette.", "~L:l e:ə|_ |c:k o:ɔ ch:ʃ on:ɔ̃|_ |~a:a|_ |~u:y n:n e:|_ |f:f ou:u r:ʁ ch:ʃ e:ɛ tt:t e:|_.", "cuisine 🐷*130:tenir:#fourchette"],
+["Le ninja porte un pyjama.", "~L:l e:ə|_ |n:n i:i n:n j:ʒ a:a|_ |p:p o:ɔ r:ʁ t:t e:|_ |~un:œ̃|_ |p:p y:i j:ʒ a:a m:m a:a|_.", "chambre 🥷*110:montrer #pyjama@220,110"],
+["Le pigeon mange une aubergine.", "~L:l e:ə|_ |p:p i:i ge:ʒ on:ɔ̃|_ |m:m an:ɑ̃ ge:ʒ|_ |~u:y n:n e:|_ |au:o b:b e:ɛ r:ʁ g:ʒ i:i n:n e:|_.", "jardin #pigeon@110,100 🍆@220,64"],
+["Le ninja souffle la bougie.", "~L:l e:ə|_ |n:n i:i n:n j:ʒ a:a|_ |s:s ou:u ff:f l:l e:|_ |~l:l a:a|_ |b:b ou:u g:ʒ i:i e:|_.", "nuit 🥷*100:montrer 💨~@165,34,100 🕯️@230,90"],
+["La nageuse voit un pigeon.", "~L:l a:a|_ |n:n a:a g:ʒ eu:ø s:z e:|_ |v:v oi:w+a t:|_ |~un:œ̃|_ |p:p i:i ge:ʒ on:ɔ̃|_.", "plage 👩*100:montrer #pigeon@225,84"],
+["Le pigeon met un pyjama.", "~L:l e:ə|_ |p:p i:i ge:ʒ on:ɔ̃|_ |m:m et:ɛ|_ |~un:œ̃|_ |p:p y:i j:ʒ a:a m:m a:a|_.", "chambre #pigeon@110,100 #pyjama@225,100"],
+["L'aigle attrape un escargot.", "~L:l|_'|ai:ɛ g:g l:l e:|_ |a:a tt:t r:ʁ a:a p:p e:|_ |~un:œ̃|_ |e:ɛ s:s c:k a:a r:ʁ g:g ot:o|_.", "ciel 🦅@170,110,120 🐌@170,46,165"],
+["Le fantôme mange des gaufres.", "~L:l e:ə|_ |f:f an:ɑ̃ t:t ô:o m:m e:|_ |m:m an:ɑ̃ ge:ʒ|_ |~d:d es:e|_ |g:g au:o f:f r:ʁ es:|_.", "cuisine 👻@110,110 🧇@215,60,130"],
+["Le dauphin a une chaussure.", "~L:l e:ə|_ |d:d au:o ph:f in:ɛ̃|_ |~a:a|_ |~u:y n:n e:|_ |ch:ʃ au:o ss:s u:y r:ʁ e:|_.", "plage 🐬@120,110,150 👟@225,60"],
+["Eugène mange des œufs.", "Eu:ø g:ʒ è:ɛ n:n e:|_ |m:m an:ɑ̃ ge:ʒ|_ |~d:d es:e|_ |œufs:ø|_.", "cuisine 👦*110:manger:🥄 #œufs@210,80,130"],
+["Eugénie donne deux euros.", "Eu:ø g:ʒ é:e n:n i:i e:|_ |d:d o:ɔ nn:n e:|_ |d:d eux:ø|_ |eu:ø r:ʁ o:o s:|_.", "route 👧*110:montrer #euro@195,42,110 #euro@245,42,110"],
+["L'euro est près des œufs.", "~L:l|_'|eu:ø r:ʁ o:o|_ |~est:ɛ|_ |~p:p r:ʁ ès:ɛ|_ |~d:d es:e|_ |œufs:ø|_.", "cuisine #euro@115,50,128 #œufs@210,80,130"],
+["La chanteuse et la danseuse sautent.", "~L:l a:a|_ |ch:ʃ an:ɑ̃ t:t eu:ø s:z e:|_ |~et:e|_ |~l:l a:a|_ |d:d an:ɑ̃ s:s eu:ø s:z e:|_ |s:s au:o t:t ent:|_.", "cirque 👩*100:tenir:🎤 💃@220,120"],
+["La danseuse dessine au feutre.", "~L:l a:a|_ |d:d an:ɑ̃ s:s eu:ø s:z e:|_ |d:d e:ɛ ss:s i:i n:n e:|_ |~au:o|_ |f:f eu:ø t:t r:ʁ e:|_.", "ecole 💃@110,120 #feutre@225,80"],
+["Huit biscuits sont sur la table.", "H: u:ɥ i:i t:t|_ |b:b i:i s:s c:k u:ɥ i:i ts:|_ |~s:s on:ɔ̃ t:|_ |~s:s u:y r:ʁ|_ |~l:l a:a|_ |t:t a:a b:b l:l e:|_.", "cuisine 🍪@110,30,130 🍪@143,30,130 🍪@176,30,130 🍪@209,30,130 🍪@110,30,100 🍪@143,30,100 🍪@176,30,100 🍪@209,30,100"],
+["La tortue dort devant l'usine.", "~L:l a:a|_ |t:t o:ɔ r:ʁ t:t u:y e:|_ |d:d o:ɔ r:ʁ t:|_ |d:d e:ə v:v an:ɑ̃ t:|_ |~l:l|_'|u:y s:z i:i n:n e:|_.", "route 🏭@210,130 🐢@90,70 💤@110,36,100"],
+["Jules arrive à l'usine.", "J:ʒ u:y l:l es:|_ |a:a rr:ʁ i:i v:v e:|_ |~à:a|_ |~l:l|_'|u:y s:z i:i n:n e:|_.", "route 🏭@225,130 👦*90:marcher"],
+["La statue est devant l'usine.", "~L:l a:a|_ |s:s t:t a:a t:t u:y e:|_ |~est:ɛ|_ |d:d e:ə v:v an:ɑ̃ t:|_ |~l:l|_'|u:y s:z i:i n:n e:|_.", "route 🏭@230,130 🗽@95,120"],
+["L'ours mange de la soupe.", "~L:l|_'|ou:u r:ʁ s:s|_ |m:m an:ɑ̃ ge:ʒ|_ |~d:d e:ə|_ |~l:l a:a|_ |s:s ou:u p:p e:|_.", "cuisine 🐻*110:manger:🥄 🍲@200,64,130"],
+["L'écureuil vole un œuf.", "~L:l|_'|é:e c:k u:y r:ʁ eu:œ il:j|_ |v:v o:ɔ l:l e:|_ |~un:œ̃|_ |œu:œ f:f|_.", "foret 🐿️@200,100 🥚@110,50"],
+["Le tracteur transporte un œuf.", "~L:l e:ə|_ |t:t r:ʁ a:a c:k t:t eu:œ r:ʁ|_ |t:t r:ʁ an:ɑ̃ s:s p:p o:ɔ r:ʁ t:t e:|_ |~un:œ̃|_ |œu:œ f:f|_.", "ferme 🚜@160,120 🥚@200,44,84"],
+["Le docteur regarde mon œil.", "~L:l e:ə|_ |d:d o:ɔ c:k t:t eu:œ r:ʁ|_ |r:ʁ e:ə g:g a:a r:ʁ d:d e:|_ |~m:m on:ɔ̃|_ |œ:œ il:j|_.", "salon 👨‍⚕️*100:montrer 👁️@215,80,130"],
+["Lundi, un ours danse.", "L:l un:œ̃ d:d i:i|_, |~un:œ̃|_ |ou:u r:ʁ s:s|_ |d:d an:ɑ̃ s:s e:|_.", "cirque #lundi@70,64,84 🐻*180:joie 🎵@260,40,70"],
+["Lundi, il y a un gâteau.", "L:l un:œ̃ d:d i:i|_, |~i:i l:l|_ |~y:i|_ |~a:a|_ |~un:œ̃|_ |g:g â:a t:t eau:o|_.", "cuisine #lundi@235,64,74 🎂@160,80,130"],
+["Lundi, un chien arrive.", "L:l un:œ̃ d:d i:i|_, |~un:œ̃|_ |ch:ʃ ien:j+ɛ̃|_ |a:a rr:ʁ i:i v:v e:|_.", "route #lundi@75,64,84 🐕@200,100"]
+];
+/* ===== PHONÈMES : symbole, graphie, famille, mot-clé, consigne pour l'enfant, repère pour la logopède ===== */
+const FAMILLES=['Occlusives','Fricatives','Nasales','Liquides','Semi-consonnes','Voyelles orales','Voyelles nasales'];
+const PHONEMES=[
+['p','p',0,'pomme','Ferme tes lèvres, puis ouvre-les d’un coup : ça fait « pop » !','Occlusive bilabiale sourde. Voile relevé, explosion labiale, pas de vibration.'],
+['b','b',0,'ballon','Ferme tes lèvres, fais vibrer ta gorge, puis ouvre d’un coup.','Occlusive bilabiale sonore. Même position que /p/, avec vibration des cordes vocales.'],
+['t','t',0,'tomate','Colle la pointe de ta langue derrière tes dents du haut, puis lâche.','Occlusive apico-dentale sourde. Voile relevé, bords de la langue contre les molaires.'],
+['d','d',0,'dé','Colle la pointe de ta langue derrière tes dents du haut et fais vibrer ta gorge.','Occlusive apico-dentale sonore. Même position que /t/, avec vibration.'],
+['k','c',0,'coq','Garde la pointe de ta langue en bas. C’est le fond de ta langue qui monte, tout derrière.','Occlusive dorso-vélaire sourde. Pointe en bas, dos contre le voile.'],
+['g','g',0,'gâteau','La pointe de ta langue reste en bas, le fond monte derrière, et ta gorge vibre.','Occlusive dorso-vélaire sonore. Même position que /k/, avec vibration.'],
+['f','f',1,'fée','Pose tes dents du haut sur ta lèvre du bas et souffle doucement.','Fricative labio-dentale sourde. Souffle continu.'],
+['v','v',1,'vélo','Pose tes dents du haut sur ta lèvre du bas, souffle et fais vibrer : ça chatouille !','Fricative labio-dentale sonore. Même position que /f/, avec vibration.'],
+['s','s',1,'soleil','Souris, serre tes dents, garde ta langue derrière et souffle comme le serpent.','Fricative alvéolaire sourde. Lèvres étirées, filet d’air médian. Ici, pointe basse derrière les incisives inférieures ; la variante pointe haute existe aussi.'],
+['z','z',1,'zèbre','Comme le serpent, mais ta gorge vibre : fais l’abeille !','Fricative alvéolaire sonore. Même position que /s/, avec vibration.'],
+['ʃ','ch',1,'chat','Avance tes lèvres en rond, recule un peu ta langue et souffle : « chut ! »','Fricative post-alvéolaire sourde. Lèvres projetées, langue plus en arrière que pour /s/, écoulement large.'],
+['ʒ','j',1,'jupe','Avance tes lèvres en rond comme pour « chut », et fais vibrer ta gorge.','Fricative post-alvéolaire sonore. Même position que /ʃ/, avec vibration.'],
+['m','m',2,'maison','Ferme tes lèvres et laisse sortir le son par ton nez : « mmm ! »','Occlusive nasale bilabiale. Voile abaissé, vibration, écoulement nasal.'],
+['n','n',2,'nez','Colle la pointe de ta langue derrière tes dents du haut. Le son sort par ton nez.','Nasale apico-dentale. Position de /t/ et /d/, voile abaissé.'],
+['ɲ','gn',2,'montagne','Colle le milieu de ta langue au plafond de ta bouche. Le son sort par ton nez.','Nasale palatale. Pointe en bas, dos contre le palais dur, voile abaissé.'],
+['l','l',3,'lion','Lève la pointe de ta langue derrière tes dents du haut. L’air passe sur les côtés.','Latérale apico-alvéolaire sonore. Écoulement par les bords de la langue ; la flèche du schéma montre seulement la direction de l’air.'],
+['ʁ','r',3,'robot','Garde la pointe de ta langue en bas. Ça gratte tout au fond, comme un petit gargarisme.','Fricative uvulaire sonore (r français, non roulé). Dos postérieur proche de la luette. S’assourdit au contact d’une consonne sourde.'],
+['j','ill',4,'yoyo','Souris, monte ta langue près du plafond et glisse vite vers le son suivant.','Semi-consonne palatale. Lèvres étirées, position proche de /i/, plus serrée et brève.'],
+['w','oi',4,'oiseau','Fais un petit rond avec tes lèvres, comme pour « ou », puis ouvre vite.','Semi-consonne labio-vélaire. Lèvres arrondies, dos relevé vers le voile.'],
+['ɥ','ui',4,'huit','Arrondis tes lèvres comme pour « u », puis glisse vite vers « i ».','Semi-consonne labio-palatale. Langue de /j/, lèvres arrondies. En Belgique, souvent réalisée [w].'],
+['a','a',5,'avion','Ouvre grand ta bouche, comme chez le docteur. Ta langue se repose en bas.','Voyelle ouverte, non arrondie.'],
+['i','i',5,'île','Fais un grand sourire. Ta langue monte vers le plafond.','Voyelle fermée antérieure, lèvres étirées.'],
+['y','u',5,'lune','Garde ta langue comme pour « i », mais avance tes lèvres en petit rond.','Voyelle fermée antérieure arrondie. Langue de /i/, lèvres de /u/.'],
+['u','ou',5,'loup','Avance tes lèvres en tout petit rond et recule ta langue.','Voyelle fermée postérieure arrondie.'],
+['e','é',5,'éléphant','Souris un peu. Ta langue touche tes dents du bas.','Voyelle mi-fermée antérieure non arrondie.'],
+['ɛ','è',5,'zèbre','Souris et ouvre un peu plus ta bouche que pour « é ».','Voyelle mi-ouverte antérieure non arrondie.'],
+['o','o / eau',5,'moto','Fais un rond avec tes lèvres et recule ta langue.','Voyelle mi-fermée postérieure arrondie (« moto »).'],
+['ɔ','o',5,'pomme','Fais un rond plus grand que pour « eau ».','Voyelle mi-ouverte postérieure arrondie (« pomme »).'],
+['ø','eu',5,'feu','Dis « é » puis avance tes lèvres en rond, sans bouger ta langue.','Voyelle mi-fermée antérieure arrondie (« feu »).'],
+['œ','eu / œu',5,'fleur','Dis « è » puis arrondis tes lèvres.','Voyelle mi-ouverte antérieure arrondie (« fleur »).'],
+['ə','e',5,'cheval','Tout est détendu : la bouche à peine ouverte et la langue au milieu.','Voyelle centrale, « e » caduc. Souvent réalisée comme /ø/ ou /œ/.'],
+['ɑ̃','an',6,'gant','Ouvre ta bouche et laisse sortir le son par la bouche et par le nez.','Voyelle nasale ouverte postérieure. Voile abaissé, double écoulement.'],
+['ɔ̃','on',6,'ballon','Fais un petit rond avec tes lèvres. Le son sort par la bouche et par le nez.','Voyelle nasale postérieure arrondie. Voile abaissé.'],
+['ɛ̃','in',6,'lapin','Souris, bouche ouverte. Le son sort par la bouche et par le nez.','Voyelle nasale antérieure non arrondie. Voile abaissé.'],
+['œ̃','un',6,'un','Dis « in » en arrondissant tes lèvres.','Voyelle nasale antérieure arrondie. Distincte de /ɛ̃/ en Belgique ; souvent confondue avec /ɛ̃/ dans une partie de la France.'],
+].map(([s,g,f,k,enfant,pro])=>({s,g,f,k,enfant,pro}));
+// Positions sans mot adapté : l'explication s'affiche sous le sélecteur
+const ABSENT={
+'ɲ:i':'« gn » ne se trouve presque jamais au début d’un mot (sauf quelques mots rares, comme « gnocchi »).','w:f':'Aucun mot français courant ne se termine par ce son.','ɥ:f':'Aucun mot français ne se termine par ce son.',
+'ɔ:f':'En fin de mot, « o » se prononce toujours fermé : /o/.','œ:f':'En fin de mot, « eu » se prononce toujours fermé : /ø/.','ə:i':'Aucun mot français ne commence par « e » muet.','ə:f':'Le « e » final ne se prononce pas, sauf dans de petits mots comme « le ».'};
+
+/* ===== ILLUSTRATIONS : chaque dessin tient dans un carré de 100 × 100 ===== */
+const K='stroke-linecap="round" stroke-linejoin="round"';
+const P=(d,f,s='')=>`<path d="${d}" fill="${f}" ${s}/>`;
+const L=(d,c,w=5)=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" ${K}/>`;
+const C=(x,y,r,f,s='')=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" ${s}/>`;
+const V=(x,y,a,b,f,s='')=>`<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="${f}" ${s}/>`;
+const B=(x,y,w,h,f,r=0,s='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}" ${s}/>`;
+const T=(x,y,t,z,f='#1c1c1e',s='')=>`<text x="${x}" y="${y}" font-size="${z}" font-weight="800" text-anchor="middle" fill="${f}" ${s}>${t}</text>`;
+const EM=(e,x,y,z)=>`<text x="${x}" y="${y}" font-size="${z}" text-anchor="middle">${e}</text>`;
+const splash=c=>P('M50 8C62 4 66 20 76 18 92 16 94 34 86 42 98 52 92 70 78 70 76 88 60 94 50 84 38 96 22 88 24 72 8 70 4 52 16 44 6 28 20 14 32 20 38 20 42 10 50 8Z',c)+V(36,36,9,6,'#ffffff55');
+const ART={
+lampe:()=>P('M32 10H68L84 50H16Z','#ffcc00')+P('M32 10H44L34 50H16Z','#ffe27a')+B(46,50,8,32,'#8e6a4a')+V(50,86,24,8,'#6b4d33'),
+igloo:()=>P('M8 84A42 46 0 0 1 92 84Z','#dff1ff','stroke="#8fc4ea" stroke-width="3"')+L('M14 62H86M26 44H74M50 38V44M34 44V62M66 44V62M22 62V84M78 62V84','#8fc4ea',2.5)+P('M34 84V72A16 16 0 0 1 66 72V84Z','#5a9ccb')+P('M40 84V73A10 11 0 0 1 60 73V84Z','#1f3f5c'),
+puits:()=>B(20,28,6,40,'#8e5f38')+B(74,28,6,40,'#8e5f38')+P('M10 30L50 6 90 30Z','#c8442f')+L('M24 40H76','#8e5f38',4)+L('M50 40V54','#666',2)+P('M42 54H58L55 66H45Z','#8a96a3')+B(12,64,76,28,'#a9a9b0',5)+L('M12 78H88M32 64V78M56 64V78M76 64V78M22 78V92M46 78V92M68 78V92','#77777f',2.5),
+fourchette:()=>L('M50 46V92','#9aa3ad',8)+L('M36 10V34Q36 48 50 48 64 48 64 34V10M50 10V46','#b9c1ca',6),
+épée:()=>P('M46 66V16L50 6 54 16V66Z','#cfd8e2','stroke="#8795a5" stroke-width="2"')+B(30,64,40,7,'#ffb800',3)+B(46,71,8,18,'#8e4a2a',2)+C(50,92,5,'#ffb800'),
+autruche:()=>L('M50 66L46 92H38M62 66L62 92H54','#e2a07a',4)+L('M36 52Q24 40 28 20','#f0b594',7)+V(56,54,26,18,'#3a3a40')+P('M74 40Q94 34 92 52 88 64 76 60Z','#f5f5f7')+V(28,17,8,7,'#f0b594')+P('M22 15L10 19 22 22Z','#e08a3c')+C(27,15,2,'#111'),
+phare:()=>B(20,88,60,8,'#7d7468',3)+P('M36 88L41 32H59L64 88Z','#fff','stroke="#ccc"')+P('M38.300 62H61.700L62.800 75H37.200Z','#e5372c')+P('M40 40H60L61 50H39Z','#e5372c')+B(39,18,22,14,'#ffe066')+P('M36 18L50 6 64 18Z','#e5372c')+P('M39 22L6 12V36L39 28ZM61 22L94 12V36L61 28Z','#ffe06699'),
+moulin:()=>P('M32 92L38 40H62L68 92Z','#f3e6cf','stroke="#c9b48e" stroke-width="2"')+P('M35 42Q50 18 65 42Z','#b5533c')+B(44,72,12,20,'#8e5f38',5)+`<g transform="rotate(20 50 40)">`+[0,90,180,270].map(r=>`<g transform="rotate(${r} 50 40)">${L('M50 40V4','#7a5230',3)}${B(50,5,11,26,'#fff',0,'stroke="#7a5230" stroke-width="1.500"')}</g>`).join('')+'</g>'+C(50,40,4,'#7a5230'),
+clou:()=>`<g transform="rotate(25 50 50)">${B(34,10,32,8,'#8d98a5',3)}${P('M45 18H55V74L50 92 45 74Z','#b4bec9')}${B(46,18,3,54,'#e4eaf0')}</g>`,
+bonnet:()=>C(50,16,11,'#fff','stroke="#ddd"')+P('M18 70Q18 22 50 22 82 22 82 70Z','#e5372c')+L('M34 30V66M50 24V66M66 30V66','#b92a20',2)+B(12,66,76,18,'#fff',8,'stroke="#ddd" stroke-width="2"'),
+huile:()=>P('M42 8H58V26Q70 34 70 48V88Q70 94 64 94H36Q30 94 30 88V48Q30 34 42 26Z','#e8c53a','stroke="#a98a14" stroke-width="2"')+B(41,4,18,10,'#3c7a34',2)+B(30,52,40,28,'#fff')+V(50,66,9,7,'#7d9a2e')+C(53,66,2,'#c33')+P('M56 60Q68 52 70 58 64 64 56 60Z','#4c8a3a'),
+escalier:()=>P('M8 92V76H26V60H44V44H62V28H92V92Z','#c98f5a')+P('M8 76H26V80H8ZM26 60H44V64H26ZM44 44H62V48H44ZM62 28H92V32H62Z','#8e5f38')+L('M10 50L62 4H92M10 50V74M35 30V58M62 6V26M88 6V26','#6b4d33',3),
+crêpe:()=>V(50,70,46,18,'#fff','stroke="#cfd4da" stroke-width="2"')+P('M14 66Q24 26 84 40 90 58 80 70 50 82 14 66Z','#f3c56b','stroke="#cf9736" stroke-width="2"')+L('M22 62Q44 40 82 48','#d9a146',3)+C(44,62,3,'#cf9736')+C(60,58,4,'#cf9736')+C(66,68,2.5,'#cf9736'),
+jupe:()=>B(32,14,36,10,'#c79a00',3)+P('M32 24H68L90 84Q50 96 10 84Z','#ffd60a')+L('M40 26L30 86M50 26V88M60 26L70 86','#d9ae00',2.5),
+table:()=>P('M14 34H86L96 48H4Z','#c98f5a')+B(4,48,92,8,'#a06b3b')+B(10,56,8,38,'#8e5f38')+B(82,56,8,38,'#8e5f38'),
+enclume:()=>P('M8 28H34V22H92V42Q70 44 66 56V66H80V84H26V66H40V56Q36 46 24 44 10 42 8 28Z','#5b6570')+P('M34 22H92V28H34Z','#8b97a3'),
+entonnoir:()=>P('M8 18H92L58 58V92L42 84V58Z','#ff9f0a')+V(50,18,42,9,'#c66f00')+P('M20 28L44 58V84L48 86V58Z','#ffc366'),
+ombre:()=>P('M0 78H100V100H0Z','#e9dcb8')+`<g transform="translate(34 84) skewX(-62) scale(1 .55)">${C(0,-70,12,'#8a7d5c')}${P('M-10 -58H10L12 -24H-12Z','#8a7d5c')}${L('M-6 -24V0M6 -24V0','#8a7d5c',7)}</g>`+C(34,26,12,'#ffcb52')+P('M24 38H44L47 62H21Z','#007aff')+L('M29 62V84M39 62V84','#3a3a6a',7)+C(84,14,10,'#ffcc00'),
+bleu:()=>splash('#0a7aff'),rouge:()=>splash('#f03a30'),brun:()=>splash('#8a5530'),
+lundi:()=>B(10,14,80,78,'#fff',10,'stroke="#c7c7cc" stroke-width="2"')+P('M10 40V24Q10 14 20 14H80Q90 14 90 24V40Z','#ff3b30')+T(50,34,'LUNDI',17,'#fff')+T(50,80,'1',38)+B(28,8,6,14,'#8e8e93',3)+B(66,8,6,14,'#8e8e93',3),
+parfum:()=>B(22,42,50,50,'#ffc2dc',10,'stroke="#e07aa8" stroke-width="2"')+B(27,56,40,31,'#f58ab8',6)+B(38,28,18,14,'#ffcc00',2)+B(34,18,26,12,'#d9a800',3)+L('M72 22L80 18M73 27H84M72 32L80 37','#7ab8e8',3)+P('M47 62L52 71 47 80 42 71Z','#fff'),
+feutre:()=>`<g transform="rotate(45 50 50)">${B(41,2,18,46,'#0a7aff',4)}${B(41,48,18,28,'#fff',0,'stroke="#0a7aff" stroke-width="2"')}${B(44,76,12,10,'#0a5cc4')}${P('M46 86H54L52 96H48Z','#0a7aff')}${B(56,8,4,30,'#0a5cc4',2)}</g>`+L('M12 92Q26 84 36 92','#0a7aff',5),
+fauteuil:()=>B(22,14,56,54,'#d8503f',14)+B(10,42,20,42,'#b93d2e',9)+B(70,42,20,42,'#b93d2e',9)+B(28,56,44,20,'#ec6b5a',6)+B(18,84,8,8,'#5b3a22')+B(74,84,8,8,'#5b3a22'),
+sifflet:()=>C(38,58,27,'#ff3b30')+B(38,31,54,20,'#ff3b30',3)+C(38,58,15,'#a81c14')+C(42,62,8,'#ffd9a0')+B(56,31,14,9,'#5c0f0a')+L('M14 44Q4 24 24 12','#444',3),
+robinet:()=>B(4,44,16,22,'#8a96a3',3)+P('M20 48H62Q80 48 80 66V74H66V66Q66 62 60 62H20Z','#b9c4cf','stroke="#8a96a3" stroke-width="2"')+B(40,32,8,16,'#8a96a3')+B(28,24,32,9,'#ff3b30',4)+P('M73 80Q81 90 73 94 65 90 73 80Z','#38a5f0'),
+tutu:()=>P('M36 10L42 30H58L64 10 60 48H40Z','#ff5fa2')+P('M40 46H60Q90 54 96 70 88 78 80 70 74 82 66 72 58 84 50 72 42 84 34 72 26 82 20 70 12 78 4 70 10 54 40 46Z','#ffb3d3','stroke="#ff7fb5" stroke-width="2"')+L('M42 50L28 70M50 50V70M58 50L72 70','#ff7fb5',2),
+zigzag:()=>L('M8 70L24 28 40 70 56 28 72 70 90 28','#af52de',9),
+cube:()=>P('M50 8L88 28 50 48 12 28Z','#7cc4ff')+P('M12 28L50 48V92L12 72Z','#0a7aff')+P('M88 28L50 48V92L88 72Z','#0a5cc4'),
+pyjama:()=>P('M34 8H66L90 22 82 40 70 34V52H30V34L18 40 10 22Z','#5aa9f0')+P('M30 55H70L74 94H54L50 68 46 94H26Z','#5aa9f0')+L('M50 10V50','#fff',2)+[[24,24],[40,24],[62,22],[76,26],[40,42],[60,42],[38,64],[62,64],[34,82],[66,82]].map(p=>T(p[0],p[1]+4,'★',11,'#ffe066')).join('')+C(50,20,2,'#fff')+C(50,32,2,'#fff')+C(50,44,2,'#fff'),
+cigogne:()=>L('M54 64V94H46M62 62V94H54','#ff5a36',3.5)+V(58,52,26,14,'#fff','stroke="#c7c7cc" stroke-width="2"')+P('M56 46Q86 40 96 58 78 68 58 58Z','#2c2c30')+L('M38 46Q28 34 34 20','#c7c7cc',11)+L('M38 46Q28 34 34 20','#fff',8)+C(34,18,9,'#fff','stroke="#c7c7cc" stroke-width="1.500"')+P('M27 15L2 26 28 22Z','#ff5a36')+C(32,16,2,'#111'),
+bouteille:()=>P('M42 6H58V28Q72 38 72 52V88Q72 95 65 95H35Q28 95 28 88V52Q28 38 42 28Z','#9bd8f7','stroke="#4aa3d1" stroke-width="2.500"')+B(40,3,20,10,'#0a7aff',3)+B(28,54,44,24,'#fff')+L('M34 66Q40 60 46 66 52 72 58 66 62 62 66 66','#0a7aff',3),
+yaourt:()=>P('M20 34H80L72 92H28Z','#fff','stroke="#b9c1ca" stroke-width="2.500"')+P('M23 52H77L73 80H27Z','#ff8fb5')+T(50,72,'YAOURT',12,'#fff')+V(50,34,30,8,'#fffaf0','stroke="#b9c1ca" stroke-width="2.500"')+L('M56 34L74 6','#9aa3ad',5)+C(44,33,3,'#e5372c'),
+oursin:()=>Array.from({length:22},(_,i)=>{const a=i*Math.PI/11;return L(`M50 52L${50+46*Math.cos(a)} ${52+44*Math.sin(a)}`,'#4a2566',3)}).join('')+C(50,52,27,'#6c3a94')+C(41,49,4,'#fff')+C(59,49,4,'#fff')+C(41,50,2,'#111')+C(59,50,2,'#111')+L('M44 60Q50 65 56 60','#fff',2.5),
+interrupteur:()=>B(14,8,72,84,'#fff',12,'stroke="#b9c1ca" stroke-width="3"')+B(32,24,36,52,'#e5e5ea',6,'stroke="#b9c1ca" stroke-width="2"')+B(32,24,36,27,'#fff',6)+L('M36 52H64','#aeb6bf',3)+C(50,36,4,'#34c759'),
+genou:()=>P('M4 12H46Q74 14 74 42L66 74V84H40V74L42 48Q38 42 30 42H4Z','#ffcb52','stroke="#d99d20" stroke-width="2.500"')+C(60,30,17,'none','stroke="#ff3b30" stroke-width="4" stroke-dasharray="7 5"')+P('M36 82H68V88Q50 92 24 98 14 98 16 90 26 86 36 82Z','#ff453a')+P('M2 9H24V45H2Z','#0a7aff'),
+cheveux:()=>P('M14 92Q2 6 50 6 98 6 86 92 70 98 66 80L70 46H30L34 80Q30 98 14 92Z','#a5552a')+P('M28 44Q30 26 50 26 70 26 72 44V56Q70 78 50 80 30 78 28 56Z','#ffdf9e')+P('M26 50Q30 20 54 22 46 38 26 50ZM54 22Q72 24 74 50 62 40 54 22Z','#a5552a')+L('M20 84Q14 46 28 22M80 84Q86 46 72 22M40 14Q50 10 60 14','#d1804a',3),
+verre:()=>P('M22 10H78L70 92H30Z','#dff1fb','stroke="#7fb4d3" stroke-width="3"')+L('M32 18L37 82','#fff',4),
+gomme:()=>`<g transform="rotate(-20 50 50)">${B(8,34,84,32,'#ff8fa8',7)}${P('M48 34H85Q92 34 92 41V59Q92 66 85 66H48Z','#0a7aff')}${B(46,34,9,32,'#fff')}</g>`+L('M10 90H30M38 94H48','#ff8fa8',4),
+tasse:()=>L('M70 40H80Q92 42 88 56 84 68 66 66','#ff453a',8)+P('M14 30H74V62Q72 84 44 84 16 84 14 62Z','#ff453a')+V(44,30,30,7,'#fff','stroke="#d63027" stroke-width="2"')+V(46,90,40,5,'#d63027'),
+assiette:()=>C(50,50,44,'#fff','stroke="#b9c1ca" stroke-width="3"')+C(50,50,29,'#f4f7fa','stroke="#d5dbe1" stroke-width="3"')+C(50,50,37,'none','stroke="#0a7aff" stroke-width="2.500"'),
+poupée:()=>L('M32 24Q20 34 22 52M68 24Q80 34 78 52','#c7662e',9)+L('M36 52L20 66M64 52L80 66','#ffd9b0',7)+L('M43 82V95M57 82V95','#ffd9b0',8)+P('M40 44H60L76 84H24Z','#ff5fa2')+C(50,26,18,'#ffd9b0')+P('M32 24Q34 6 50 6 66 6 68 24 50 12 32 24Z','#c7662e')+C(43,27,2.500,'#333')+C(57,27,2.500,'#333')+C(38,33,3,'#ff9db0')+C(62,33,3,'#ff9db0')+L('M45 35Q50 39 55 35','#d63a5a',2.500)+T(24,58,'🎀',1)+L('M44 60L50 66 56 60','#fff',3),
+rue:()=>B(0,0,100,100,'#bfe3ff')+P('M0 14L34 40V68L0 90Z','#e9785a')+P('M100 14L66 40V68L100 90Z','#f0c05a')+P('M34 68H66L100 100H0V90Z','#6b6f76')+P('M48 70H52L53 78H47ZM46 84H54L56 98H44Z','#fff')+B(6,34,8,14,'#fff')+B(20,42,7,11,'#fff')+B(86,34,8,14,'#fff')+B(73,42,7,11,'#fff')+B(5,62,9,20,'#7a3a28')+B(86,62,9,20,'#8e6a1a'),
+taupe:()=>P('M6 92Q20 66 50 66 80 66 94 92Z','#8e5f38')+P('M24 82Q20 26 50 26 80 26 76 82Z','#4d4452')+V(50,50,15,11,'#7b6d80')+V(50,44,7,5,'#ff8fa8')+L('M34 38L39 38M61 38L66 38','#111',3)+V(24,76,12,7,'#ff9fb4')+V(76,76,12,7,'#ff9fb4')+L('M43 55Q50 60 57 55','#333',2.500)+P('M4 94Q50 78 96 94Z','#a3703f'),
+forêt:()=>[[18,86,.7],[82,86,.7],[34,90,.85],[66,90,.85],[50,96,1]].map(([x,y,s],i)=>`<g transform="translate(${x} ${y}) scale(${s})">${B(-4,-14,8,14,'#7a5230')}${P('M0 -84L22 -48H12L28 -12H-28L-12 -48H-22Z',['#2f8f4e','#2f8f4e','#37a85a','#37a85a','#45c06b'][i])}</g>`).join(''),
+eau:()=>P('M22 10H78L70 92H30Z','#eef8fd','stroke="#7fb4d3" stroke-width="3"')+P('M25 34Q38 28 50 34 62 40 75 34L69 89H31Z','#38a5f0')+C(44,60,3,'#c6e8ff')+C(56,72,4,'#c6e8ff')+C(54,48,2.500,'#c6e8ff'),
+confiture:()=>B(18,28,64,64,'#d1213a',12,'stroke="#8f1226" stroke-width="2"')+B(22,12,56,18,'#fff',4,'stroke="#d1213a" stroke-width="2"')+L('M32 14V28M44 14V28M56 14V28M68 14V28','#d1213a',3)+B(26,44,48,34,'#fff',4)+EM('🍓',50,71,26),
+incendie:()=>B(18,46,64,48,'#f0d9b0')+P('M10 48L50 18 90 48Z','#a5482f')+B(42,68,16,26,'#6b3d22')+B(24,56,13,13,'#ff9f0a')+B(63,56,13,13,'#ff9f0a')+[[30,22,20],[52,10,26],[72,24,20]].map(([x,y,r])=>P(`M${x} ${y-6}Q${x+r} ${y+14} ${x+r*.6} ${y+30}H${x-r*.6}Q${x-r} ${y+16} ${x-4} ${y+10}Q${x-4} ${y+2} ${x} ${y-6}Z`,'#ff5a1f')+P(`M${x} ${y+10}Q${x+r*.6} ${y+20} ${x+r*.3} ${y+30}H${x-r*.3}Q${x-r*.5} ${y+20} ${x} ${y+10}Z`,'#ffd60a')).join(''),
+tunnel:()=>P('M0 92V60Q10 8 50 8 90 8 100 60V92Z','#5fae57')+P('M20 92V56Q22 28 50 28 78 28 80 56V92Z','#a9a9b0')+P('M29 92V58Q30 37 50 37 70 37 71 58V92Z','#1c1c22')+P('M38 92L47 58H53L62 92Z','#55555c')+L('M50 88V80M50 74V69','#fff',2.500),
+vase:()=>P('M36 10H64L60 26Q84 44 72 74 68 92 62 94H38Q32 92 28 74 16 44 40 26Z','#2f9fd8')+V(50,10,14,4,'#16648c')+L('M24 52Q37 42 50 52 63 62 76 52','#fff',4)+L('M26 64Q38 56 50 64 62 72 74 64','#ffd60a',3),
+ardoise:()=>B(6,14,88,70,'#b5793f',6)+B(13,21,74,56,'#2c3a38',2)+T(50,58,'abc',28,'#fff')+B(62,84,22,6,'#fff',2,'stroke="#ccc"'),
+tuile:()=>[0,1,2].map(r=>[0,1,2,3].map(c=>P(`M${c*26-6+(r%2)*-13+8} ${14+r*24}h24v22q-12 14-24 0z`,(c+r)%2?'#d2603f':'#c04f30','stroke="#8f3620" stroke-width="2"')).join('')).join(''),
+nuit:()=>B(0,0,100,100,'#16204d',12)+EM('🌙',74,34,26)+[[14,18],[34,12],[48,30],[22,40],[90,52]].map(p=>T(p[0],p[1],'★',9,'#ffe066')).join('')+P('M0 88Q50 76 100 88V88Q100 100 88 100H12Q0 100 0 88Z','#0c1230')+B(26,60,34,28,'#3b4680')+P('M20 62L43 42 66 62Z','#232b58')+B(32,67,9,9,'#ffd60a')+B(46,67,9,9,'#ffd60a'),
+œufs:()=>P('M8 60H92L82 90H18Z','#c98f5a')+[[28,50],[50,46],[72,50],[39,58],[61,58]].map(p=>V(p[0],p[1],12,16,'#fff4e2','stroke="#d9bd94" stroke-width="2"')).join('')+P('M6 62H94L84 92H16Z','#b5793f')+L('M12 72H90M15 82H87M30 62L34 92M50 62V92M70 62L66 92','#8e5f38',2.500),
+zoo:()=>B(8,28,10,66,'#8e5f38')+B(82,28,10,66,'#8e5f38')+B(4,10,92,28,'#34a853',7)+T(50,32,'ZOO',24,'#fff')+L('M26 56V94M38 56V94M50 56V94M62 56V94M74 56V94M18 58H82M18 86H82','#777f88',3)+EM('🦁',36,80,24)+EM('🐵',64,80,24),
+pneu:()=>C(50,50,44,'#2c2c30')+C(50,50,44,'none','stroke="#111" stroke-width="5" stroke-dasharray="8 5"')+C(50,50,23,'#f2f2f7')+C(50,50,32,'none','stroke="#4a4a50" stroke-width="3"'),
+pont:()=>P('M0 82H100V100H0Z','#4db2ee')+P('M0 40Q50 18 100 40V86H88Q86 58 70 58 54 58 52 86H48Q46 58 30 58 14 58 12 86H0Z','#b8a58c','stroke="#8a7759" stroke-width="2"')+L('M0 40Q50 18 100 40','#8a7759',5)+L('M8 92H22M42 94H58M74 92H90','#fff',2.500),
+pirogue:()=>P('M2 52Q20 62 50 62 80 62 98 52 90 80 72 82H28Q10 80 2 52Z','#9a5c2e')+P('M2 52Q20 62 50 62 80 62 98 52 94 62 90 66 50 74 10 66 6 62 2 52Z','#c98148')+L('M30 20L66 78','#6b4d33',4)+V(69,84,5,10,'#6b4d33','transform="rotate(-30 69 84)"')+L('M4 92Q14 86 24 92 34 98 44 92 54 86 64 92 74 98 84 92','#38a5f0',4),
+algue:()=>B(0,0,100,100,'#bfe8fb',12)+P('M0 88Q30 78 60 86 84 92 100 84V88Q100 100 88 100H12Q0 100 0 88Z','#ecd9a0')+L('M34 90Q20 72 34 56 46 40 32 18','#1f8f4c',8)+L('M52 90Q66 70 52 50 40 32 54 10','#2fb765',8)+L('M70 90Q60 74 70 60 82 44 70 30','#1f8f4c',8)+C(16,30,4,'#fff')+C(84,20,5,'#fff')+C(20,16,2.500,'#fff'),
+pigeon:()=>L('M50 74V92H42M60 74V92H52','#f0705a',4)+P('M34 40Q40 74 60 78 80 76 96 66 78 52 66 44 54 36 50 30Z','#8d99ab')+P('M52 48Q70 46 88 64 68 74 54 64Z','#69758a')+P('M32 26Q34 46 44 52L54 40 48 22Z','#4fa08a')+C(40,22,12,'#7a879b')+P('M29 20L18 25 30 27Z','#444')+C(38,20,3,'#ff8a00')+C(38,20,1.500,'#111')+L('M72 56L84 64M66 62L78 68','#465064',3),
+euro:()=>C(50,50,44,'#d9a93a')+C(50,50,36,'#e8edf2')+T(50,64,'1€',36,'#5b6570'),
+pirate:()=>C(50,58,28,'#ffcb52')+P('M14 38Q50 -14 86 38 50 26 14 38Z','#1c1c1e')+C(50,18,6,'#fff')+L('M42 27L58 23M42 23L58 27','#fff',2.500)+L('M24 42L76 58','#1c1c1e',3)+V(39,53,8,7,'#1c1c1e')+C(61,52,3.500,'#1c1c1e')+P('M24 70Q50 62 76 70 70 94 50 96 30 94 24 70Z','#5b3a22')+P('M40 74Q50 82 60 74Z','#fff')+C(79,66,5,'none','stroke="#ffb800" stroke-width="3"'),
+/* --- dessins réservés aux scènes --- */
+canne:()=>L('M10 96L88 8','#8e5f38',4)+L('M88 8V60','#777',1.500),
+baguette:()=>L('M20 80L76 24','#c98f5a',6)+C(78,22,8,'#8e5f38'),
+barbu:()=>EM('🤖',50,78,76)+P('M20 62Q50 54 80 62 76 100 50 100 24 100 20 62Z','#7a4a28')+L('M34 72V92M44 72V96M56 72V96M66 72V92','#5b3418',2.500)+B(40,64,20,5,'#222',2),
+aie:()=>P('M50 4L60 24 80 12 76 34 98 38 82 54 98 72 74 72 76 94 56 80 44 98 38 78 16 88 24 66 2 60 20 46 8 26 32 30 34 8Z','#ff3b30')+T(50,62,'aïe !',26,'#fff'),
+bouge:()=>L('M24 8V60M50 0V50M76 8V60','#8e8e93',5),
+masque:()=>P('M8 30Q28 20 50 32 72 20 92 30 96 70 68 70 56 68 50 56 44 68 32 70 4 70 8 30Z','#af52de')+V(30,46,10,7,'#fff')+V(70,46,10,7,'#fff')+L('M50 32V10M42 32L34 12M58 32L66 12','#ffcc00',4),
+limonade:()=>`<g transform="rotate(75 50 50)">${P('M42 6H58V28Q70 38 70 52V95H30V52Q30 38 42 28Z','#d9f29a','stroke="#8fbf3a" stroke-width="3"')}${EM('🍋',50,76,28)}</g>`,
+langue:()=>EM('👦',50,82,84)+P('M43 66H57V80Q57 88 50 88 43 88 43 80Z','#ff4f79','stroke="#c9315a" stroke-width="1.500"')+L('M50 68V80','#c9315a',2),
+balle:()=>C(50,50,46,'#fff','stroke="#999" stroke-width="5"'),
+gare:()=>B(6,40,88,56,'#e8b98a')+P('M2 42L50 14 98 42Z','#a5482f')+C(50,32,8,'#fff','stroke="#333" stroke-width="2"')+L('M50 32V27M50 32H54','#333',2)+B(24,46,52,15,'#0a5cc4',3)+T(50,58,'GARE',12,'#fff')+B(40,68,20,28,'#6b3d22')+B(14,68,16,16,'#bfe3ff')+B(70,68,16,16,'#bfe3ff'),
+saucisson:()=>B(6,38,88,30,'#a3372c',15)+L('M24 40V66M42 38V68M60 38V68','#f0d9b0',3)+V(84,53,8,14,'#e58a7a')+C(83,48,2,'#fff')+C(86,57,2,'#fff')+L('M6 52L0 44','#f0d9b0',3),
+brosse:()=>V(50,32,24,28,'#ff5fa2')+B(44,56,12,40,'#d63a80',6)+V(50,32,15,19,'#ffd0e4')+[[44,24],[56,24],[50,32],[44,40],[56,40]].map(p=>C(p[0],p[1],2.500,'#8a2050')).join(''),
+framboise:()=>[[36,42],[50,38],[64,42],[32,56],[45,54],[58,54],[70,56],[40,70],[52,70],[63,70],[51,84]].map(p=>C(p[0],p[1],10,'#d81b60','stroke="#9c0f42" stroke-width="1.500"')).join('')+P('M50 34L28 26 42 22 40 8 50 18 60 8 58 22 72 26Z','#34a853'),
+fil:()=>L('M0 96Q50 100 100 96','#8e8e93',1),
+antennes:()=>L('M36 98Q30 50 16 20M64 98Q70 50 84 20','#1c1c1e',5)+C(16,16,9,'#ff3b30')+C(84,16,9,'#ff3b30'),
+radeau:()=>L('M50 70V8','#8e5f38',5)+P('M54 10L88 50H54Z','#fff','stroke="#ccc"')+[0,1,2].map(i=>B(4,68+i*9,92,9,i%2?'#a06b3b':'#c98f5a',4)).join('')+L('M22 66V96M78 66V96','#f0d9b0',3),
+yeti:()=>P('M22 96Q2 60 24 40 24 6 50 6 76 6 76 40 98 60 78 96 64 88 50 94 36 88 22 96Z','#eef6ff','stroke="#9cc3e6" stroke-width="3"')+V(50,34,20,18,'#9fd0f5')+C(42,30,6,'#fff')+C(58,30,6,'#fff')+C(42,31,3,'#111')+C(58,31,3,'#111')+P('M40 42H60Q58 52 50 52 42 52 40 42Z','#1f3f5c')+P('M43 42H47L45 47ZM53 42H57L55 47Z','#fff')+L('M20 62L12 78M80 62L88 78','#9cc3e6',4),
+noix:()=>V(50,54,38,40,'#b5793f')+L('M50 14Q56 54 50 94M34 28Q40 40 32 52M66 28Q60 42 68 54M34 66Q42 74 38 84M66 66Q58 76 62 84','#7a4a22',4),
+voiturenoire:()=>P('M4 70Q4 56 18 54L30 38Q34 34 42 34H62Q70 34 74 40L84 54Q96 56 96 68V74H4Z','#1c1c1e')+P('M34 42H48V54H24ZM53 42H64L74 54H53Z','#bfe3ff')+[26,74].map(x=>C(x,76,11,'#3a3a40')+C(x,76,5,'#c7c7cc')).join('')+C(7,62,3,'#ffd60a'),
+garage:()=>P('M4 36L50 10 96 36V98H4Z','#e9d5b5')+P('M0 38L50 8 100 38 96 44 50 16 4 44Z','#a5482f')+T(50,40,'GARAGE',12,'#333')+B(16,48,68,50,'#55606b')+L('M16 56H84M16 64H84','#8a96a3',3),
+etoilemer:()=>P('M50 4Q58 34 64 36 92 36 96 40 76 60 74 64 82 90 80 96 56 80 50 80 44 80 20 96 18 90 26 64 24 60 4 40 8 36 36 36 42 34Z','#ff9f0a','stroke="#d97b00" stroke-width="3"')+C(42,50,3,'#111')+C(58,50,3,'#111')+L('M43 60Q50 66 57 60','#a85500',3),
+feubleu:()=>P('M50 4Q86 40 80 70 76 94 50 96 24 94 20 70 18 54 34 40 36 54 44 54 38 28 50 4Z','#0a7aff')+P('M50 46Q68 62 64 80 60 92 50 92 40 92 36 80 34 68 50 46Z','#7fd0ff'),
+noeuds:()=>EM('👧',50,84,86)+[[16,34],[84,34]].map(([x,y])=>P(`M${x} ${y}L${x-15} ${y-11}V${y+11}ZM${x} ${y}L${x+15} ${y-11}V${y+11}Z`,'#0a7aff','stroke="#0a4fa8" stroke-width="1.500"')+C(x,y,4.500,'#0a5cc4')).join(''),
+oeufoeil:()=>P('M50 6Q84 34 82 62 78 94 50 94 22 94 18 62 16 34 50 6Z','#fff4e2','stroke="#d9bd94" stroke-width="3"')+P('M26 54Q50 32 74 54 50 76 26 54Z','#fff','stroke="#333" stroke-width="2.500"')+C(50,54,10,'#2f8f4e')+C(50,54,5,'#111')+C(53,51,2,'#fff'),
+chemise:()=>P('M34 10L50 20 66 10 94 26 84 46 74 40V92H26V40L16 46 6 26Z','#8fd0ff','stroke="#3f94cf" stroke-width="2.500"')+P('M34 10L50 20 42 32 30 16ZM66 10L50 20 58 32 70 16Z','#fff','stroke="#3f94cf" stroke-width="2"')+L('M50 22V90','#3f94cf',2)+[36,50,64,78].map(y=>C(50,y,2.500,'#fff','stroke="#3f94cf"')).join(''),
+volant:()=>C(50,50,40,'none','stroke="#2c2c30" stroke-width="10"')+L('M14 50H86M50 50V88','#55555c',8)+C(50,50,12,'#2c2c30'),
+ronds:()=>C(50,50,44,'none','stroke="#fff" stroke-width="6"')+C(50,50,28,'none','stroke="#dff4ff" stroke-width="6"')+C(50,50,12,'none','stroke="#fff" stroke-width="6"'),
+coussin:()=>P('M8 16Q50 28 92 16 82 50 92 84 50 74 8 84 18 50 8 16Z','#ff9f0a')+P('M30 34Q50 40 70 34 66 50 70 66 50 62 30 66 34 50 30 34Z','#ffcf7a'),
+niche:()=>P('M10 48L50 14 90 48V96H10Z','#d99a5a')+P('M2 50L50 8 98 50 90 58 50 22 10 58Z','#c8442f')+P('M28 96V66Q28 48 50 48 72 48 72 66V96Z','#3a2413'),
+};
+const num=n=>T(50,n>9?76:80,n,n>9?72:84,'#0a7aff');
+const art=k=>ART[k]?ART[k]():/^n\d/.test(k)?num(+k.slice(1)):'';
+
+/* ===== SCÈNES : décor + personnages + objets, sur 320 × 200 ===== */
+const SOL=172;
+const sky=(a,b,id)=>`<defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs>${B(0,0,320,200,`url(#${id})`)}`;
+const cloud=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})" fill="#fff" opacity=".9"><circle r="11"/><circle cx="14" cy="-5" r="14"/><circle cx="30" r="11"/><rect x="-4" y="0" width="38" height="11" rx="5"/></g>`;
+const stars=T(30,30,'★',9,'#ffe9a0')+T(90,18,'★',7,'#ffe9a0')+T(150,34,'★',8,'#ffe9a0')+T(214,20,'★',7,'#ffe9a0')+T(292,40,'★',9,'#ffe9a0')+T(60,62,'★',6,'#ffe9a0');
+const floor=(w,f,x='')=>B(0,0,320,140,w)+B(0,140,320,60,f)+B(0,136,320,5,'#ffffff99')+x;
+const win=(x,y)=>B(x,y,56,48,'#fff',4)+B(x+4,y+4,48,40,'#a9defc',2)+L(`M${x+28} ${y+4}V${y+44}M${x+4} ${y+24}H${x+52}`,'#fff',3);
+const DECOR={
+jardin:i=>sky('#8fd3fb','#e2f6ff',i)+cloud(40,36)+cloud(230,28,.8)+P('M0 140Q80 112 170 136 250 116 320 136V200H0Z','#a5db7d')+P('M0 154Q160 138 320 154V200H0Z','#7cc653'),
+ferme:i=>sky('#a6dcfa','#fff3d6',i)+cloud(200,30,.8)+B(20,92,56,48,'#c8442f')+P('M14 94L48 64 82 94Z','#8f2c1e')+B(38,112,20,28,'#fff')+L('M38 112L58 140M58 112L38 140','#c8442f',2)+P('M0 138Q160 124 320 138V200H0Z','#d9c56a')+L('M100 126H320M100 138H320M112 116V146M152 116V146M192 116V146M232 116V146M272 116V146M312 116V146','#fff',4),
+foret:i=>sky('#bfe9c8','#eefbe8',i)+[10,58,112,170,226,286].map((x,k)=>`<g transform="translate(${x} 146) scale(${k%2?1.1:1.35})" opacity=".55">${B(-4,-12,8,14,'#7a5230')}${P('M0 -90L24 -48H12L30 -10H-30L-12 -48H-24Z','#4fae6b')}</g>`).join('')+P('M0 144Q160 130 320 144V200H0Z','#6fb75b'),
+plage:i=>sky('#7fcdf7','#dff5ff',i)+C(282,32,18,'#ffd84d')+cloud(60,34,.9)+B(0,100,320,40,'#37a9e6')+L('M20 112H60M120 120H170M230 110H280','#a9e0fa',2.500)+P('M0 136Q160 122 320 136V200H0Z','#f3dea0'),
+mer:i=>sky('#5cc3f2','#0f6fb5',i)+L('M0 24Q20 14 40 24T80 24 120 24 160 24 200 24 240 24 280 24 320 24','#d8f4ff',4)+[[30,60,4],[44,44,3],[290,70,5],[276,50,3],[20,110,3]].map(c=>C(...c,'#ffffff77')).join('')+P('M0 180Q80 166 160 178T320 174V200H0Z','#ecd9a0')+L('M20 182Q12 166 20 152M300 180Q310 164 300 146','#2fb765',6),
+nuitmer:i=>sky('#101a4a','#33458f',i)+stars+EM('🌙',268,58,44)+B(0,120,320,80,'#1b5e9c')+L('M20 136H70M110 150H160M220 138H290','#7fc0ee',2.500),
+nuit:i=>sky('#121a49','#3d3f86',i)+stars+EM('🌙',282,50,36)+P('M0 146Q90 126 180 144 260 132 320 146V200H0Z','#27563f'),
+neige:i=>sky('#a9d6f5','#f0f9ff',i)+P('M0 130L60 70 110 124 170 60 240 128 280 92 320 124V200H0Z','#cfe4f5')+P('M0 144Q160 128 320 144V200H0Z','#fff')+[[30,30],[80,54],[140,24],[190,48],[250,26],[296,58],[110,90],[270,96]].map(c=>C(c[0],c[1],3,'#fff')).join(''),
+montagne:i=>sky('#9bd6fa','#eefaff',i)+P('M0 140L70 50 130 124 190 66 260 130 320 90V200H0Z','#9fb4c9')+P('M54 70L70 50 85 70 76 66 70 74 62 66Z','#fff')+P('M0 150Q160 136 320 150V200H0Z','#86c564'),
+ciel:i=>sky('#4fb4f5','#d9f3ff',i)+cloud(30,46)+cloud(250,34,.8)+cloud(120,184,1.300)+cloud(230,172,1)+cloud(20,160,1),
+desert:i=>sky('#ffd58a','#fff2cf',i)+C(274,38,20,'#ffb300')+P('M0 134Q90 100 180 132 260 108 320 132V200H0Z','#efc574')+P('M0 152Q160 136 320 152V200H0Z','#e5b159')+L('M34 142V108M34 128H22V116M34 122H46V110','#3f9a55',7),
+route:i=>sky('#9ad7fa','#eaf8ff',i)+cloud(70,34,.8)+cloud(220,28,.9)+[[0,92,40,60],[44,76,34,76],[250,84,34,68],[288,98,34,54]].map(([x,y,w,h],k)=>B(x,y,w,h,['#c9d8e6','#b9cbdc'][k%2])).join('')+P('M0 142H320V200H0Z','#a5db7d')+B(0,156,320,34,'#5f646c')+L('M8 185H42M78 185H112M148 185H182M218 185H252M288 185H318','#fff',3),
+lune:i=>sky('#05071c','#1c2250',i)+stars+EM('🌍',270,60,42)+P('M0 146Q160 124 320 146V200H0Z','#c3c6d0')+V(60,166,22,6,'#a3a7b4')+V(250,178,28,7,'#a3a7b4'),
+pluie:i=>sky('#8fa3b5','#d4dee6',i)+cloud(50,26,1.200)+cloud(200,24,1.300)+L(Array.from({length:22},(_,k)=>`M${(k*47)%318} ${44+(k*31)%90}l-4 12`).join(''),'#3f94cf',2.500)+P('M0 150Q160 138 320 150V200H0Z','#7eae6a'),
+salon:()=>floor('#ffe9cf','#c99a68',win(16,24)+V(160,176,140,16,'#e8735a')),
+chambre:()=>floor('#dfe3ff','#d1a877',win(16,24)+T(110,40,'★',14,'#fff')+T(270,30,'★',12,'#fff')+T(200,56,'★',10,'#fff')+V(160,178,130,15,'#9db4f5')),
+cuisine:()=>floor('#e4f5ea','#dcb98c',win(130,16)+B(70,130,250,44,'#fff',0)+B(64,124,256,9,'#b5793f',3)+L('M150 136V172M230 136V172M310 136V172','#d5dbe1',3)+C(142,152,3,'#8a96a3')+C(222,152,3,'#8a96a3')+B(12,46,40,126,'#cfe0ea',6)+L('M12 90H52M44 66V80M44 100V122','#93a9b8',3)),
+bain:()=>B(0,0,320,146,'#cdeefa')+L('M0 36H320M0 72H320M0 108H320M40 0V146M80 0V146M120 0V146M160 0V146M200 0V146M240 0V146M280 0V146','#fff',2)+B(0,142,320,58,'#8fb8c9'),
+ecole:()=>floor('#fdf3d0','#c99a68',B(84,16,152,70,'#8e5f38',4)+B(90,22,140,58,'#2f6b4f')+T(160,60,'a b c',26,'#fff')),
+ecoledehors:i=>DECOR.route(i)+EM('🏫',60,142,90),
+cirque:()=>B(0,0,320,200,'#c8292f')+[0,2,4,6].map(k=>P(`M160 -30L${k*46-10} 150H${k*46+34}Z`,'#fff3dc')).join('')+B(0,146,320,54,'#e9c27c')+V(160,176,150,18,'#f5dba6'),
+chateau:i=>sky('#a8d4f5','#f3f0ff',i)+B(200,40,90,104,'#c9c9d6')+[200,222,244,266].map(x=>B(x,30,14,12,'#c9c9d6')).join('')+P('M232 144V116Q232 104 245 104 258 104 258 116V144Z','#6b4d33')+P('M0 142Q160 130 320 142V200H0Z','#a5db7d'),
+};
+const TENUE={'👨':'#0a7aff','👩':'#ff375f','👧':'#ff5fa2','👦':'#34c759','👶':'#7fd0ff','👵':'#af52de','👴':'#8e6a4a','🧑':'#ff9f0a','🐰':'#f2f2f7','🦊':'#f5822a','🐺':'#8a8f98','🐯':'#ff9f1c','🐼':'#2c2c30','🐨':'#9aa3ad','🐻':'#9a5f33','🦁':'#f3b33d','🐷':'#ff9fb8','🐸':'#5cb84a','🐵':'#8e5a36','🐱':'#ffb43a','🐶':'#c98f5a','🦓':'#f2f2f7','🤖':'#9aa8b5','👨‍🍳':'#fff','👨‍⚕️':'#fff','👩‍⚕️':'#fff','👨‍🚒':'#d8301f','👩‍🚀':'#f2f2f7','🧟':'#5d7d4a','🥷':'#2c2c30','🤡':'#ffcc00','👸':'#ff8fc7','🕵️':'#a9804f','🤹':'#30b0c7','🐔':'#fff','🤒':'#64a8e0','👨‍🦲':'#ff9f0a','👩‍🚀':'#f2f2f7','😴':'#34c759','#roi':'#b0203a','#sorciere':'#4b2a78','#bleue':'#af52de','#dodo':'#ff5fa2'};
+const PEAU={'🐰':'#e5e5ea','🦊':'#e07018','🐺':'#747982','🐯':'#f08a10','🐼':'#2c2c30','🐨':'#87909a','🐻':'#80491f','🦁':'#e09f28','🐷':'#f587a4','🐸':'#459a36','🐵':'#7a4a28','🐱':'#f09f20','🐶':'#b07a45','🦓':'#2c2c30','🤖':'#7d8b99','🥷':'#2c2c30','🧟':'#8fae6a','👩‍🚀':'#d5dbe1','🐔':'#ff9f0a'};
+const TETE={
+'#roi':()=>EM('👨',0,0,46)+P('M-17 -34L-19 -54 -9 -44 0 -58 9 -44 19 -54 17 -34Z','#ffcc00','stroke="#c79a00" stroke-width="1.500"'),
+'#sorciere':()=>EM('👩',0,0,46)+P('M-27 -31H27L12 -36 6 -66 -12 -36Z','#4b2a78')+L('M-11 -36H11','#ffcc00',3),
+'#bleue':()=>P('M-24 8Q-30 -44 0 -44 30 -44 24 8Z','#0a7aff')+C(0,-16,17,'#ffcb52')+P('M-18 -18Q-14 -40 4 -36 2 -24 -18 -18ZM4 -36Q18 -34 18 -16 8 -24 4 -36Z','#0a7aff')+C(-6,-15,2.200,'#333')+C(6,-15,2.200,'#333')+P('M-5 -8Q0 -1 5 -8Z','#c22'),
+'#dodo':()=>P('M-22 4Q-28 -42 0 -42 28 -42 22 4Z','#7a4a28')+C(0,-16,17,'#ffcb52')+P('M-18 -18Q-14 -40 4 -36 2 -24 -18 -18ZM4 -36Q18 -34 18 -16 8 -24 4 -36Z','#7a4a28')+L('M-10 -15Q-6 -11 -3 -15M3 -15Q6 -11 10 -15','#333',2)+L('M-4 -7Q0 -4 4 -7','#c22',2)};
+const objet=(o,x,y,z)=>o[0]=='#'?`<g transform="translate(${x-z/2} ${y-z}) scale(${z/100})">${art(o.slice(1))}</g>`:EM(o,x,y-z*.12,z);
+function perso(tete,x,flip,pose='',tenu){
+  const c=TENUE[tete]||'#0a7aff',p=PEAU[tete]||'#ffcb52',pant=tete in PEAU?p:'#3b4a6b';
+  let g=[-20,-34],d=[20,-34],jg=[-8,0],jd=[8,0],obj='',tr='',av='',ap='';
+  const h=(X,Y,z=34)=>{if(tenu)obj=objet(tenu,X,Y,z)};
+  if(pose=='tenir'){d=[31,-48];h(38,-38,36)}
+  else if(pose=='manger'){d=[17,-62];h(23,-52,26)}
+  else if(pose=='montrer'){d=[40,-60]}
+  else if(pose=='lancer'){d=[30,-86];h(42,-84,30)}
+  else if(pose=='joie'){g=[-29,-86];d=[29,-86];h(0,-104,38)}
+  else if(pose=='marcher'){jg=[-14,0];jd=[14,0];d=[24,-42]}
+  else if(pose=='pied'){jd=[22,-20];g=[-34,-62];d=[34,-62]}
+  else if(pose=='assis'){tr='translate(0 18)';jg=[20,-16];jd=[30,-18]}
+  else if(pose.startsWith('courir')){jg=[-22,-8];jd=[20,-4];g=[-22,-50];d=[24,-58];tr=(pose=='courir2'?'translate(0 -34) ':'')+'rotate(8)'}
+  else if(pose=='sauter'){jg=[-16,-10];jd=[16,-10];g=[-29,-86];d=[29,-86];tr='translate(0 -46)';av=V(0,2,20,4,'#0002')}
+  else if(pose=='tomber'){tr='translate(34 -10) rotate(-78)';g=[-26,-80];d=[30,-40];ap=EM('💫',-40,-46,30)}
+  else if(pose=='dormir'){av=B(-74,-26,148,20,'#fff',8)+B(-78,-10,156,12,'#8e5f38',4)+B(-78,-52,9,54,'#8e5f38',4)+B(-68,-38,42,16,'#cfe0ff',8);tr='translate(48 -38) rotate(-90)';ap=P('M-20 -44Q24 -58 72 -46V-10H-20Z','#5aa9f0')+EM('💤',-14,-70,34)}
+  else if(pose=='dormirsol'){tr='translate(46 -16) rotate(-90)';ap=EM('💤',-10,-48,34)}
+  const tq=tete[0]=='#'?TETE[tete]():EM(tete,0,0,46);
+  const robe=['👧','👩','👵','👸','#sorciere','#dodo','#bleue'].includes(tete);
+  return `<g transform="translate(${x} ${SOL}) scale(${flip?-1.150:1.150} 1.150)">${av}<g transform="${tr}">
+  ${L(`M-7 -30L${jg}M7 -30L${jd}`,robe?p:pant,9)}${L(`M-11 -54L${g}`,p,8)}
+  ${P(robe?'M-12 -62H12L20 -22H-20Z':'M-11 -62H11Q16 -62 16 -56V-28H-16V-56Q-16 -62 -11 -62Z',c,'stroke="#0002" stroke-width="1"')}
+  <g transform="translate(0 -62)">${tq}</g>${obj}${L(`M11 -54L${d}`,p,8)}</g>${ap}</g>`;
+}
+let sid=0;
+function scene(txt){
+  const [dec,...it]=txt.trim().split(/\s+/);
+  let out=DECOR[dec]('g'+(++sid));
+  for(const t of it){
+    let m=t.match(/^(.+?)(~?)@(-?\d+),(\d+)(?:,(\d+))?$/);
+    if(m){const [,o,f,x,z,y]=m,Y=+(y||SOL);
+      if(!y&&z>30&&o[0]!='#')out+=V(+x,SOL-1,z*.36,4,'#0002');
+      out+=f?`<g transform="translate(${2*x} 0) scale(-1 1)">${objet(o,+x,Y,+z)}</g>`:objet(o,+x,Y,+z);continue}
+    m=t.match(/^(.+?)\*(\d+)(~?)(?::(\w+))?(?::(.+))?$/);
+    if(m)out+=perso(m[1],+m[2],m[3],m[4],m[5]);else console.warn('scène',t);
+  }
+  return `<svg class="scene" viewBox="0 0 320 200" role="img">${out}</svg>`;
+}
+
+/* ===== SCHÉMAS DE LA BOUCHE =====
+ l : langue vue de profil, 5 points (pointe, lame, avant du dos, arrière du dos, racine)
+ m : ouverture de la mâchoire ; p : projection des lèvres ; u/b : bord de la lèvre du haut / du bas
+ r : recul de la lèvre du bas (f, v) ; v : voile du palais (0 relevé, 1 abaissé)
+ f : lèvres de face [demi-largeur, demi-hauteur, épaisseur haut, épaisseur bas, dents haut, dents bas, langue basse, langue haute] */
+const cfg=(l,m,p,u,b,v,f,r=0)=>({l,m,p,u,b,v,f,r});
+const LG={repos:[97,148,118,137,150,130,187,130,216,172],
+ tdn:[94,124,113,128,148,132,187,134,216,172],l:[94,124,112,136,148,138,187,132,216,172],
+ s:[93,146,107,116,142,113,187,124,216,172],ch:[108,130,125,104,152,104,188,120,216,172],
+ k:[100,154,122,146,158,118,197,103,219,166],gn:[96,150,116,122,148,93,186,106,216,170],
+ r:[97,152,120,146,158,134,206,119,224,164],j:[96,150,115,121,143,100,184,114,216,170],
+ w:[108,154,130,146,162,124,198,109,220,168],i:[96,150,115,123,143,102,184,116,216,170],
+ e:[96,152,115,130,145,110,185,121,216,170],E:[97,156,117,140,147,121,186,128,216,172],
+ a:[99,166,120,158,150,145,187,142,219,176],u:[110,154,132,146,163,122,198,110,220,168],
+ o:[106,158,128,150,161,132,197,116,221,170],O:[103,162,126,154,159,139,196,126,222,174],
+ an:[104,166,127,160,160,150,199,138,226,178],on:[107,158,129,150,162,130,199,117,222,170],
+ in:[98,162,118,148,148,130,187,135,218,174],x:[98,154,118,142,150,126,187,127,216,172]};
+const F={repos:[34,1.500,9,11,0,0,0,0],ferme:[34,.2,8,10,0,0,0,0],fv:[36,6,9,7,13,0,0,0],tdn:[34,10,9,11,9,0,0,1],l:[34,13,9,11,8,0,0,1],
+ s:[42,8,7,9,8,8,0,0],ch:[19,11,15,17,7,7,0,0],k:[34,12,9,11,8,0,1,0],r:[34,11,9,11,8,0,1,0],i:[44,8,7,9,7,3,1,0],e:[40,11,8,10,7,2,1,0],E:[37,17,9,11,7,0,1,0],
+ a:[35,26,9,12,7,3,1,0],y:[10,6,16,18,0,0,0,0],u:[9,6,17,19,0,0,0,0],eu:[14,9,15,17,0,0,0,0],oe:[19,15,14,16,3,0,1,0],o:[12,10,16,18,0,0,0,0],O:[19,17,14,16,3,0,1,0],x:[25,11,11,13,4,0,1,0],an:[27,21,11,14,4,0,1,0],in:[38,20,9,11,7,0,1,0]};
+const REPOS=cfg(LG.repos,2,0,142,147,1,F.repos);
+const SONS={
+ p:cfg(LG.repos,4,0,144,144,0,F.ferme),m:cfg(LG.repos,4,0,144,144,1,F.ferme),
+ f:cfg(LG.repos,5,0,136,144,0,F.fv,16),t:cfg(LG.tdn,4,0,136,156,0,F.tdn),n:cfg(LG.tdn,4,0,136,156,1,F.tdn),
+ s:cfg(LG.s,0,-3,135,152,0,F.s),'ʃ':cfg(LG.ch,1,12,134,153,0,F.ch),k:cfg(LG.k,6,0,136,158,0,F.k),
+ 'ɲ':cfg(LG.gn,4,0,136,156,1,F.k),l:cfg(LG.l,7,0,136,159,0,F.l),'ʁ':cfg(LG.r,6,0,136,158,0,F.r),
+ j:cfg(LG.j,2,-3,136,154,0,F.i),w:cfg(LG.w,2,13,140,149,0,F.u),'ɥ':cfg(LG.j,2,12,140,149,0,F.y),
+ a:cfg(LG.a,22,0,134,176,0,F.a),i:cfg(LG.i,2,-3,136,154,0,F.i),y:cfg(LG.i,2,12,140,149,0,F.y),u:cfg(LG.u,3,13,140,149,0,F.u),
+ e:cfg(LG.e,6,-2,136,159,0,F.e),'ɛ':cfg(LG.E,12,0,135,166,0,F.E),o:cfg(LG.o,7,12,139,153,0,F.o),'ɔ':cfg(LG.O,13,8,137,163,0,F.O),
+ 'ø':cfg(LG.e,6,11,139,153,0,F.eu),'œ':cfg(LG.E,12,8,137,162,0,F.oe),'ə':cfg(LG.x,8,5,137,157,0,F.x),
+ 'ɑ̃':cfg(LG.an,18,4,135,170,1,F.an),'ɔ̃':cfg(LG.on,7,12,139,153,1,F.o),'ɛ̃':cfg(LG.in,16,0,135,170,1,F.in),'œ̃':cfg(LG.in,14,7,137,164,1,F.oe)};
+for(const [a,b] of [['b','p'],['d','t'],['g','k'],['v','f'],['z','s'],['ʒ','ʃ']])SONS[a]=SONS[b];
+// point de contact ou de rapprochement, à mettre en évidence
+const CONTACT={p:[60,144],b:[60,144],m:[60,144],f:[81,143],v:[81,143],t:[94,120],d:[94,120],n:[94,120],l:[94,120],s:[103,113],z:[103,113],'ʃ':[121,100],'ʒ':[121,100],k:[197,101],g:[197,101],'ɲ':[148,91],'ʁ':[214,118],j:[143,95],'ɥ':[143,95],w:[199,105]};
+const OCCL='pbtdkgmnɲ',NASAL=['m','n','ɲ','ɑ̃','ɔ̃','ɛ̃','œ̃'],SOURD='ptkfsʃ';
+const mix=(a,b,t)=>typeof a=='number'?a+(b-a)*t:Array.isArray(a)?a.map((x,i)=>mix(x,b[i],t)):Object.fromEntries(Object.keys(a).map(k=>[k,mix(a[k],b[k],t)]));
+function lisse(p){let d=`M${p[0]}`;for(let i=0;i<p.length-1;i++){const a=p[i-1]||p[i],b=p[i],c=p[i+1],e=p[i+2]||c,k=6;
+  d+=`C${b[0]+(c[0]-a[0])/k} ${b[1]+(c[1]-a[1])/k} ${c[0]-(e[0]-b[0])/k} ${c[1]-(e[1]-b[1])/k} ${c}`}return d}
+function profil(c,s,o={}){
+  const L5=[];for(let i=0;i<10;i+=2)L5.push([c.l[i],c.l[i+1]]);
+  const [tip,bl,fr,bk,rt]=L5,m=c.m,px=60-c.p,py=63-c.p+c.r;
+  const vib=o.son&&!SOURD.includes(s),nas=NASAL.includes(s),occ=OCCL.includes(s)&&!o.relache;
+  const ve=mix([234,101],[219,128],c.v),vm=mix([214,91],[211,104],c.v);
+  const lang=lisse([[106,184+m*.6],[tip[0]+3,tip[1]+13],tip,bl,fr,bk,rt,[214,214],[206,238]])+`Q160 ${226+m*.5} 112 ${196+m*.6}Z`;
+  const my=(c.u+c.b)/2+(c.r?-3:0);
+  const oral=lisse([[227,240],[230,170],[(bk[0]+222)/2+8,(bk[1]+118)/2+4],[bk[0]-4,(bk[1]+101)/2],[fr[0],(fr[1]+93)/2],[bl[0],(bl[1]+102)/2],[96,(tip[1]+122)/2+3],[74,my],[44-c.p,my],[16,my]]);
+  const nez=lisse([[227,240],[233,170],[238,120],[224,74],[165,62],[100,68],[64,92],[52,100],[36,118]]);
+  const ct=CONTACT[s];
+  // air bloqué derrière l'obstacle pour les occlusives
+  const stop=occ&&!nas?lisse('kg'.includes(s)?[[227,240],[231,175],[222,122]]:'td'.includes(s)?[[227,240],[230,170],[214,118],[150,110],[112,113]]:[[227,240],[230,170],[214,116],[150,108],[100,132],[76,143]]):'';
+  const fl=(d,k)=>`<path d="${d}" class="air" marker-end="url(#${k})"/>`,mk='fl'+(++sid);
+  return `<svg viewBox="0 0 300 300" class="coupe" role="img" aria-label="Coupe de la bouche vue de côté"><defs><marker id="${mk}" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.600" markerHeight="3.600" orient="auto"><path d="M0 0L10 5 0 10Z" fill="#0a7aff"/></marker></defs>
+  <path d="M108 0Q84 24 82 52Q60 70 41 90Q38 100 56 104L66 106 ${px+8} 124Q${px+10} ${c.u} 80 ${c.u}L80 ${c.b}Q${py+8} ${c.b} ${py+8} ${c.b+18}L${68} ${176+m}Q62 ${200+m} 84 ${211+m}Q118 ${222+m*.7} 136 ${246}V300H300V0Z" fill="#f8d3b4" stroke="#d9a57e" stroke-width="2"/>
+  <path d="M56 100Q70 92 84 74 110 42 170 44 226 46 246 84V280H212V240Q206 228 196 236L112 ${200+m*.6} 88 ${172+m} 76 ${c.b} 76 ${c.u} 88 120 104 104 124 97 150 92 188 98 200 88 180 80 110 84 70 104Z" fill="#8c3b48"/>
+  <path d="M90 ${113}Q104 96 122 90 150 82 190 92" fill="none" stroke="#fff3e2" stroke-width="9" stroke-linecap="round"/>
+  <path d="M88 118Q104 101 123 95 150 87 190 97" fill="none" stroke="#e58b93" stroke-width="4" stroke-linecap="round"/>
+  <path d="${lang}" fill="#ff4f8b" stroke="#c72a63" stroke-width="2.500" stroke-linejoin="round"/>
+  <path d="M190 95Q${vm} ${ve}" fill="none" stroke="#d9626f" stroke-width="11" stroke-linecap="round"/><path d="M${ve}l-5 ${14}" stroke="#d9626f" stroke-width="7" stroke-linecap="round"/>
+  <path d="M78 110Q86 108 91 114L85 142 79 143Q76 126 78 110Z" fill="#fff" stroke="#a9b2bd" stroke-width="1.500"/>
+  <path d="M79 ${146+m}L85 ${147+m} 92 ${173+m}Q86 ${180+m} 79 ${177+m}Z" fill="#fff" stroke="#a9b2bd" stroke-width="1.500"/>
+  <path d="M77 ${112}Q${px+4} 112 ${px} ${c.u-12}Q${px-3} ${c.u} ${px+7} ${c.u}Q74 ${c.u-1} 77 ${c.u-10}Z" fill="#e2566a" stroke="#b83a4e" stroke-width="1.500"/>
+  <path d="M77 ${c.b+26}Q${py+3} ${c.b+25} ${py} ${c.b+13}Q${py-3} ${c.b} ${py+8} ${c.b}Q${74+c.r*.4} ${c.b+1} ${77+c.r*.1} ${c.b+11}Z" fill="#e2566a" stroke="#b83a4e" stroke-width="1.500"/>
+  <path d="M214 256L238 250M214 262L238 268" stroke="#fff3e2" stroke-width="4" stroke-linecap="round"/>
+  ${o.son?`<g>${occ?(nas?fl(nez,mk):fl(stop,mk)):(nas?fl(nez,mk)+(OCCL.includes(s)?'':fl(oral,mk)):fl(oral,mk))}</g>`:''}
+  ${vib?`<g class="vib" fill="none" stroke="#ff9500" stroke-width="4" stroke-linecap="round"><path d="M252 246q7 12 0 24"/><path d="M263 240q11 18 0 36"/><path d="M274 234q15 24 0 48"/></g>`:''}
+  ${ct&&o.son&&!o.relache?`<circle cx="${ct[0]}" cy="${ct[1]}" r="11" class="contact"/>`:''}
+  <g class="etiq"><text x="118" y="36">nez</text><text x="146" y="78" class="cl">palais</text><text x="250" y="${c.v>.5?134:104}">voile</text><text x="150" y="${190+m*.3}" fill="#fff" class="lg">langue</text><text x="250" y="226">gorge</text></g></svg>`;
+}
+function face(c){
+  const [w,h,tu,tb,du,db,lb,lh]=c.f,H=h*1.33,id='c'+(++sid);
+  const q=.6+.4*Math.min(1,Math.max(0,(32-w)/14)),inn=`M${-w} 0C${-w*q} ${-H} ${w*q} ${-H} ${w} 0C${w*q} ${H} ${-w*q} ${H} ${-w} 0Z`;
+  const O=w+9,U=(h+tu),D=(h+tb)*1.330;
+  return `<svg viewBox="-80 -74 160 148" class="levres" role="img" aria-label="Lèvres vues de face"><defs><clipPath id="${id}"><path d="${inn}"/></clipPath></defs>
+  <path d="M-80 -74H80V34Q50 74 0 74T-80 34Z" fill="#f8d3b4"/><path d="M-15 -60Q-20 -50 -10 -49M15 -60Q20 -50 10 -49M-6 -47Q0 -44 6 -47" fill="none" stroke="#d9a57e" stroke-width="3" stroke-linecap="round"/><path d="M-4 -40V-32M4 -40V-32" stroke="#e8bb97" stroke-width="2"/>
+  <path d="M${-O} 0C${-O*q} ${-U*.9} ${-O*.35} ${-U*1.200} 0 ${-U}C${O*.35} ${-U*1.200} ${O*q} ${-U*.9} ${O} 0C${O*q} ${D} ${-O*q} ${D} ${-O} 0Z" fill="#e2566a" stroke="#b83a4e" stroke-width="1.500"/>
+  <path d="${inn}" fill="#5a1622" stroke="#a32f43" stroke-width="1.500"/>
+  <g clip-path="url(#${id})"><ellipse cx="0" cy="${h+4}" rx="${w*.72}" ry="${Math.max(0,h*.75*lb)}" fill="#ff4f8b"/>
+  <ellipse cx="0" cy="${-h+du+7}" rx="${w*.42*lh}" ry="${10*lh}" fill="#ff4f8b"/>
+  ${du>.5?[-3,-2,-1,0,1,2].map(i=>`<rect x="${i*12}" y="${-H}" width="12" height="${H-h+du}" rx="2.500" fill="#fff" stroke="#c9d1d9"/>`).join(''):''}
+  ${db>.5?[-4,-3,-2,-1,0,1,2,3].map(i=>`<rect x="${i*10}" y="${h-db}" width="10" height="${H-h+db+4}" rx="2.500" fill="#fff" stroke="#c9d1d9"/>`).join(''):''}</g></svg>`;
+}
+
+/* ===== APPLICATION ===== */
+const $=(s,r=document)=>r.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
+const CLE='biendit.v1';
+const DEF={reg:{niv:'m',pos:'i',nb:'10',coul:true,cache:false,hp:true},partie:null,histo:[],photos:{},perso:[]};
+let D;try{D={...DEF,...JSON.parse(localStorage.getItem(CLE)||'{}')};D.reg={...DEF.reg,...D.reg}}catch{D=structuredClone(DEF)}
+const save=()=>{try{localStorage.setItem(CLE,JSON.stringify(D));return true}catch{return false}};
+const calme=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const POS={i:'Initiale',m:'Médiane',f:'Finale',t:'Toutes'};
+const PETITS=new Set('le la les l un une des de du d à au aux et est sont a ont dans sur sous avec son sa ses mon ma il elle en y j je se s par pour vers près ai suis qui'.split(' '));
+const ph=s=>PHONEMES.find(p=>p.s==s);
+
+/* --- Préparation des données : tout vient de la transcription API --- */
+// "ch:ʃ a:a t:" -> [{g:'ch',p:['ʃ']},...]
+const lire=s=>s.split(' ').map(x=>{const k=x.lastIndexOf(':');return{g:x.slice(0,k),p:x.slice(k+1)?x.slice(k+1).split('+'):[]}});
+const positions=(sons,s)=>{const r=new Set();sons.forEach((x,i)=>{if(x==s){if(i==0)r.add('i');if(i==sons.length-1)r.add('f');if(i>0&&i<sons.length-1)r.add('m')}});return r};
+const ITEMS={};
+for(const [t,api,seg,img] of MOTS){const l=lire(seg);ITEMS['m:'+t]={id:'m:'+t,niv:'m',t,api,seg:[l],img,sons:l.flatMap(x=>x.p)}}
+for(const [t,seg,sc] of PHRASES){
+  const l=seg.split('|').map(x=>x[0]=='_'?[{g:x.slice(1),p:[]}]:lire(x.replace(/^~/,'')));
+  const mots=seg.split('|').filter(x=>x[0]!='_').map(x=>({petit:x[0]=='~',sons:lire(x.replace(/^~/,'')).flatMap(y=>y.p),un:/^~un:/i.test(x)}));
+  ITEMS['p:'+t]={id:'p:'+t,niv:'p',t,seg:l,sc,mots};
+}
+function contient(it,s,pos){
+  if(it.perso)return it.s==s&&(pos=='t'||it.pos==pos);
+  if(it.niv=='m'){const p=positions(it.sons,s);return pos=='t'?p.size>0:p.has(pos)}
+  // phrase : au moins 2 mots avec le son, dont un dans la position choisie (les petits mots ne comptent pas)
+  const m=it.mots.filter(w=>w.sons.includes(s)&&(!w.petit||(s=='œ̃'&&w.un)));
+  return m.length>1&&(pos=='t'||m.some(w=>positions(w.sons,s).has(pos)));
+}
+const tous=()=>[...Object.values(ITEMS),...D.perso];
+const trouve=id=>ITEMS[id]||D.perso.find(x=>x.id==id);
+const banque=(s,niv,pos)=>tous().filter(x=>x.niv==niv&&contient(x,s,pos));
+
+/* --- Rendu des images et du texte --- */
+function image(it){
+  const ph=D.photos[it.id];
+  if(ph)return `<img src="${esc(ph)}" alt="${esc(it.t)}">`;
+  if(it.niv=='p')return it.sc?scene(it.sc):'';
+  const i=it.img||'';
+  return `<svg class="mot" viewBox="0 0 100 100" role="img">${i[0]=='#'?art(i.slice(1)):i.startsWith('n:')?num(+i.slice(2)):EM(i,50,81,84)}</svg>`;
+}
+function texte(it,s){
+  if(it.perso){const k=(it.gr||'').toLowerCase(),t=it.t;if(!k||!D.reg.coul)return esc(t);
+    let r='',i=0,j;while((j=t.toLowerCase().indexOf(k,i))>=0){r+=esc(t.slice(i,j))+`<em>${esc(t.slice(j,j+k.length))}</em>`;i=j+k.length}return r+esc(t.slice(i))}
+  return it.seg.flat().map(x=>D.reg.coul&&x.p.includes(s)?`<em>${esc(x.g)}</em>`:esc(x.g)).join('');
+}
+const melange=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+
+/* --- Voix (facultative) --- */
+const voix='speechSynthesis'in window;
+function dire(t){try{const u=new SpeechSynthesisUtterance(t);u.lang='fr-FR';u.rate=.8;const v=speechSynthesis.getVoices().filter(v=>/^fr/i.test(v.lang));u.voice=v.find(x=>/fr.FR/i.test(x.lang))||v[0]||null;speechSynthesis.cancel();speechSynthesis.speak(u)}catch{toast('La lecture audio n’est pas disponible ici.')}}
+
+/* --- Petits éléments d'interface --- */
+function toast(t){$('.toast')?.remove();const e=document.createElement('div');e.className='toast';e.setAttribute('role','status');e.textContent=t;($('dialog[open]')||document.body).append(e);setTimeout(()=>e.remove(),1700)}
+const nav=(g,t,d)=>`<nav><div>${g||''}</div><strong>${t}</strong><div>${d||''}</div></nav>`;
+const seg=(n,v,o,off=[])=>`<div class="seg" role="group">${o.map(([k,l])=>`<button data-${n}="${k}" aria-pressed="${k==v}" ${off.includes(k)?'disabled':''}>${l}</button>`).join('')}</div>`;
+const inter=(k,l)=>`<label class="row"><span class="g">${l}</span><input type="checkbox" role="switch" class="sw" id="o-${k}" data-opt="${k}" ${D.reg[k]?'checked':''}></label>`;
+const IC={bouche:'<svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M2 14C6 8 10 6 14 8.500 18 6 22 8 26 14 22 20 18 22 14 22S6 20 2 14Z"/><path d="M2 14Q14 11 26 14 14 18 2 14Z"/></svg>',
+ son:'<svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11V17H8L14 22V6L8 11Z" fill="currentColor"/><path d="M18 10Q21 14 18 18M21.500 7Q27 14 21.500 21"/></svg>',
+ annuler:'<svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"><path d="M10 6L5 11 10 16M5 11H17A6 6 0 0 1 17 23H11"/></svg>'};
+const app=$('#app'),dlg=$('#feuille');let choix=null,rafId=0;
+const ferme=()=>dlg.close();dlg.addEventListener('close',()=>cancelAnimationFrame(rafId));
+dlg.addEventListener('click',e=>{if(e.target==dlg)ferme()});
+function feuille(t,h){dlg.innerHTML=`<div class="fh"><h2>${t}</h2><button class="nb" data-a="ferme">OK</button></div><div class="fc">${h}</div>`;if(!dlg.open)dlg.showModal();$('.fc',dlg).scrollTop=0}
+
+/* --- Mascotte : une bulle qui parle, sa bouche passe d'un son à l'autre --- */
+const bec=(w,h)=>{const H=h*1.330;return `M${-w} 0C${-w*.9} ${-H} ${w*.9} ${-H} ${w} 0C${w*.9} ${H} ${-w*.9} ${H} ${-w} 0Z`};
+const BECS=[[24,14],[24,14],[10,10],[10,10],[28,5],[28,5],[17,20],[17,20],[24,14]].map(x=>bec(...x));
+const bulle=()=>`<svg class="bul" viewBox="0 0 240 190" aria-hidden="true"><g font-family="ui-rounded,-apple-system,sans-serif" font-weight="800" fill="#fff"><text x="6" y="58" font-size="30" opacity=".55">ch</text><text x="196" y="34" font-size="34" opacity=".7">ou</text><text x="14" y="126" font-size="24" opacity=".4">r</text><text x="222" y="104" font-size="26" opacity=".45">s</text></g>
+<path d="M120 14C172 14 206 48 206 92 206 136 172 168 120 168 110 168 100 167 91 164L52 186 58 146C42 132 34 113 34 92 34 48 68 14 120 14Z" fill="#fff"/><path d="M206 92C206 136 172 168 120 168 110 168 100 167 91 164L52 186 55 166Q74 160 84 152 176 166 206 92Z" fill="#d5e7ff"/>
+<circle cx="92" cy="78" r="9" fill="#17233b"/><circle cx="148" cy="78" r="9" fill="#17233b"/><circle cx="95" cy="75" r="3" fill="#fff"/><circle cx="151" cy="75" r="3" fill="#fff"/><ellipse cx="72" cy="102" rx="11" ry="7" fill="#ffb3c4"/><ellipse cx="168" cy="102" rx="11" ry="7" fill="#ffb3c4"/>
+<g transform="translate(120 112)"><path d="${BECS[0]}" fill="#7d1a2c" stroke="#e2566a" stroke-width="6" stroke-linejoin="round">${calme?'':`<animate attributeName="d" dur="5s" repeatCount="indefinite" values="${BECS.join(';')}"/>`}</path></g></svg>`;
+
+/* --- Écran 1 : accueil --- */
+const ORDRE=[[0,6],[1,6],[2,3],[4,3],[3,2],[6,4],[5,6]]; // famille, nombre de colonnes sur iPad
+function teinte(s){const f=s?'f'+ph(s).f:'';app.className=f;dlg.className=f}
+function accueil(){
+  $('#conf')?.remove();choix=null;teinte();const g=D.partie;
+  app.innerHTML=`<main class="home"><header class="hero"><div class="w"><div class="top"><button data-a="histo">Séances</button></div><div class="dit"><h1>Bien dit !</h1><p>Quel son veux-tu travailler ?</p>${g?`<button class="rep" data-a="reprendre">Reprendre « ${esc(ph(g.s).g)} » (${reussis(g)} / ${g.ids.length})</button>`:''}</div>${bulle()}</div></header>
+  <div class="w fams">${ORDRE.map(([i,n])=>`<section class="fam f${i}" style="--n:${n}"><h2>${FAMILLES[i]}</h2><div class="grid">${PHONEMES.filter(p=>p.f==i).map(p=>`<button class="tile" data-son="${p.s}"><b${p.g.length>4?' class="lg"':''}>${p.g}</b><span>/${p.s}/</span><span class="im">${image(ITEMS['m:'+p.k])}</span><small>${p.k}</small></button>`).join('')}</div></section>`).join('')}</div></main>`;
+}
+
+/* --- Écran 2 : réglages --- */
+function reglages(s=choix){
+  choix=s;const p=ph(s),r=D.reg,n=k=>banque(s,r.niv,k).length,off=['i','m','f'].filter(k=>!n(k));
+  if(off.includes(r.pos))r.pos='t';
+  const max=n(r.pos),haut=$('main')?.scrollTop||0,meme=$('[data-ecran=reg]');
+  teinte(s);
+  app.innerHTML=nav('<button class="nb" data-a="accueil">‹ Sons</button>','Exercice')+`<main data-ecran="reg"><div class="duo">
+  <div class="fiche"><div class="tt"><span class="big${p.g.length>4?' lg':''}">${p.g}</span><span><b>/${p.s}/</b><br>comme dans «&nbsp;${p.k}&nbsp;»</span><span class="im">${image(ITEMS['m:'+p.k])}</span></div>
+  <button class="vue" data-a="bouche"><span>${face(SONS[s])}</span><span>${profil(SONS[s],s,{son:true})}</span><i>Voir la bouche et la langue ›</i></button></div>
+  <div><h3 class="lab">Niveau</h3>${seg('niv',r.niv,[['m','Mots'],['p','Phrases']])}
+  <h3 class="lab">Position du son dans le mot</h3>${seg('pos',r.pos,Object.entries(POS),off)}
+  ${off.map(k=>`<p class="sub" style="margin:8px 16px 0">${POS[k]} : ${ABSENT[s+':'+k]||'pas de mot adapté.'}</p>`).join('')}
+  <h3 class="lab">Nombre ${r.niv=='m'?'de mots':'de phrases'} (${max} disponible${max>1?'s':''})</h3>${seg('nb',r.nb,[['5','5'],['10','10'],['tous','Tous']])}
+  <h3 class="lab">Affichage</h3><div class="list">${inter('coul','Colorer le son dans le texte')}${inter('cache','Masquer le texte (enfant non lecteur)')}${voix?inter('hp','Bouton haut-parleur'):''}<button class="row act" data-a="banque"><span class="g">Images et mots personnels</span><span class="chev">›</span></button></div></div></div></main><footer><button class="btn" data-a="go">Commencer</button></footer>`;
+  if(meme)$('main').scrollTop=haut;
+}
+
+/* --- Écran 3 : jeu et logique de la pile --- */
+const reussis=g=>Object.values(g.res).filter(x=>x.ok).length;
+let annul=[];
+function lancer(ids,s,niv,pos){annul=[];D.partie={s,niv,pos,ids,pile:melange(ids),res:Object.fromEntries(ids.map(i=>[i,{n:0,ok:false}]))};save();jeu()}
+function commencer(){const r=D.reg,b=melange(banque(choix,r.niv,r.pos));lancer((r.nb=='tous'?b:b.slice(0,+r.nb)).map(x=>x.id),choix,r.niv,r.pos)}
+function repondre(ok){
+  const g=D.partie,id=g.pile[0];if(!id)return;
+  annul.push(JSON.stringify(g));envol(ok);
+  g.pile.shift();g.res[id].n++;
+  if(ok)g.res[id].ok=true;
+  else{ // remis dans la pile, après au moins 2 autres items quand c'est possible
+    const min=Math.min(2,g.pile.length);g.pile.splice(min+(Math.random()*(g.pile.length-min+1)|0),0,id)}
+  save();
+  if(!g.pile.length)return bilan();
+  jeu();toast(ok?['Bravo !','Super !','Bien dit !','Génial !'][Math.random()*4|0]:'On réessaiera !');
+}
+let montre=false;
+// l'ancienne carte s'envole (réussi) ou repasse sous la pile (à redire)
+function envol(ok){const c=$('.carte');if(calme||!c)return;const r=c.getBoundingClientRect(),v=c.cloneNode(true);v.className='carte vol '+(ok?'':'non');Object.assign(v.style,{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px'});
+  const b=document.createElement('div');b.className=app.className+' '+($('.jeu.mots')?'mots':'');b.setAttribute('aria-hidden','true');b.append(v);document.body.append(b);setTimeout(()=>b.remove(),500)}
+function jeu(garde){
+  $('#conf')?.remove();
+  const g=D.partie;if(!garde)montre=false;
+  g.pile=g.pile.filter(trouve);if(!g.pile.length)return bilan();
+  const it=trouve(g.pile[0]),k=reussis(g),T=g.ids.length;choix=g.s;teinte(g.s);
+  app.innerHTML=nav('<button class="nb" data-a="arreter">Terminer</button>',`${ph(g.s).g} <span class="sub">/${g.s}/</span>`,'<button class="nb" data-a="options">Options</button>')+
+  `<main class="jeu ${it.niv=='m'?'mots':''}"><div class="prog">${T<=10?`<i class="pas">${g.ids.map((_,n)=>`<b class="${n<k?'ok':''}"></b>`).join('')}</i>`:`<i><b style="width:${100*k/T}%"></b></i>`}${k} / ${T} réussi${k>1?'s':''}</div>
+  <div class="pile p${Math.min(3,g.pile.length)}"><div class="carte"><div class="im">${image(it)}</div>${D.reg.cache&&!montre?`<button class="txt cache" data-a="montrer">Toucher pour voir le texte</button>`:`<div class="txt ${it.niv=='p'?'ph':''}">${texte(it,g.s)}</div>`}</div></div>
+  <div class="pts"><button class="pt r" data-a="rouge" aria-label="À réessayer"></button><div class="outils">
+  <button class="rond" data-a="annuler" aria-label="Annuler" ${annul.length?'':'disabled'}>${IC.annuler}</button><button class="rond" data-a="bouche" aria-label="Voir la bouche">${IC.bouche}</button>${voix&&D.reg.hp?`<button class="rond" data-a="dire" aria-label="Écouter">${IC.son}</button>`:''}</div>
+  <button class="pt v" data-a="vert" aria-label="Réussi"></button></div></main>`;
+  if(garde)$('.carte').style.animation='none';
+}
+
+/* --- Écran 4 : bilan --- */
+let fini=null;
+function bilan(){
+  $('.toast')?.remove();
+  const g=D.partie;const L=g.ids.filter(trouve).map(i=>({it:trouve(i),...g.res[i]}));
+  const un=L.filter(x=>x.ok&&x.n==1),plus=L.filter(x=>x.ok&&x.n>1),reste=L.filter(x=>!x.ok&&x.n>0),non=L.filter(x=>!x.ok&&!x.n),vus=L.length-non.length;
+  const d=new Date();
+  if(vus)D.histo.unshift({d:d.getTime(),s:g.s,niv:g.niv,pos:g.pos,vus,un:un.length,plus:plus.length,reste:reste.length});
+  D.histo=D.histo.slice(0,200);fini={...g,durs:[...plus,...reste].map(x=>x.it.id)};D.partie=null;annul=[];save();
+  const liste=(t,a)=>a.length?`<h3 class="lab">${t}</h3><div class="list">${a.map(x=>`<div class="row"><span class="im ${x.it.niv=='p'?'sc':''}">${image(x.it)}</span><span class="g">${esc(x.it.t)}</span>${x.n?`<span class="sub">${x.n} essai${x.n>1?'s':''}</span>`:''}</div>`).join('')}</div>`:'';
+  const tout=!reste.length&&!non.length;
+  const pc=vus?Math.round(100*un.length/vus):0;teinte(g.s);
+  app.innerHTML=nav('','Bilan')+`<main class="fin"><div class="w n"><div class="res"><svg class="ring" viewBox="0 0 120 120" role="img" aria-label="${pc} % de réussite au premier essai"><circle cx="60" cy="60" r="50" fill="none" stroke="#ffffff33" stroke-width="13"/>${pc?`<circle cx="60" cy="60" r="50" fill="none" stroke="#fff" stroke-width="13" stroke-linecap="round" pathLength="100" stroke-dasharray="${pc} 100" transform="rotate(-90 60 60)"/>`:''}<text x="60" y="70" text-anchor="middle">${pc} %</text></svg>
+  <div><h1>${tout?'Bravo, tout est réussi !':'Beau travail !'}</h1><p>${ph(g.s).g} /${g.s}/, ${g.niv=='m'?'mots':'phrases'}, position ${POS[g.pos].toLowerCase()}. ${pc} % de réussite au premier essai.</p></div>
+  <div class="deux"><span><b>${un.length}</b>du premier coup</span><span><b>${plus.length}</b>après plusieurs essais</span></div></div>
+  <div class="stack">${fini.durs.length?`<button class="btn" data-a="durs">Rejouer les ${g.niv=='m'?'mots':'phrases'} difficiles (${fini.durs.length})</button>`:''}<button class="btn ${fini.durs.length?'sec':''}" data-a="encore">Recommencer</button><button class="btn sec" data-a="accueil">Changer de phonème</button></div>
+  ${liste('À retravailler',reste)}${liste('Réussis après plusieurs essais',plus)}${liste('Réussis du premier coup',un)}${liste('Pas encore vus',non)}</div></main>`;
+  if(tout&&!calme){const c=document.createElement('div');c.id='conf';c.innerHTML=Array.from({length:36},(_,i)=>`<i style="left:${Math.random()*100}%;background:${['#007aff','#34c759','#ffcc00','#ff5fa2','#af52de'][i%5]};animation-delay:${Math.random()*1.200}s"></i>`).join('');document.body.append(c);setTimeout(()=>c.remove(),5000)}
+}
+
+/* --- Feuille « bouche » --- */
+function dessine(a,b,t,son,rel){const c=mix(a,b,t);$('#lev').innerHTML=face(c);$('#cou').innerHTML=profil(c,choix,{son,relache:rel})}
+function bouche(){
+  const p=ph(choix),v=!SOURD.includes(p.s),n=NASAL.includes(p.s);
+  feuille(`${p.g} <span class="sub">/${p.s}/</span>`,`<div class="sch"><figure><figcaption>Les lèvres</figcaption><div id="lev"></div></figure><figure><figcaption>La langue, vue de côté</figcaption><div id="cou"></div></figure></div>
+  <div class="cles"><span><i style="background:#ff4f8b"></i>langue</span><span><i style="background:#0a7aff"></i>air par ${n?(p.f==6?'la bouche et le nez':'le nez'):'la bouche'}</span>${CONTACT[p.s]?'<span><i style="background:#ffd60a"></i>endroit important</span>':''}<span><i style="background:${v?'#ff9500':'#c7c7cc'}"></i>${v?'la gorge vibre':'la gorge ne vibre pas'}</span></div>
+  <p class="enf">${p.enfant}</p><button class="btn anim" data-a="animer">Animer</button>
+  <h3 class="lab">Repère pour la logopède</h3><div class="card" style="padding:14px 16px;font-size:16px">${p.pro} Voile du palais ${n?'abaissé':'relevé'}.</div>`);
+  dessine(REPOS,SONS[p.s],1,true);
+}
+function animer(){
+  cancelAnimationFrame(rafId);const c=SONS[choix],occ='pbtdkgmnɲ'.includes(choix),x={...cfg(LG.x,9,0,135,160,NASAL.includes(choix)?1:0,F.x)};
+  // repos -> position du son (-> relâchement -> position du son pour les occlusives)
+  const et=[[REPOS,REPOS,500,0],[REPOS,c,1100,0],[c,c,1100,1],...(occ?[[c,x,180,1,1],[x,x,650,1,1],[x,c,600,0]]:[])];
+  if(calme){dessine(REPOS,c,0);setTimeout(()=>dlg.open&&$('#lev')&&dessine(REPOS,c,1,true),1200);return}
+  let i=0,t0=performance.now(),etat='';
+  const pas=t=>{if(!$('#lev')||!dlg.open)return;const [a,b,d,s,r]=et[i],k=Math.min(1,(t-t0)/d),e=k*k*(3-2*k);
+    // une étape immobile n'est dessinée qu'une fois, pour laisser vivre l'air et la vibration
+    if(a!==b||etat!=i){dessine(a,b,e,s,r);etat=i}
+    if(k>=1){i++;t0=t;if(i>=et.length)return dessine(REPOS,c,1,true)}rafId=requestAnimationFrame(pas)};
+  rafId=requestAnimationFrame(pas);
+}
+
+/* --- Images et mots personnels --- */
+let brouillon=null;
+function banqueUI(){
+  const r=D.reg,L=banque(choix,r.niv,'t'),m=r.niv=='m';brouillon=null;
+  feuille('Images et mots personnels',`<p class="sub" style="margin:0 4px 12px">Son /${choix}/, ${m?'mots':'phrases'}. Les photos et les ajouts restent sur cet appareil.</p>
+  <div class="list"><button class="row act" data-a="ajout"><span class="g">Ajouter ${m?'un mot':'une phrase'}</span><span class="chev">+</span></button></div>
+  <h3 class="lab">${L.length} ${m?'mots':'phrases'}</h3><div class="list">${L.sort((a,b)=>!!b.perso-!!a.perso).map(it=>`<div class="row"><span class="im ${m?'':'sc'}">${image(it)}</span><span class="g">${esc(it.t)}${it.api?`<br><span class="sub">/${it.api}/</span>`:''}</span>${it.perso?`<button class="pill" data-suppr="${esc(it.id)}">Supprimer</button>`:D.photos[it.id]?`<button class="pill" data-orig="${esc(it.id)}">Rétablir</button>`:''}<label class="pill">Photo<input type="file" accept="image/*" data-photo="${esc(it.id)}" aria-label="Photo pour ${esc(it.t)}"></label></div>`).join('')}</div>`);
+}
+function ajoutUI(){
+  const m=D.reg.niv=='m';brouillon=brouillon||{pos:D.reg.pos=='t'?'i':D.reg.pos,img:''};
+  feuille(m?'Nouveau mot':'Nouvelle phrase',`<div class="list"><label class="row"><input class="champ" id="aj-t" maxlength="80" placeholder="${m?'Mot':'Phrase'}" aria-label="${m?'Mot':'Phrase'}" autocomplete="off"></label><label class="row"><input class="champ" id="aj-g" maxlength="6" placeholder="Lettres à colorer, par exemple ${esc(ph(choix).g.split(' ')[0])}" aria-label="Lettres à colorer" autocapitalize="off" autocomplete="off"></label></div>
+  <h3 class="lab">Position du son /${choix}/ (à l’oreille)</h3>${seg('apos',brouillon.pos,[['i','Initiale'],['m','Médiane'],['f','Finale']])}
+  <h3 class="lab">Image</h3><div class="card" style="padding:16px;display:flex;align-items:center;gap:16px"><span class="im" id="aj-v" style="width:96px;height:96px;background:var(--fill);border-radius:16px;overflow:hidden"></span><label class="pill">Choisir une photo<input type="file" accept="image/*" id="aj-f"></label></div>
+  <p id="aj-e" role="alert" style="color:var(--son);min-height:24px;margin:12px 4px"></p><div class="stack" style="margin-top:0"><button class="btn" data-a="enreg">Enregistrer</button><button class="btn sec" data-a="banque">Retour</button></div>`);
+}
+const reduire=f=>new Promise((ok,ko)=>{const u=URL.createObjectURL(f),i=new Image;i.onload=()=>{const k=Math.min(1,560/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=i.width*k;c.height=i.height*k;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(i,0,0,c.width,c.height);URL.revokeObjectURL(u);ok(c.toDataURL('image/jpeg',.8))};i.onerror=ko;i.src=u});
+const PLEIN='Mémoire pleine : supprime d’anciennes photos.';
+document.addEventListener('change',async e=>{
+  const t=e.target;
+  if(t.dataset.opt){D.reg[t.dataset.opt]=t.checked;save();if(D.partie&&$('.jeu'))jeu(true);return}
+  if(t.type!='file'||!t.files[0])return;
+  let img;try{img=await reduire(t.files[0])}catch{return toast('Cette image ne peut pas être lue.')}
+  if(t.id=='aj-f'){if(!brouillon)return;brouillon.img=img;$('#aj-v').innerHTML=`<img src="${img}" alt="">`;return}
+  const id=t.dataset.photo,av=D.photos[id];D.photos[id]=img;
+  if(!save()){if(av)D.photos[id]=av;else delete D.photos[id];save();return toast(PLEIN)}
+  const y=$('.fc',dlg).scrollTop;banqueUI();$('.fc',dlg).scrollTop=y;
+});
+function enregistrer(){
+  const t=$('#aj-t').value.trim(),g=$('#aj-g').value.trim(),err=x=>$('#aj-e').textContent=x;
+  if(!t)return err('Écris d’abord le texte.');if(g&&!t.toLowerCase().includes(g.toLowerCase()))return err('Ces lettres ne sont pas dans le texte.');if(!brouillon.img)return err('Choisis une photo.');
+  const id='x:'+Date.now();D.perso.push({id,perso:true,niv:D.reg.niv,s:choix,pos:brouillon.pos,t,gr:g});D.photos[id]=brouillon.img;
+  if(!save()){D.perso.pop();delete D.photos[id];return err(PLEIN)}banqueUI();
+}
+
+/* --- Historique --- */
+function histo(){
+  feuille('Séances',`${D.histo.length?`<div class="list">${D.histo.map(h=>`<div class="row"><b style="min-width:52px">/${h.s}/</b><span class="g">${h.niv=='m'?'Mots':'Phrases'}, ${POS[h.pos].toLowerCase()}<br><span class="sub">${new Date(h.d).toLocaleDateString('fr-BE',{day:'numeric',month:'long',year:'numeric'})}, ${new Date(h.d).toLocaleTimeString('fr-BE',{hour:'2-digit',minute:'2-digit'})}</span></span><span style="text-align:right"><b>${Math.round(100*h.un/h.vus)} %</b><br><span class="sub">${h.un} / ${h.vus} au 1er essai</span></span></div>`).join('')}</div>`:'<p class="sub" style="padding:24px 4px;text-align:center">Aucune séance pour l’instant. Le bilan de chaque partie apparaîtra ici.</p>'}
+  <p class="sub" style="margin:16px 4px">Aucun nom d’enfant n’est demandé ni enregistré. Tout reste sur cet appareil.</p><div class="list"><button class="row danger" data-a="effacer">Tout effacer…</button></div>`);
+}
+const confirme=(t,p,a,l)=>feuille(t,`<p style="margin:0 4px 16px">${p}</p><div class="stack" style="margin-top:0"><button class="btn" style="background:#d70015" data-a="${a}">${l}</button><button class="btn sec" data-a="ferme">Annuler</button></div>`);
+
+/* --- Actions --- */
+const ACTIONS={accueil(){accueil()},ferme,histo,bouche,animer,banque:banqueUI,ajout:ajoutUI,enreg:enregistrer,go:commencer,rouge:()=>repondre(false),vert:()=>repondre(true),
+ reprendre:()=>{annul=[];jeu()},montrer(){montre=true;jeu(true)},dire:()=>dire(trouve(D.partie.pile[0]).t),
+ annuler(){if(!annul.length)return;D.partie=JSON.parse(annul.pop());save();jeu()},
+ options:()=>feuille('Options',`<div class="list">${inter('coul','Colorer le son dans le texte')}${inter('cache','Masquer le texte')}${voix?inter('hp','Bouton haut-parleur'):''}</div>`),
+ arreter:()=>feuille('Terminer la séance ?',`<div class="stack" style="margin-top:0"><button class="btn" data-a="stop">Voir le bilan</button><button class="btn sec" data-a="pause">Mettre en pause et revenir aux sons</button></div>`),
+ stop(){ferme();if(Object.values(D.partie.res).some(x=>x.n))bilan();else{D.partie=null;save();accueil()}},pause(){ferme();accueil()},
+ durs:()=>lancer(fini.durs,fini.s,fini.niv,fini.pos),encore:()=>lancer(fini.ids.filter(trouve),fini.s,fini.niv,fini.pos),
+ effacer:()=>confirme('Tout effacer ?','La partie en cours, les réglages, les séances, les photos et les mots ajoutés seront supprimés définitivement.','effacerOui','Tout effacer'),
+ effacerOui(){D=structuredClone(DEF);try{localStorage.removeItem(CLE)}catch{}ferme();accueil();toast('Tout est effacé.')}};
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b||b.disabled)return;const d=b.dataset;
+  if(d.a)return ACTIONS[d.a]();
+  if(d.son)return reglages(d.son);
+  if(d.niv||d.pos||d.nb){for(const k of['niv','pos','nb'])if(d[k])D.reg[k]=d[k];save();return reglages()}
+  if(d.apos){brouillon.pos=d.apos;b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x==b));return}
+  if(d.orig){delete D.photos[d.orig];save();return banqueUI()}
+  if(d.suppr){D.perso=D.perso.filter(x=>x.id!=d.suppr);delete D.photos[d.suppr];save();return banqueUI()}
+});
+dlg.addEventListener('close',()=>{if($('[data-ecran=reg]'))reglages()});
+if(D.partie&&(!ph(D.partie.s)||!D.partie.pile?.some(trouve)))D.partie=null;
+accueil();
+
+}
+</script></body></html>
